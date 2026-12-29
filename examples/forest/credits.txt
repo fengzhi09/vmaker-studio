@@ -1,0 +1,19 @@
+林间小径 · 狐狸
+更新于 2026-12-17 23:54（+08:00）。变更记录见仓库 doc/changelog.md。
+
+来源
+Khronos glTF Sample Assets — Fox
+https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox
+Fox.glb 的 Git 对象为 1ef5c0d05658caea339680fe581aa2c8302b3365。
+
+PixelMannen 2014，狐狸模型，CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+tomkranis 2014，骨架绑定与动画，CC BY 4.0
+@AsoboStudio 和 @scurest 2017，glTF 转换，CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+本地改编
+在 Blender 4.0.2 中加入眼睛、林地与河流场景、角色移动、跟拍、光照和景深。
+原骨架的 Survey、Walk、Run 循环经变速和位移匹配，分别导出为环顾、散步和奔跑。
+工程见仓库 examples/forest/Fox.blend。时间线 1–103、104–209、210–301 帧分别对应三个片段。
+使用这些改编片段时请保留以上署名和许可链接，并注明后续修改。

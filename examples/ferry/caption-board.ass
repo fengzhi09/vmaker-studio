@@ -1,0 +1,80 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1960
+PlayResY: 2704
+ScaledBorderAndShadow: yes
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Voice,Noto Sans CJK SC,49,&H00FAFCFF,&H00FFFFFF,&H49100D08,&H60080300,-1,0,0,0,100,100,1.6,0,1,1.72,1.75,2,50,50,49,1
+Style: Film,Noto Serif CJK SC,96,&H00DCFAFF,&H00FFFFFF,&H891B150F,&H820F0B06,1,0,0,0,100,100,8,0,1,0.2,2,4,0,0,0,1
+Style: Mark,Noto Serif CJK SC,33,&H009BDDFF,&H00FFFFFF,&H9F1B150F,&H94100B06,1,0,0,0,100,100,5,0,1,0.2,1,4,0,0,0,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(31,288)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}01    00:00:00    远景
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(31,316)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}掠过芦苇，渡口在晨雾里显现
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(511,288)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}02    00:03:00    低机位
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(511,316)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}循着水面碎光靠近船头
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(991,288)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}03    00:07:07    特写
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(991,316)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}钟针跳到七点
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(1471,288)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}04    00:09:09    近景
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(1471,316)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}父亲旋开茶杯盖
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(31,621)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}05    00:11:10    俯拍
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(31,649)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}茶叶打转，热气向上散开
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(511,621)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}06    00:13:26    跟拍
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(511,649)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}红书包沿巷子一路跑远
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(991,621)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}07    00:18:01    贴地跟拍
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(991,649)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}白球鞋交替踏过石阶
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(1471,621)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}08    00:19:16    迎面跟拍
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(1471,649)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}孩子跑出屋檐下的阴影
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(31,954)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}09    00:21:22    全景
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(31,982)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}孩子跃上栈桥，父亲伸手
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(511,954)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}10    00:24:06    侧面跟拍
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(511,982)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}竹篙入水，木船离岸
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(991,954)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}11    00:27:02    近景
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(991,982)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}年轻的父亲笑着答话
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(1471,954)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}12    00:29:06    仰拍
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(1471,982)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}车轮从头顶的铁桥上碾过
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(31,1287)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}13    00:31:12    远景
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(31,1315)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}列车穿过江面
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(511,1287)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}14    00:33:18    高位环绕
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(511,1315)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}飞鸟掠过船篷，船尾划出水纹
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(991,1287)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}15    00:38:09    双人背影
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(991,1315)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}父子并肩，视线落向对岸
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(1471,1287)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}16    00:42:24    特写
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(1471,1315)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}又一次七点整
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(31,1620)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}17    00:44:04    手部特写
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(31,1648)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}儿子拉起缆绳，父亲按住他的手
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(511,1620)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}18    00:48:07    双人中景
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(511,1648)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}儿子转向父亲
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(991,1620)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}19    00:51:02    近景
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(991,1648)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}儿子问出心里的疑惑
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(1471,1620)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}20    00:52:18    反打
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(1471,1648)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}父亲抬起下巴，示意巷口
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(31,1953)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}21    00:55:08    视线镜头
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(31,1981)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}雾里有人推车赶来
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(511,1953)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}22    00:56:20    特写
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(511,1981)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}铜铃发出第二声响
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(991,1953)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}23    00:58:23    侧前跟拍
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(991,1981)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}姑娘扶着车把小跑
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(1471,1953)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}24    01:02:04    低位跟拍
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(1471,1981)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}松垂的链条，转动的车轮
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(31,2286)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}25    01:04:12    近景
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(31,2314)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}父亲把竹篮提离车架
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(511,2286)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}26    01:07:02    近景
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(511,2314)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}同一个笑容，鬓角已经斑白
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(991,2286)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}27    01:09:17    远景
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(991,2314)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}第二天，船头只剩儿子
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(1471,2286)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}28    01:12:05    主观镜头
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(1471,2314)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}望向空荡的石阶
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(31,2619)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}29    01:16:00    中景
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(31,2647)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}儿子坐到船头
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(511,2619)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}30    01:17:23    特写
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(511,2647)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}熟悉的茶杯又冒起热气
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(991,2619)\b0\bord0\shad0\fsp0\fs25\1c&H8AC0EA&}31    01:21:06    远景
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(991,2647)\b0\bord0\shad0\fsp0\fs28\1c&HEAF0EF&}绕到水面另一侧，看见等待
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(1513,2448)\b0\bord0\shad0\fsp0\fs61\1c&HCDF0FF&}多 等 一 分 钟
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(1518,2540)\b0\bord0\shad0\fsp0\fs32\1c&H8AC0EA&}江南渡口   /   三维动画分镜
+Dialogue: 0,0:00:00.00,1:00:00.00,Voice,,0,0,0,,{\an7\pos(1518,2601)\b0\bord0\shad0\fsp0\fs27\1c&HDFE2D7&}31 个镜头    ·    83 秒    ·    30 fps

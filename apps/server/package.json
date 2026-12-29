@@ -1,0 +1,10 @@
+{
+  "name": "@vmaker/server",
+  "version": "5.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@vmaker/shared": "workspace:*",
+    "esbuild": "0.28.2"
+  }
+}

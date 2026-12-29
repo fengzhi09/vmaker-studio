@@ -1,0 +1,143 @@
+.draftStudio {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #12171e;
+}
+
+.draftBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.draftPresets,
+.draftAngles {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.draftBar button {
+  min-height: 26px;
+  padding: 2px 8px;
+  font-size: 0.74rem;
+}
+
+.draftBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.draftViewport {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0b0f14;
+  cursor: grab;
+  user-select: none;
+}
+
+.draftViewport:active { cursor: grabbing; }
+
+.draftViewport canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.draftTip {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(11, 15, 20, 0.78);
+  color: var(--note);
+  font-size: 0.7rem;
+  pointer-events: none;
+}
+
+.draftControls {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.draftPartRow {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.draftPartRow select {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 4px 6px;
+  font-size: 0.78rem;
+}
+
+.draftPartRow button {
+  flex: none;
+  min-height: 28px;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+}
+
+.draftPropGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.draftPropGrid label {
+  display: grid;
+  gap: 2px;
+  font-size: 0.72rem;
+  color: var(--note);
+}
+
+.draftPropGrid :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 3px 6px;
+  font-size: 0.76rem;
+}
+
+.draftPropGrid input[type='color'] {
+  height: 28px;
+  padding: 2px;
+}
+
+.draftFooter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.draftFooter button {
+  color: var(--mint);
+  border-color: #74e8c555;
+  background: #74e8c512;
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+}
+
+.draftOk { color: var(--mint); font-size: 0.76rem; }
+.draftErr { color: #ffaea3; font-size: 0.76rem; }
+
+@media (width <= 640px) {
+  .draftBody { grid-template-columns: minmax(0, 1fr); }
+}

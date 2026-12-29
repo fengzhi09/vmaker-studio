@@ -1,0 +1,158 @@
+/* 风格-材质-体形选型：紧凑折叠区，窄屏换行不溢出。 */
+.densityDesign {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--line, #2a3441);
+  border-radius: 8px;
+  padding: 5px 8px;
+  background: #96acff08;
+  font-size: .74rem;
+  color: var(--ink);
+}
+.densityDesign *,
+.densityDesign *::before,
+.densityDesign *::after { box-sizing: border-box; }
+.densityDesign > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-inline-size: 0;
+}
+.densityDesign > summary::-webkit-details-marker { display: none; }
+.densityDesign > summary::before {
+  content: '▸';
+  flex: none;
+  color: var(--mint, #8fe3c0);
+  transition: transform .15s;
+}
+.densityDesign[open] > summary::before { transform: rotate(90deg); }
+.densityDesignTag {
+  max-inline-size: 100%;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line, #2a3441);
+  font-size: .68rem;
+  line-height: 1.3;
+  color: var(--note);
+  overflow-wrap: anywhere;
+}
+.densityDesignTag.on { color: var(--mint, #8fe3c0); border-color: #8fe3c066; background: #8fe3c012; }
+.densityDesignBody {
+  margin-top: 6px;
+  display: grid;
+  gap: 6px;
+  min-inline-size: 0;
+}
+.densityDesign label {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+  color: var(--note);
+  font-size: .72rem;
+}
+.densityDesign label.densityUse {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.densityDesign label.densityUse input { flex: 0 0 15px; margin: 0; }
+.densityDesign select {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 30px;
+  padding: 3px 6px;
+  font: inherit;
+  font-size: .76rem;
+}
+.densityDesignGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 5px 8px;
+  min-inline-size: 0;
+}
+.densityDesignHint,
+.densityDesignNote {
+  margin: 0;
+  min-inline-size: 0;
+  font-size: .7rem;
+  line-height: 1.4;
+  color: var(--note);
+  overflow-wrap: anywhere;
+}
+.densityDesignError {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-inline-size: 0;
+  font-size: .72rem;
+  color: #ffae9d;
+  overflow-wrap: anywhere;
+}
+.densityDesign button { max-inline-size: 100%; min-height: 28px; }
+.densityDesignProfile {
+  display: grid;
+  gap: 5px;
+  min-inline-size: 0;
+  padding-top: 5px;
+  border-top: 1px solid var(--line, #2a3441);
+}
+.densityDesignCombo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.densityDesignCombo span { color: var(--note); font-size: .7rem; }
+.densityRatios {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  min-inline-size: 0;
+}
+.densityRatio {
+  display: grid;
+  gap: 1px;
+  min-inline-size: 0;
+  padding: 3px 5px;
+  border: 1px solid var(--line, #2a3441);
+  border-radius: 6px;
+  text-align: center;
+}
+.densityRatio span { color: var(--note); font-size: .68rem; overflow-wrap: anywhere; }
+.densityRatio strong { font-size: .78rem; overflow-wrap: anywhere; }
+.densityRatio.active { border-color: var(--mint, #8fe3c0); background: #8fe3c014; color: var(--mint, #8fe3c0); }
+.densityPromptRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 5px 8px;
+  min-inline-size: 0;
+}
+.densityPrompt {
+  flex: 1 1 180px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: #0003;
+  font-size: .7rem;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-inline-size: 420px) {
+  .densityRatios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

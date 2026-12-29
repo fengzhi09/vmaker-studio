@@ -1,0 +1,49 @@
+.usagePrices .priceLead {
+  display: flex; gap: 4px 12px; align-items: baseline; flex-wrap: wrap;
+  padding: 12px; background: #17322e; border-radius: 9px;
+}
+.priceLead strong { color: var(--mint); font-size: 1.25rem; }
+.priceLead span:last-child { margin-inline-start: auto; font-size: .8rem; }
+.usagePrices .usageScroll { margin-block: 10px; max-block-size: none; }
+.priceSaving, .usagePrices a { color: var(--mint); }
+.priceTrial { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; font-size: .82rem; }
+.priceTrial input { font: inherit; font-size: 1rem; width: 9rem; min-height: 36px; max-width: 100%; }
+.usagePrices :is(input, summary, a, .usageScroll):focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.usagePrices h3 { margin: 0; font-size: .9rem; }
+.priceAudio { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 0; }
+.priceAudio > div { border-inline-start: 2px solid var(--line); padding-inline-start: 10px; }
+.priceAudio dt { color: var(--note); font-size: .8rem; }
+.priceAudio dd { font-size: .9rem; margin: 3px 0 0; }
+.usagePrices summary { padding-block: 10px; font-size: .8rem; cursor: pointer; color: var(--note); }
+@container usage (inline-size < 35rem) {
+  .priceAudio { grid-template-columns: 1fr; }
+  .priceTrial { display: grid; }
+  .priceTrial input { width: 100%; }
+}
+@media (pointer: coarse) {
+  .priceTrial input, .usagePrices summary { min-block-size: 48px; }
+}
+.priceSummary {
+  margin-block: 10px; padding: 10px 14px; background: #152c2a; border-radius: 9px;
+  font-size: .82rem; font-variant-numeric: tabular-nums; line-height: 1.6; color: #e8f3f2;
+}
+.priceSummary > div { display: flex; gap: 2px 14px; flex-wrap: wrap; align-items: baseline; }
+.priceSummary > div + div { margin-block-start: 4px; }
+.priceSummary span, .priceSummary strong { overflow-wrap: anywhere; }
+.priceSummary strong { font-weight: 600; }
+@container usage (inline-size < 31rem) {
+  .priceSummary > div { gap: 4px 10px; }
+  .priceSummary strong { flex-basis: 100%; }
+}
+.usagePrices .priceLimit {
+  margin-block: 10px; padding: 9px 12px; background: #222d31; border-inline-start: 3px solid var(--mint);
+}
+.priceLimit strong { color: var(--mint); }
+.priceRetries { display: flex; flex-wrap: wrap; gap: 0 14px; align-items: center; margin-block-end: 6px; }
+.priceRetries label {
+  display: inline-flex; gap: 8px; align-items: center; cursor: pointer; min-block-size: 44px; font-size: .86rem;
+}
+.priceRetries input[type=checkbox] {
+  inline-size: 1.2em; block-size: 1.2em; margin: 0; accent-color: var(--mint); cursor: pointer;
+}
+.priceDuration { display: flex; flex-wrap: wrap; gap: 2px 12px; }

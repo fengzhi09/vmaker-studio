@@ -1,0 +1,44 @@
+#cutView .inspector .panels {justify-content:space-between;padding-inline:12px;gap:6px}
+#cutView .inspector .panels button {gap:4px}
+#motionPanel {
+  min-height:0;overflow:auto;overscroll-behavior:contain;
+  display:flex;flex-direction:column;gap:13px;padding:14px;
+  color:var(--note);font-size:.8rem;font-variant-numeric:tabular-nums;
+}
+#motionPanel > * {flex:none}
+#motionPanel fieldset {display:grid;gap:8px;min-width:0;border:0;margin:0;padding:0}
+#motionPanel legend {color:var(--ink);font-weight:600;padding:0;margin:0 0 7px}
+#motionPanel .motionRow {display:flex;gap:6px;align-items:flex-end}
+#motionPanel .motionRow > * {flex:1;min-width:0}
+#motionPanel label {display:grid;gap:4px;min-width:0}
+#motionPanel :is(button,select,input) {width:100%;min-width:0;min-height:32px;padding:4px 6px;font-size:.8rem}
+#motionPanel .motionRow button {width:auto;flex:1 1 0;padding-inline:4px}
+#motionPanel button:not(.primary) {background:var(--raised);border-color:var(--line)}
+#motionPanel .danger {color:#ffb3a6}
+#motionPanel .motionKeys {display:flex;gap:4px;overflow-x:auto;padding:3px}
+#motionPanel .motionKeys button {width:auto;flex:none}
+#motionPanel .motionKeys [aria-pressed="true"], #motionPanel button:enabled:hover {border-color:var(--mint)}
+#motionPanel .motionKeys [aria-pressed="true"] {color:var(--mint);background:var(--deep)}
+#motionPanel details {border-block:1px solid var(--edge);padding:9px 0}
+#motionPanel summary {cursor:pointer;color:var(--ink)}
+#motionPanel details[open] .motionRow {margin-block:8px}
+#motionPanel p {line-height:1.6;font-size:.75rem}
+#stageWrap .motionHandle {
+  width:32px;height:32px;padding:0;border-radius:50%;position:absolute;
+  z-index:3;cursor:grab;color:var(--mint);background:#0c181dee;border:1px solid var(--mint);
+  transform:translate(-50%, -50%);touch-action:none;-webkit-user-select:none;user-select:none;
+}
+#stageWrap .motionHandle:active {cursor:grabbing}
+@media (min-width:861px) and (max-width:1024px) {
+  #cutView .inspector .panels button {font-size:.78rem}
+  #cutView .inspector .panels svg {width:14px}
+  #motionPanel {padding:10px}
+}
+@media (max-width:860px) {
+  #cutView.hasMotion {grid-template-areas:"viewer" "inspector" "timeline" "shots"}
+  #motionPanel {max-height:min(52dvh,440px)}
+}
+@media (pointer:coarse) {
+  #motionPanel :is(button,input,select) {min-height:48px}
+  #motionPanel :is(input,select) {font-size:1rem}
+}

@@ -1,0 +1,215 @@
+/* AI 分镜规划控件：弹窗内自适应、窄屏 0 横向溢出 */
+.splanner {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface, rgba(127, 127, 127, 0.04));
+}
+
+.splannerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.splannerActions button {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.splannerNote {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--note);
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+.splannerStatus {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.splannerError {
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(220, 80, 80, 0.45);
+  background: rgba(220, 80, 80, 0.08);
+  color: var(--ink);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.splannerPreview {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.splannerPreviewHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  min-width: 0;
+}
+
+.splannerPreviewHead strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.splannerPreviewBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.splannerPages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: var(--note);
+  overflow-wrap: anywhere;
+}
+
+.splannerPager {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.splannerChapters {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.splannerChapter {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.splannerChapterTitle {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.splannerShots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.splannerShot {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg, transparent);
+}
+
+.splannerShotTop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: center;
+  font-size: 0.74rem;
+  color: var(--note);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.splannerShotNo {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.splannerShotSpeaker {
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.splannerShotCaption,
+.splannerShotDirection {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+  min-width: 0;
+}
+
+.splannerLabel {
+  display: inline-block;
+  margin-inline-end: 6px;
+  font-size: 0.7rem;
+  color: var(--note);
+}
+
+
+.splannerEmpty {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--note);
+  overflow-wrap: anywhere;
+}
+
+.splannerTiming {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.splanner button:focus-visible {
+  outline: 2px solid var(--accent, #3b82f6);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .splannerShot {
+    padding: 5px 8px;
+  }
+
+  .splannerShotDirection {
+    font-size: 0.76rem;
+  }
+
+  .splanner {
+    padding: 8px 9px;
+  }
+
+  .splannerPreviewHead {
+    align-items: flex-start;
+  }
+}

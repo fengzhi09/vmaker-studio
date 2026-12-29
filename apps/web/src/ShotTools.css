@@ -1,0 +1,170 @@
+.shotTools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-inline-size: 0;
+  container: toolbar / inline-size;
+}
+.formPicker {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-inline-size: 0;
+  font-size: .8rem;
+  color: var(--note);
+}
+.formPicker legend { float: inline-start; padding: 0; white-space: nowrap; }
+.formOptions {
+  display: flex;
+  gap: 2px;
+  background: var(--black);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 2px;
+  min-inline-size: 0;
+}
+.formOptions label { position: relative; display: flex; flex: auto; cursor: pointer; }
+.formOptions label span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 28px;
+  flex: auto;
+  padding-inline: 10px;
+  border-radius: 5px;
+  font-size: .78rem;
+  white-space: nowrap;
+}
+.formOptions label:hover { color: var(--ink); }
+.formOptions input:checked + span {
+  color: var(--mint);
+  background: #25403b;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px #67c6aa55;
+}
+.formOptions input:focus-visible + span,
+.addLocal:focus-within,
+.shotDirection summary:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.shotButtons { display: flex; gap: 8px; margin-inline-start: auto; }
+.shotButtons .minor { display: inline-flex; min-block-size: 34px; padding: 5px 10px; font-size: .78rem; gap: 5px; }
+.shotButtons .regen { background: #243a36; color: var(--mint); border-color: #40685f; }
+.shotButtons .regen:hover { background: #2d4944; }
+.shotButtons .addLocal { position: relative; }
+.shot3dWarn {
+  flex: 1 0 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid #ffb86b55;
+  background: #ffb86b14;
+  color: #ffd08a;
+  font-size: .78rem;
+  line-height: 1.45;
+}
+.shot3dWarn button {
+  flex: none;
+  min-block-size: 28px;
+  padding: 3px 10px;
+  font-size: .76rem;
+  color: var(--mint);
+}
+.shot3dReady {
+  flex: 1 0 100%;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #74e8c544;
+  background: #74e8c512;
+  color: var(--mint);
+  font-size: .78rem;
+}
+.shot3dPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid #74e8c53a;
+  background: #74e8c512;
+  color: var(--mint);
+  font-size: .72rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.shotOptions .liveToggle {
+  min-block-size: 28px;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  font-size: .78rem;
+  color: var(--note);
+}
+.shotOptions .liveToggle[aria-pressed=true] { background: #25403b; color: var(--mint); border-color: #40685f; }
+.shotButtons .addLocal:hover { background: #30353c; border-color: #525966; }
+.shotButtons svg { inline-size: 15px; }
+.formOptions input[type=radio], .addLocal input, .clipHelp {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: clip;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  border: 0;
+  margin: -1px;
+  white-space: nowrap;
+}
+.shotDirection {
+  inline-size: 100%;
+  min-inline-size: 0;
+  color: var(--note);
+  font-size: .78rem;
+}
+.shotDirection summary {
+  cursor: pointer;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: clip;
+  min-block-size: 24px;
+  line-height: 24px;
+}
+.shotDirection summary span:first-child { margin-inline-end: 10px; color: var(--mint); }
+.shotDirection[open] summary span + span { display: none; }
+.shotDirection label { margin-block: 5px; }
+#clipJob { width: 500px; overflow-wrap: anywhere; }
+#clipJob p:last-of-type { margin-block: 12px 0; }
+#clipJob [role=alert] { color: #ffae9d; }
+#clipJob progress { inline-size: 100%; accent-color: var(--mint); }
+.clipRequests {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 12px;
+  max-block-size: 40dvh;
+  list-style: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--body);
+  border-radius: 8px;
+  line-height: 1.65;
+  font-size: .82rem;
+}
+.clipRequests b { display: block; color: var(--mint); }
+@container toolbar (inline-size < 555px) {
+  .formPicker, .shotButtons { inline-size: 100%; }
+  .formOptions, .shotButtons .minor { flex: auto; }
+  .formOptions label span { padding-inline: 5px; }
+}
+@container toolbar (inline-size < 316px) {
+  .formPicker { flex-wrap: wrap; gap: 6px; }
+  .formOptions { inline-size: 100%; }
+}
+@media (pointer: coarse) {
+  .formOptions label span, .shotButtons .minor, .shotDirection summary { min-block-size: 46px; }
+  .shotDirection summary { line-height: 46px; }
+}

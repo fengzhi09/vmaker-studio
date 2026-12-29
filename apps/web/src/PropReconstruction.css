@@ -1,0 +1,341 @@
+/* 结构稿建模面板：全宽紧凑布局；唯一输入为上方已确认的 30 格结构设计稿。 */
+.propRecon {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  box-sizing: border-box;
+  border: 1px solid #96acff3a;
+  border-radius: 9px;
+  padding: 6px 10px;
+  background: #96acff0a;
+}
+.propRecon *, .propRecon *::before, .propRecon *::after { box-sizing: border-box; }
+.propRecon > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  color: var(--ink);
+  font-size: .82rem;
+}
+.propRecon > summary::-webkit-details-marker { display: none; }
+.propRecon > summary::before {
+  content: '▸';
+  color: var(--mint);
+  flex: none;
+  display: inline-block;
+  transition: transform .15s;
+}
+.propRecon[open] > summary::before { transform: rotate(90deg); }
+.propReconTag {
+  margin-inline-start: auto;
+  font-size: .7rem;
+  color: var(--mint);
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #74e8c514;
+  border: 1px solid #74e8c533;
+}
+.propReconBody {
+  margin-top: 6px;
+  display: grid;
+  gap: 8px;
+  min-inline-size: 0;
+}
+.propReconStatic {
+  display: grid;
+  gap: 8px;
+  min-inline-size: 0;
+}
+.propReconCopy,
+.propReconHint,
+.propReconNotice,
+.propReconError {
+  margin: 0;
+  font-size: .76rem;
+  line-height: 1.45;
+  color: var(--note);
+  overflow-wrap: anywhere;
+}
+.propReconCopy { color: var(--ink); }
+.propReconError { color: #ffae9d; }
+.propReconNotice { color: var(--mint); }
+.propReconWarn {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: .76rem;
+  line-height: 1.4;
+  color: #ffd18d;
+  overflow-wrap: anywhere;
+}
+.propReconWarn button { min-height: 28px; padding: 3px 10px; }
+.propReconOk { color: var(--mint); }
+.propReconBad, .propReconHint .propReconBad { color: #ffae9d; }
+.propReconBad { margin: 0; font-size: .76rem; line-height: 1.4; overflow-wrap: anywhere; }
+
+.propReconControls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  align-items: end;
+  min-inline-size: 0;
+}
+
+/* 共用道具 3D 参数：代码建模与结构稿建模共享，始终可见。 */
+.propForm fieldset.propSharedFields {
+  margin-block-start: 8px;
+  padding: 8px 10px 9px;
+  border: 1px solid #96acff3a;
+  border-radius: 9px;
+  background: #96acff0a;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 10px;
+  min-inline-size: 0;
+}
+.propForm fieldset.propSharedFields > legend {
+  padding-inline: 4px;
+  color: var(--ink);
+  font-size: .76rem;
+}
+.propForm .propSharedField {
+  display: grid;
+  gap: 3px;
+  align-content: start;
+  min-inline-size: 0;
+}
+.propForm .propSharedFieldHead {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-inline-size: 0;
+  min-block-size: 20px;
+}
+.propForm .propSharedFieldHead label {
+  display: inline;
+  margin: 0;
+  min-inline-size: 0;
+  color: var(--note);
+  font-size: .76rem;
+}
+.propForm .propSharedField input,
+.propForm .propSharedField select {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 32px;
+  padding: 4px 8px;
+  margin: 0;
+  font: inherit;
+  font-size: .8rem;
+}
+.propForm .propSharedField input[aria-invalid="true"] { border-color: #ffae9d; }
+.propForm .propSharedHint,
+.propForm .propSharedError {
+  margin: 0;
+  font-size: .7rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.propForm .propSharedHint { color: var(--note); }
+.propForm .propSharedError { color: #ffae9d; }
+.propRecon label {
+  display: grid;
+  gap: 3px;
+  min-inline-size: 0;
+  font-size: .76rem;
+  color: var(--note);
+}
+.propReconField {
+  display: grid;
+  gap: 3px;
+  min-inline-size: 0;
+}
+.propReconFieldHead {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-inline-size: 0;
+  min-block-size: 20px;
+}
+.propReconFieldHead label { display: inline; min-inline-size: 0; }
+.propRecon input:not([type="file"]),
+.propRecon select {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 32px;
+  padding: 4px 8px;
+  margin: 0;
+  font: inherit;
+  font-size: .8rem;
+}
+.propRecon input[aria-invalid="true"] { border-color: #ffae9d; }
+
+.propRecon fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 6px 8px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  background: #ffffff03;
+}
+.propRecon legend { padding-inline: 4px; color: var(--ink); font-size: .76rem; }
+
+.propRecon img {
+  max-inline-size: 100%;
+  block-size: auto;
+  border-radius: 6px;
+  display: block;
+}
+.propReconSheet { margin: 0; display: grid; gap: 2px; min-inline-size: 0; }
+.propReconSheet img {
+  inline-size: 100%;
+  block-size: 112px;
+  object-fit: contain;
+  background: #fff;
+}
+
+.propReconActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+}
+.propReconActions .primary, .propReconActions .minor { min-height: 32px; padding: 4px 12px; }
+.propReconActions .propReconHint { flex: 1 1 12rem; }
+
+.propReconResult {
+  display: grid;
+  gap: 6px;
+  padding: 7px 9px;
+  border: 1px solid #74e8c53a;
+  border-radius: 9px;
+  background: #74e8c50a;
+  min-inline-size: 0;
+}
+.propReconResultHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.propReconResultHead h4 { margin: 0; font-size: .82rem; color: var(--ink); }
+.propReconResultHead span { font-size: .7rem; color: var(--note); overflow-wrap: anywhere; }
+.propReconCompare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-inline-size: 0;
+}
+.propReconCompare > figure {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  min-inline-size: 0;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #10151b;
+  font-size: .72rem;
+  color: var(--note);
+}
+.propReconCompare > figure > figcaption { color: var(--ink); font-weight: 600; }
+.propReconCompare > figure > img {
+  inline-size: 100%;
+  block-size: 106px;
+  object-fit: contain;
+  background: #fff;
+}
+.propReconCompare .modelPreview {
+  width: 100%;
+  min-inline-size: 0;
+  margin: 0;
+}
+.propReconCompare .modelPreview canvas {
+  width: 100%;
+  height: 106px;
+  max-inline-size: 100%;
+  display: block;
+  border-radius: 6px;
+  background: #f1f2f3;
+}
+.propReconCompare .modelPreview p { margin: 4px 0 0; }
+.propReconCompare a { color: var(--mint); font-size: .72rem; overflow-wrap: anywhere; }
+.propReconMetrics {
+  margin: 0;
+  display: grid;
+  gap: 3px;
+  font-size: .74rem;
+}
+.propReconMetrics > div {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px;
+  min-inline-size: 0;
+}
+.propReconMetrics dt { color: var(--note); white-space: nowrap; }
+.propReconMetricHead {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+.propReconMetrics dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.propReconIssues {
+  display: grid;
+  gap: 2px;
+  font-size: .74rem;
+  line-height: 1.45;
+  color: #ffd18d;
+  overflow-wrap: anywhere;
+}
+.propReconIssues strong { font-weight: 600; }
+.propReconWarnings { margin: 0; padding-inline-start: 1.1rem; color: #ffd18d; }
+.propReconStaticNote {
+  margin: 0;
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1px solid #ffd18d55;
+  background: #ffd18d12;
+  color: #ffe1b5;
+  font-size: .74rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+/* 道具编辑弹窗：上区两列紧凑，下区结构稿面板全宽；底部操作固定可见。 */
+.assetForm.designForm.propForm { width: min(920px, calc(100vw - 24px)); max-width: none; max-height: 94dvh; }
+.assetForm.designForm.propForm > form > footer { padding-block: 8px; margin-block-start: 8px; }
+.propVisualFields { align-items: start; }
+.propForm .assetVisualPreview img { width: 100%; max-height: 118px; object-fit: contain; background: #fff; }
+.propForm .assetVisualFields textarea { min-height: 0; }
+.propForm .asset3dBox { padding: 8px; gap: 6px; }
+.propForm .propReconSlotWrap { min-inline-size: 0; margin-block-start: 4px; }
+.propForm .propTopEmpty { padding: 12px; }
+
+.assetToolActions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.assetToolActions > button { flex: 0 0 auto; }
+
+@media (width <= 560px) {
+  .propForm fieldset.propSharedFields { grid-template-columns: minmax(0, 1fr); }
+  .propReconMetrics > div { grid-template-columns: max-content minmax(0, 1fr); }
+  .propReconCompare { gap: 5px; }
+  .propReconCompare > figure > img, .propReconCompare .modelPreview canvas { block-size: 90px; height: 90px; }
+  .assetTools:has(.assetToolActions) .assetToolActions { grid-column: 1 / -1; display: flex; }
+  .assetTools:has(.assetToolActions) .assetToolActions > button { flex: 1 1 0; }
+}

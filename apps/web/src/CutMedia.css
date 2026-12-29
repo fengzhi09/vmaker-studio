@@ -1,0 +1,157 @@
+/* Cut 媒体预览补充：AI 入口、配音状态、静音切换与有图热区 */
+#cutView .viewer {grid-template-rows:auto minmax(0,1fr) auto auto}
+.stageHeading {min-width:0}
+#shotName {flex:1 1 auto;min-width:0}
+.stageActions {min-width:0;flex:0 0 auto;flex-wrap:nowrap}
+.stageActions button {min-height:32px}
+.aiMediaButton,
+.aiMediaButton:enabled:hover {
+  color:#0c2821!important;
+  border-color:transparent!important;
+  background:var(--mint)!important;
+  font-weight:650;
+}
+.aiMediaButton:enabled:hover {background:#9af5d9!important;color:#071e19!important}
+.aiMediaButton:enabled:active {background:#56cda9!important;color:#071e19!important}
+.aiMediaButton svg {width:15px;height:15px;stroke-width:1.6}
+
+#stageWrap.with-image #titleHit {right:5%}
+#stageWrap.with-image #captionHit {inset:65% 6% auto 6%;height:27%}
+.clipPlay {flex-wrap:wrap}
+.mdlg-stage .clipPlay {width:100%;min-height:36px}
+.clipPlay span {font-size:.75rem;font-variant-numeric:tabular-nums;color:var(--note)}
+
+.narrationBar {
+  display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;
+  min-width:0;min-height:26px;padding:0 2px 8px;
+  color:var(--note);font-size:.77rem;line-height:1.45;
+}
+.narrationDot {width:7px;height:7px;border-radius:50%;background:#788290;flex:none}
+.narrationText {min-width:0;overflow-wrap:anywhere}
+.narrationBar.ready {color:#a9efd9}
+.narrationBar.ready .narrationDot {background:var(--mint);box-shadow:0 0 0 3px #74e8c51a}
+.narrationBar.warn {color:#f4cf95}
+.narrationBar.warn .narrationDot {background:#f1b85b}
+.narrationBar.error {color:#ffae9d}
+.narrationBar.error .narrationDot {background:#ff8b78}
+
+.edit3dTip {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px 2px 9px;
+  border-radius: 999px;
+  border: 1px solid #4ea99155;
+  background: #17433d55;
+  color: #b7f5e2;
+  font-size: 0.74rem;
+  max-width: 100%;
+}
+.edit3dTip > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.edit3dTipAction {
+  min-height: 22px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--mint);
+  background: #63e4c022;
+  color: var(--mint);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.edit3dTipAction:hover {
+  background: var(--mint);
+  color: #08201b;
+}
+.edit3dTipClose {
+  min-height: 20px;
+  min-width: 20px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--note);
+  font-size: 0.88rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.edit3dTipClose:hover {
+  color: #fff;
+}
+
+#cutView .transport {min-width:0}
+#cutView .transport > * {min-width:0}
+#cutView .playControls,
+#cutView .playOptions {flex-wrap:nowrap}
+#mute {
+  height:32px;min-height:32px;padding:0 8px;gap:5px;
+  flex:none;font-size:.75rem;
+}
+#mute[aria-pressed="true"],
+#mute[aria-pressed="true"]:enabled:hover {
+  color:#ffae9d;background:#ffae9d14;
+}
+#mute[aria-pressed="true"] {box-shadow:inset 0 0 0 1px #ffae9d3d}
+#mute svg {width:17px;height:17px}
+
+@container (width < 560px) {
+  #mute {width:32px;padding:0}
+  #mute .muteText {display:none}
+}
+@container (width < 520px) {
+  .stageActions {gap:2px}
+  .stageActions .cutActionText,
+  .stageActions .divider {display:none}
+  .stageActions button {padding-inline:6px}
+}
+@container (width < 430px) {
+  #mute {width:29px;height:30px;min-height:30px}
+  .aiMediaButton {font-size:.75rem;gap:4px;padding-inline:7px}
+}
+@container (width < 360px) {
+  #mute {width:28px}
+  .aiMediaButton {padding-inline:5px;gap:3px;font-size:.72rem}
+  .aiMediaButton svg {display:none}
+  .stageActions button {min-height:30px}
+}
+
+/* 窄屏：有图热区随画面等比缩放，控制条不挤出预览区 */
+@media (max-width:860px) {
+  #cutView .viewer {grid-template-rows:auto auto auto auto}
+  #cutView .stage {min-height:0}
+  .narrationBar {padding-bottom:6px}
+}
+@media (max-width:860px) {
+  .topbar {min-width:0}
+  .topbar > * {min-width:0}
+  .topbar .tools {
+    min-width:0;max-width:100%;gap:2px;
+    overflow-x:auto;overflow-y:hidden;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .topbar .tools::-webkit-scrollbar {display:none}
+  .topbar .tools > * {flex:0 0 auto}
+  .topbar .tools > button {padding-inline:7px;gap:5px}
+  .topbar .tools > button svg {width:16px;height:16px}
+}
+@media (max-width:720px) {
+  .topbar .tools {gap:1px}
+  .topbar .tools .minor,
+  .topbar .tools .primary {min-height:32px;padding-inline:8px;font-size:.75rem}
+  .topbar .tools > button {min-height:32px;padding-inline:6px;font-size:.75rem}
+  #export {padding-inline:8px}
+}
+@media (max-width:470px) {
+  .topbar .tools > button {padding-inline:5px;gap:3px;font-size:.72rem}
+  .topbar .tools > button svg {width:15px;height:15px}
+  .stageHeading {gap:5px}
+  .narrationBar {font-size:.72rem;min-height:24px}
+  .transport {gap:0}
+  .playOptions {gap:2px}
+  .playControls {gap:2px}
+}

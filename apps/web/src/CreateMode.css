@@ -1,0 +1,1238 @@
+/* vmaker v5 新建工程：手动/自动制作模式卡片与自动估算 */
+
+#pasteDialog.cmCreate {
+  width: 620px;
+  max-height: calc(100dvh - 24px);
+  overflow: hidden;
+  padding: 18px 20px;
+}
+
+#pasteDialog.cmCreate[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+#pasteDialog.cmCreate > header {
+  flex: none;
+  margin-bottom: 12px;
+}
+
+#pasteDialog.cmCreate > .cm-scrollBody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-inline-end: 4px;
+}
+
+#pasteDialog.cmCreate > footer {
+  flex: none;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+#pasteDialog.cmCreate.cmPrepWide {
+  width: min(1040px, calc(100vw - 24px));
+}
+
+#pasteDialog .cm-seriesRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 82px 82px;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+#pasteDialog .cm-seriesRow label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--note);
+  min-width: 0;
+}
+
+#pasteDialog .cm-seriesRow input {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+#pasteDialog .cm-dramaToggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 6px 0 8px;
+  font-size: 0.79rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+#pasteDialog .cm-dramaToggle input {
+  width: 15px;
+  height: 15px;
+  margin: 2px 0 0;
+  accent-color: var(--mint);
+  flex: none;
+}
+
+#pasteDialog .cm-dramaInfo {
+  margin: 0 0 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid #74e8c544;
+  background: #74e8c512;
+  color: var(--mint);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.projectListTools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.projectSearch {
+  width: 210px;
+  min-width: 0;
+  padding: 5px 9px;
+  font-size: 0.82rem;
+}
+
+.seriesGroup {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #ffffff04;
+  padding: 6px 8px;
+  margin-bottom: 8px;
+}
+
+.seriesGroupHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  cursor: pointer;
+  padding: 4px 2px;
+  font-size: 0.86rem;
+}
+
+.seriesGroupName {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.seriesGroupMeta {
+  color: var(--note);
+  font-size: 0.76rem;
+  margin-inline-end: auto;
+}
+
+.seriesNextBtn, .seasonAddBtn {
+  min-height: 26px;
+  padding: 2px 8px;
+  font-size: 0.74rem;
+  color: var(--mint);
+}
+
+.seriesSeasons {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.seasonBlock, .standaloneGroup {
+  display: grid;
+  gap: 4px;
+}
+
+.seasonHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px;
+  color: var(--note);
+  font-size: 0.76rem;
+}
+
+.projectRowWrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.projectRowWrap > .projectRow {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.projectEpTag {
+  display: inline-block;
+  margin-inline-end: 6px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #74e8c51c;
+  color: var(--mint);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.projectRowDel {
+  flex: none;
+  min-height: 30px;
+  padding: 3px 8px;
+  font-size: 0.76rem;
+  color: #ffaea3;
+  border-color: #ff8e7f33;
+}
+
+.projectRowConfirm {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+
+.projectRowDanger {
+  min-height: 30px;
+  padding: 3px 8px;
+  font-size: 0.76rem;
+  background: #952e26;
+  color: #fff;
+}
+
+#pasteDialog .cm-modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+#pasteDialog .cm-modes legend {
+  grid-column: 1 / -1;
+  padding: 0;
+  margin-bottom: 2px;
+  color: var(--note);
+  font-size: 0.8rem;
+}
+
+#pasteDialog .cm-mode {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--raised);
+  cursor: pointer;
+  min-width: 0;
+  transition: border-color 0.14s, background-color 0.14s, box-shadow 0.14s;
+}
+
+#pasteDialog .cm-mode:hover {
+  border-color: #525966;
+}
+
+#pasteDialog .cm-mode:has(input:checked) {
+  border-color: var(--mint);
+  background: #1b2f2b;
+  box-shadow: 0 0 0 1px #74e8c52a;
+}
+
+#pasteDialog .cm-mode:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+#pasteDialog .cm-mode input[type='radio'] {
+  accent-color: var(--mint);
+  margin: 3px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  flex: none;
+  width: 15px;
+  height: 15px;
+  min-width: 0;
+}
+
+#pasteDialog .cm-mode-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  white-space: normal;
+}
+
+#pasteDialog .cm-mode-text strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+#pasteDialog .cm-mode-text small {
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: var(--note);
+  overflow-wrap: anywhere;
+}
+
+#pasteDialog .cm-auto {
+  margin: 0 0 12px;
+  padding: 11px 12px;
+  border: 1px solid #3a4650;
+  border-radius: 10px;
+  background: #171b20;
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+
+#pasteDialog .cm-auto p {
+  margin: 0;
+}
+
+#pasteDialog .cm-hint,
+#pasteDialog .cm-note {
+  color: var(--note);
+  font-size: 0.775rem;
+  line-height: 1.55;
+  white-space: normal;
+}
+
+#pasteDialog .cm-warn {
+  color: #ffae9d;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+#pasteDialog .cm-preview {
+  margin: 0;
+  padding: 0 0 0 18px;
+  max-height: 168px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  gap: 7px;
+  border-top: 1px solid var(--edge);
+  border-bottom: 1px solid var(--edge);
+  padding-block: 7px;
+  padding-right: 4px;
+}
+
+#pasteDialog .cm-preview li {
+  display: grid;
+  gap: 2px;
+  color: var(--note);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+#pasteDialog .cm-preview-head {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+#pasteDialog footer #newStory {
+  white-space: normal;
+  text-align: center;
+  max-width: 100%;
+}
+
+@media (max-width: 520px) {
+  #pasteDialog .cm-modes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+#pasteDialog .cm-routes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 12px;
+  border-radius: 11px;
+  background: var(--black);
+  border: 1px solid var(--edge);
+}
+
+#pasteDialog .cm-routes button {
+  min-height: 34px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: var(--note);
+  transition: background-color 0.14s, color 0.14s;
+}
+
+#pasteDialog .cm-routes button[aria-selected='true'] {
+  background: #203b36;
+  color: var(--mint);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px #74e8c53d;
+}
+
+#pasteDialog .cm-subToggle {
+  display: inline-flex;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+#pasteDialog .cm-subToggle button {
+  min-height: 28px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--note);
+  font-size: 0.78rem;
+}
+
+#pasteDialog .cm-subToggle button[aria-pressed='true'] {
+  border-color: #74e8c555;
+  background: #74e8c516;
+  color: var(--mint);
+  font-weight: 600;
+}
+
+#pasteDialog .cm-field {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 11px;
+}
+
+#pasteDialog .cm-field label {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--note);
+}
+
+#pasteDialog .cm-field input,
+#pasteDialog .cm-field textarea {
+  margin: 0;
+}
+
+#pasteDialog .cm-moodBar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 11px;
+}
+
+#pasteDialog .cm-moodLabel {
+  flex: none;
+  white-space: nowrap;
+  font-size: 0.78rem;
+  color: var(--note);
+  margin-inline-end: 2px;
+}
+
+#pasteDialog .cm-moodPill {
+  min-height: 29px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #ffffff05;
+  color: var(--ink);
+  font-size: 0.78rem;
+  transition: border-color 0.14s, background-color 0.14s, color 0.14s;
+}
+
+#pasteDialog .cm-moodPill:hover {
+  border-color: #74e8c566;
+}
+
+#pasteDialog .cm-moodPill[aria-pressed='true'] {
+  border-color: var(--mint);
+  background: #74e8c51c;
+  color: var(--mint);
+  font-weight: 600;
+}
+
+#pasteDialog .cm-mvAudioRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 11px;
+}
+
+#pasteDialog .cm-mvAudioRow select {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  min-height: 32px;
+  padding: 4px 8px;
+  font-size: 0.8rem;
+}
+
+#pasteDialog .cm-uploadAudioBtn {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px dashed var(--line);
+  background: #ffffff06;
+  color: var(--ink);
+  font-size: 0.78rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#pasteDialog .cm-uploadAudioBtn:hover {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+#pasteDialog .cm-uploadAudioBtn input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+#pasteDialog .cm-more {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: #ffffff03;
+  padding: 8px 11px;
+  margin-top: 4px;
+}
+
+#pasteDialog .cm-more > summary {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: var(--ink);
+  list-style: none;
+}
+
+#pasteDialog .cm-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+#pasteDialog .cm-more > summary::before {
+  content: '▸';
+  color: var(--mint);
+  flex: none;
+  display: inline-block;
+  transition: transform 0.15s;
+}
+
+#pasteDialog .cm-more[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+#pasteDialog .cm-more > summary span {
+  margin-inline-start: auto;
+  font-size: 0.74rem;
+  color: var(--note);
+  text-align: end;
+}
+
+#pasteDialog .cm-moreBody {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--edge);
+}
+
+#pasteDialog .cm-fieldHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 5px;
+}
+
+#pasteDialog .cm-fieldHead label {
+  margin: 0;
+}
+
+#pasteDialog .cm-smartFillBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 26px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid #4ea99166;
+  background: #17433d55;
+  color: var(--mint);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+#pasteDialog .cm-smartFillBtn:hover:not(:disabled) {
+  border-color: var(--mint);
+  background: #17433d99;
+}
+
+#pasteDialog .cm-smartFillBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#pasteDialog .cm-smartHint {
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #4ea99155;
+  background: #17433d44;
+  color: var(--mint);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+#pasteDialog .cm-quickLaunch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 2px 0 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--edge);
+  background: #ffffff04;
+}
+
+#pasteDialog .cm-quickLaunch > span {
+  font-size: 0.78rem;
+  color: var(--note);
+  white-space: nowrap;
+}
+
+#pasteDialog .cm-quickLaunch > div {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+#pasteDialog .cm-quickLaunch button {
+  min-height: 30px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--edge);
+  background: #ffffff06;
+  color: var(--note);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+
+#pasteDialog .cm-quickLaunch button[aria-pressed=true] {
+  border-color: var(--mint);
+  background: #17433d88;
+  color: var(--mint);
+  font-weight: 600;
+}
+
+#pasteDialog .cm-expertOverride {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px dashed var(--edge);
+  background: #ffffff02;
+}
+
+#pasteDialog .cm-expertOverride > summary {
+  cursor: pointer;
+  font-size: 0.76rem;
+  color: var(--note);
+}
+
+#pasteDialog .cm-expertOverride[open] > summary {
+  margin-bottom: 8px;
+  color: var(--mint);
+}
+
+#pasteDialog .cm-modeStrip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 11px;
+  border-radius: 9px;
+  border: 1px solid #4ea99144;
+  background: #17433d33;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+#pasteDialog .cm-modeStrip strong {
+  color: var(--mint);
+  font-size: 0.78rem;
+}
+
+#pasteDialog .cm-modeStrip span {
+  color: var(--note);
+}
+
+#pasteDialog .cm-mvMusicPills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+#pasteDialog .cm-mvModelRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+#pasteDialog .cm-mvModelRow select {
+  flex: 1;
+  min-width: 0;
+}
+
+#pasteDialog .cm-cfgLink {
+  min-height: 30px;
+  padding: 3px 10px;
+  font-size: 0.76rem;
+  white-space: nowrap;
+}
+
+#pasteDialog .cm-sampleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--edge);
+  background: #ffffff08;
+  color: var(--note);
+  font-size: 0.73rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+#pasteDialog .cm-sampleBtn:hover:not(:disabled) {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+#pasteDialog .cm-seriesStrip {
+  display: grid;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid #4ea99144;
+  background: #17433d28;
+}
+
+#pasteDialog .cm-seriesStripHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--mint);
+}
+
+#pasteDialog .cm-dramaKindRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#pasteDialog .cm-source { display: flex; gap: 6px; border-bottom: 1px solid var(--line); margin-block-end: 14px; }
+#pasteDialog .cm-source button { padding: 6px 10px 10px; border-radius: 0; }
+#pasteDialog .cm-source [aria-pressed=true] { color: var(--mint); border-block-end: 2px solid var(--mint); }
+#pasteDialog > label { margin-block-end: 5px; }
+#pasteDialog > textarea { margin-block-end: 12px; }
+#pasteDialog .formPicker { margin-block-end: 10px; }
+#pasteDialog .cm-hint { margin-block: 4px 0; }
+#pasteDialog .cm-script { margin-block-end: 14px; }
+#pasteDialog .cm-script > div { display: flex; align-items: center; justify-content: space-between; margin-block-end: 7px; }
+#pasteDialog .cm-script .minor { min-block-size: 28px; padding-block: 3px; }
+#pasteDialog .cm-auto summary { cursor: pointer; color: var(--mint); font-size: .8rem; }
+
+@media (max-width: 720px) {
+  .wideDialog .projectListHead { flex-direction:column; align-items:stretch; gap:8px; }
+  .wideDialog .projectListTools { width:100%; min-width:0; }
+  .wideDialog .projectListTools .minor { flex:none; }
+  .wideDialog .projectSearch { flex:1 1 auto; width:auto; min-width:0; }
+  .wideDialog .projectList { grid-template-columns:minmax(0,1fr); min-width:0; }
+  .wideDialog :is(.projectList > *, .seriesGroup, .seriesSeasons, .seasonBlock, .standaloneGroup, .seriesGroupHead) { min-width:0; }
+  .wideDialog :is(.seriesGroupName, .seriesGroupMeta) { min-width:0; overflow-wrap:anywhere; }
+  .wideDialog .seriesNextBtn { flex:none; margin-inline-start:auto; }
+  .wideDialog .projectRowWrap { width:100%; min-width:0; }
+  .wideDialog .projectRow { flex-direction:column; align-items:stretch; gap:4px; }
+  .wideDialog .projectRowName { flex-wrap:wrap; overflow:visible; white-space:normal; overflow-wrap:anywhere; }
+  .wideDialog .projectRowConfirm { flex:0 1 auto; flex-wrap:wrap; justify-content:flex-end; min-width:0; }
+  .wideDialog .projectRowMeta { line-height:1.4; }
+}
+
+@media (width <= 480px) {
+  #pasteDialog { padding: 15px; }
+  #pasteDialog .cm-routes button { font-size: 0.77rem; padding-inline: 4px; gap: 3px; }
+  #pasteDialog .cm-routes button svg { display: none; }
+  #pasteDialog .cm-more > summary { white-space: nowrap; }
+  #pasteDialog .cm-more > summary span { white-space: normal; font-size: 0.71rem; }
+  #pasteDialog .formPicker { flex-wrap: wrap; gap: 6px; }
+  #pasteDialog .formOptions { flex: auto; }
+  #pasteDialog .formOptions label span { padding-inline: 5px; }
+  #pasteDialog .cm-source button { flex: auto; padding-inline: 2px; }
+  #pasteDialog > :is(input,textarea) { font-size: 1rem; }
+}
+
+.cm-checkpointPick {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: var(--note);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.cm-checkpointPick span {
+  white-space: nowrap;
+}
+.cm-checkpointPick select {
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+}
+
+
+/* 新建视频 Dialog：小屏优先、底部固定可见、确认清单与草稿编辑 */
+#pasteDialog.cmCreate > footer button {
+  white-space: normal;
+  max-width: 100%;
+}
+
+#pasteDialog .cm-mvAudioRow.cm-mvAudioStack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+}
+
+#pasteDialog .cm-mvAudioStack .cm-mvModelRow {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+#pasteDialog .cm-trackPicked {
+  margin: 0;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid #74e8c555;
+  background: #17433d44;
+  color: var(--mint);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+#pasteDialog .cm-scriptCost {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: var(--note);
+}
+
+#pasteDialog .cm-scriptCost span {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--edge);
+  background: #ffffff05;
+}
+
+#pasteDialog .cm-draftShots {
+  display: grid;
+  gap: 9px;
+  margin: 8px 0;
+  padding: 0 0 0 18px;
+}
+
+#pasteDialog .cm-draftShot {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+#pasteDialog .cm-draftShot label {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--note);
+}
+
+#pasteDialog .cm-draftShot :is(input, textarea) {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+}
+
+#pasteDialog .cm-draftMore {
+  justify-self: start;
+  margin-block-end: 6px;
+  white-space: normal;
+  text-align: start;
+}
+
+#pasteDialog .cm-prepEntry {
+  display: grid;
+  gap: 5px;
+  justify-items: start;
+}
+
+#pasteDialog .cm-prepEntry .minor {
+  white-space: normal;
+  text-align: start;
+}
+
+#pasteDialog .cm-confirmBody {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+#pasteDialog .cm-confirmSummary {
+  display: grid;
+  gap: 6px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid #4ea99155;
+  background: #17433d33;
+}
+
+#pasteDialog .cm-confirmHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-width: 0;
+}
+
+#pasteDialog .cm-confirmHead strong {
+  color: var(--mint);
+  font-size: 0.95rem;
+}
+
+#pasteDialog .cm-confirmHead span {
+  color: var(--ink);
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+
+#pasteDialog .cm-confirmSummary .cm-hint {
+  margin: 0;
+}
+
+#pasteDialog .cm-confirmBody .cm-auto {
+  margin: 0;
+}
+
+#pasteDialog .cm-confirmBody .cm-auto h2 {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+
+#pasteDialog .cm-confirmScope {
+  max-height: 150px;
+}
+
+#pasteDialog .cm-modelList,
+#pasteDialog .cm-warn ul {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: grid;
+  gap: 3px;
+}
+
+#pasteDialog .cm-modelList li {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--note);
+  overflow-wrap: anywhere;
+}
+
+#pasteDialog .cm-warn ul {
+  margin-top: 4px;
+}
+
+#pasteDialog .cm-authorize {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.79rem;
+  line-height: 1.5;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+#pasteDialog .cm-authorize input {
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  padding: 0;
+  accent-color: var(--mint);
+  flex: none;
+}
+
+#pasteDialog .cm-authorize span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#pasteDialog .cm-checkpointPick.cm-checkpointWide {
+  margin-left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  white-space: normal;
+}
+
+#pasteDialog .cm-briefEcho {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #ffffff06;
+  color: var(--ink);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+#pasteDialog .cm-naming > summary span {
+  max-width: 62%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  #pasteDialog.cmCreate {
+    padding: 14px;
+  }
+
+  #pasteDialog .cm-mvAudioStack .cm-mvModelRow {
+    flex-wrap: wrap;
+  }
+
+  #pasteDialog .cm-mvAudioStack .cm-mvModelRow select {
+    flex: 1 1 140px;
+  }
+
+  #pasteDialog .cm-confirmHead {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #pasteDialog .cm-naming > summary {
+    align-items: flex-start;
+  }
+
+  #pasteDialog .cm-naming > summary span {
+    max-width: 58%;
+  }
+
+  #pasteDialog .cm-confirmBody {
+    gap: 8px;
+  }
+
+  #pasteDialog .cm-confirmSummary,
+  #pasteDialog .cm-confirmBody .cm-auto {
+    padding: 9px 10px;
+  }
+}
+
+#newProjectDialog.cmNewProjectOnly {
+  width: min(460px, calc(100vw - 24px));
+}
+
+/* 一键自动成片 · 统一 3D 布景 */
+.cm-stage > summary span { white-space: normal; }
+.cm-stage .cm-moreBody { gap: 0.65rem; }
+.cm-stageToggle { align-items: flex-start; }
+.cm-stagePanel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+}
+.cm-stageGroup {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.cm-stageGroup > legend {
+  padding: 0;
+  margin-block-end: 0.35rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.cm-stageRadios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+}
+.cm-stageRadios label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  padding: 0.25rem 0.15rem;
+  cursor: pointer;
+}
+.cm-stageRadios input { accent-color: inherit; width: 1.05rem; height: 1.05rem; }
+.cm-stageRadios.cm-stageDetailRadios {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+.cm-stageDetailRadios label {
+  justify-content: center;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0.25rem 0.3rem;
+  border: 1px solid #ffffff1c;
+  border-radius: 8px;
+  background: #ffffff04;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+.cm-stageDetailRadios label:has(input:checked) {
+  border-color: var(--mint);
+  background: #74e8c514;
+}
+.cm-stageTargetModes { margin-bottom: 0.15rem; }
+.cm-stageTargetRow {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+  gap: 0.35rem 0.75rem;
+  align-items: center;
+}
+.cm-stageTargetRow > label { font-weight: 600; }
+.cm-stageTargetRow input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 44px;
+  font: inherit;
+  font-size: max(1rem, 1em);
+}
+.cm-stageTargetRow .cm-hint { grid-column: 1 / -1; margin: 0; }
+.cm-stageTargetRow .cm-warn,
+.cm-stagePanel .cm-warn { margin: 0; }
+.cm-stageDetails {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.cm-stagePersonRadios {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.cm-stagePersonRadios label {
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #ffffff1c;
+  border-radius: 8px;
+  background: #ffffff04;
+  box-sizing: border-box;
+}
+.cm-stagePersonRadios label:has(input:checked) {
+  border-color: var(--mint);
+  background: #74e8c514;
+}
+.cm-stagePersonRadios input { flex: none; margin-top: 0.15rem; }
+.cm-stagePersonRadios span { min-width: 0; white-space: normal; line-height: 1.35; }
+.cm-stagePersonMode .cm-hint { margin: 0; }
+.cm-stageSummary { margin: 0; font-size: 0.85rem; }
+.cm-bgmRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+}
+.cm-stageConfirm { border-left: 3px solid currentColor; }
+#pasteDialog .cm-stageInline {
+  margin: 10px 0 4px;
+  border-color: #4ea99188;
+  background: #17433d22;
+}
+#pasteDialog .cm-stageInline > * { min-width: 0; overflow-wrap: anywhere; }
+#pasteDialog .cm-stageInline .cm-inlineScope {
+  margin-top: 0;
+  padding: 8px 10px;
+  min-width: 0;
+}
+#pasteDialog .cm-stageInline .cm-inlineScope > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: var(--ink);
+  list-style: none;
+}
+#pasteDialog .cm-stageInline .cm-inlineScope > summary::-webkit-details-marker { display: none; }
+#pasteDialog .cm-stageInline .cm-inlineScope > summary::before { content: '▸'; color: var(--mint); flex: none; }
+#pasteDialog .cm-stageInline .cm-inlineScope[open] > summary::before { transform: rotate(90deg); }
+#pasteDialog .cm-stageInline .cm-inlineScope > summary span {
+  margin-inline-start: auto;
+  color: var(--note);
+  font-size: 0.73rem;
+  text-align: end;
+  white-space: normal;
+}
+#pasteDialog .cm-stageInline .cm-inlineScopeBody {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+  min-width: 0;
+}
+#pasteDialog .cm-stageInline .cm-inlineScopeBody > div,
+#pasteDialog .cm-stageInline .cm-inlineScopeBody > details { min-width: 0; }
+#pasteDialog .cm-stageInline .cm-inlineStart {
+  width: 100%;
+  min-height: 44px;
+  white-space: normal;
+  text-align: center;
+}
+#pasteDialog .cm-stageInline .cm-checkpointPick.cm-checkpointWide { justify-content: flex-start; }
+@media (max-width: 720px) {
+  .cm-stageDetails { grid-template-columns: minmax(0, 1fr); }
+  .cm-stageTargetRow { grid-template-columns: minmax(0, 1fr); }
+}

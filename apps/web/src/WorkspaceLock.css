@@ -1,0 +1,232 @@
+dialog.workspaceLockDialog {
+  width: min(430px, calc(100vw - 28px));
+  max-width: calc(100vw - 28px);
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line, #393e47);
+  border-radius: 14px;
+  background: #15191f;
+  color: var(--ink, #edf0f3);
+  box-shadow: 0 24px 70px #000a, 0 0 0 1px #0009;
+  overflow: auto;
+}
+
+dialog.workspaceLockDialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.workspaceLockDialog::backdrop {
+  background: radial-gradient(circle at 50% 32%, #12161d 0%, #090b0f 62%, #07090c 100%);
+  backdrop-filter: none;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.workspaceLockDialog .workspaceLockContent {
+  display: grid;
+  gap: 14px;
+  padding: 22px 22px 20px;
+}
+
+.workspaceLockDialog .workspaceLockHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+  margin: 0;
+}
+
+.workspaceLockDialog .workspaceLockBadge {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 12px;
+  border: 1px solid #2f4a43;
+  background: #1b2c28;
+  color: var(--mint, #74e8c5);
+}
+
+.workspaceLockDialog .workspaceLockBadge svg {
+  width: 21px;
+  height: 21px;
+}
+
+.workspaceLockDialog .workspaceLockHeading {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.workspaceLockDialog .workspaceLockHeading h1 {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  color: #f3f6f9;
+}
+
+.workspaceLockDialog .workspaceLockScope {
+  margin: 0;
+  color: var(--note, #a5acb8);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.workspaceLockDialog p.workspaceLockHint {
+  margin: 0;
+  color: var(--quiet, #9099a7);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.workspaceLockDialog p.workspaceLockWarning,
+.workspaceLockDialog p.workspaceLockInfo,
+.workspaceLockDialog p.workspaceLockError {
+  margin: 0;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.workspaceLockDialog p.workspaceLockWarning {
+  color: #ffd08a;
+  background: #2b2418;
+  border-color: #5b4820;
+}
+
+.workspaceLockDialog p.workspaceLockInfo {
+  color: #9ff6da;
+  background: #172a25;
+  border-color: #2f4a43;
+}
+
+.workspaceLockDialog p.workspaceLockError {
+  color: #ffb4a8;
+  background: #311d1c;
+  border-color: #6b3431;
+}
+
+.workspaceLockDialog .workspaceLockForm {
+  display: grid;
+  gap: 11px;
+}
+
+.workspaceLockDialog .workspaceLockForm label {
+  display: grid;
+  gap: 6px;
+  color: var(--note, #a5acb8);
+  font-size: 0.78rem;
+}
+
+.workspaceLockDialog .workspaceLockForm input {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--line, #393e47);
+  background: #0f1216;
+  color: var(--ink, #edf0f3);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+}
+
+.workspaceLockDialog .workspaceLockForm input::placeholder {
+  color: #737d8b;
+  letter-spacing: 0.02em;
+}
+
+.workspaceLockDialog .workspaceLockForm input:focus {
+  outline: none;
+  border-color: #74e8c5bd;
+  box-shadow: 0 0 0 2px #74e8c51a;
+}
+
+.workspaceLockDialog .workspaceLockActions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 3px;
+}
+
+.workspaceLockDialog .workspaceLockActions button {
+  min-height: 40px;
+  flex: 1 1 auto;
+  padding-inline: 14px;
+}
+
+.workspaceLockDialog .workspaceLockWide {
+  width: 100%;
+}
+
+.workspaceLockDialog .workspaceLockDisable {
+  width: 100%;
+  min-height: 38px;
+  margin-top: 1px;
+  color: #ffb4a8;
+  background: #241819;
+  border: 1px solid #4d2c2b;
+}
+
+.workspaceLockDialog .workspaceLockDisable:enabled:hover {
+  color: #ffd3cc;
+  background: #321e1e;
+  border-color: #7a3e39;
+}
+
+.workspaceLockDialog .workspaceLockFooter {
+  display: flex;
+  justify-content: center;
+  padding-top: 2px;
+}
+
+.workspaceLockDialog .workspaceLockLink {
+  min-height: 32px;
+  padding: 4px 8px;
+  border: none;
+  background: none;
+  color: var(--note, #a5acb8);
+  font-size: 0.78rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.workspaceLockDialog .workspaceLockLink:enabled:hover {
+  color: var(--mint, #74e8c5);
+  background: #ffffff0d;
+}
+
+@media (max-width: 480px) {
+  dialog.workspaceLockDialog {
+    width: calc(100vw - 16px);
+    max-width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+    border-radius: 12px;
+  }
+  .workspaceLockDialog .workspaceLockContent {
+    padding: 17px 15px 15px;
+    gap: 12px;
+  }
+  .workspaceLockDialog .workspaceLockHeader {
+    gap: 10px;
+  }
+  .workspaceLockDialog .workspaceLockBadge {
+    width: 36px;
+    height: 36px;
+  }
+  .workspaceLockDialog .workspaceLockHeading h1 {
+    font-size: 1rem;
+  }
+  .workspaceLockDialog .workspaceLockActions button {
+    min-height: 42px;
+  }
+  .workspaceLockDialog .workspaceLockForm input {
+    min-height: 44px;
+    font-size: 16px;
+  }
+}

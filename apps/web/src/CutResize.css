@@ -1,0 +1,33 @@
+#cutView { position: relative; }
+.cutResizers { display: contents; }
+#cutView.focusMode .cutResizers { display: none; }
+#cutView .cutResizers [role="separator"] {
+  position: absolute;
+  z-index: 5;
+  cursor: col-resize;
+  width: 12px;
+  inset-block: 0 6px;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  outline: none;
+}
+.cutResizers [data-resize="rail"] { grid-area: shots; right: -9px; }
+.cutResizers [data-resize="side"] { grid-area: inspector; left: -9px; }
+#cutView .cutResizers [data-resize="timeline"] {
+  grid-area: timeline;
+  inset: -6px 0 auto;
+  width: auto;
+  height: 12px;
+  cursor: row-resize;
+}
+#cutView .cutResizers [role="separator"]::after {
+  content: "";
+  display: block;
+  position: absolute;
+}
+.cutResizers [data-resize="rail"]::after { inset: 0 auto 0 1px; width: 3px; }
+.cutResizers [data-resize="side"]::after { inset: 0 1px 0 auto; width: 3px; }
+.cutResizers [data-resize="timeline"]::after { inset: 5px 0 auto; height: 3px; }
+#cutView .cutResizers :is(:hover, :focus-visible, [data-dragging])::after { background-color: var(--mint); }
+#cutView[data-custom-timeline] .timeline.expanded { height: var(--timeline); }

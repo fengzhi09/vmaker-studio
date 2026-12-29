@@ -1,0 +1,242 @@
+{
+  "id": "5a11de00-0001-4000-8000-000000000001",
+  "name": "星河旅店 S01E01 · 雨夜归客",
+  "revision": 0,
+  "series": {
+    "name": "星河旅店",
+    "season": 1,
+    "episode": 1
+  },
+  "shots": [
+    {
+      "id": "6030355b-3f32-4ada-a65d-d0cdb8fb1555",
+      "frames": 172,
+      "art": "type",
+      "form": "animation",
+      "direction": "第一镜 · 雨夜街角建立。林深对白：午夜大雨，我循着一张旧名片，来到这条早该拆迁的霓虹街角。",
+      "speaker": "林深",
+      "draft": {
+        "title": "第一镜 · 雨夜街角建立",
+        "caption": "午夜大雨，我循着一张旧名片，来到这条早该拆迁的霓虹街角。"
+      },
+      "choices": [
+        {
+          "title": "第一镜 · 雨夜街角建立",
+          "caption": "午夜大雨，我循着一张旧名片，来到这条早该拆迁的霓虹街角。",
+          "style": "night",
+          "accent": "",
+          "animation": {
+            "id": "380bb91a26a6bd05a41c143c2c5cac8f02368e6e980a180632970945332f218e",
+            "frames": 172,
+            "model": "local",
+            "prompt": "第一镜 · 雨夜街角建立 · 午夜大雨，我循着一张旧名片，来到这条早该拆迁的霓虹街角。"
+          }
+        }
+      ],
+      "selected": 0,
+      "placed": {
+        "title": "第一镜 · 雨夜街角建立",
+        "caption": "午夜大雨，我循着一张旧名片，来到这条早该拆迁的霓虹街角。",
+        "style": "night",
+        "accent": "",
+        "animation": {
+          "id": "380bb91a26a6bd05a41c143c2c5cac8f02368e6e980a180632970945332f218e",
+          "frames": 172,
+          "model": "local",
+          "prompt": "第一镜 · 雨夜街角建立 · 午夜大雨，我循着一张旧名片，来到这条早该拆迁的霓虹街角。"
+        }
+      },
+      "voice": {
+        "id": "3b824acc3ccab16a7a01dc200248f38698cb1f1bb5e0fc8710703a26aafe3b42",
+        "text": "午夜大雨，我循着一张旧名片，来到这条早该拆迁的霓虹街角。",
+        "voice": "male-qn-jingying",
+        "speed": 1,
+        "frames": 157,
+        "model": "speech-2.8-hd"
+      },
+      "cinema": {
+        "framing": "远景",
+        "angle": "平视",
+        "move": "缓推",
+        "light": "暖调侧光"
+      }
+    },
+    {
+      "id": "1df7bc24-d22e-4c99-bb02-69beb591f57d",
+      "frames": 153,
+      "art": "type",
+      "form": "animation",
+      "direction": "第二镜 · 星河旅店门口。林深对白：星河旅店，三年前那场大火之后，它不是早就永远关门了吗？",
+      "speaker": "林深",
+      "draft": {
+        "title": "第二镜 · 星河旅店门口",
+        "caption": "星河旅店，三年前那场大火之后，它不是早就永远关门了吗？"
+      },
+      "choices": [
+        {
+          "title": "第二镜 · 星河旅店门口",
+          "caption": "星河旅店，三年前那场大火之后，它不是早就永远关门了吗？",
+          "style": "night",
+          "accent": "",
+          "animation": {
+            "id": "307bd1df890a403dd0eb14f2bf601a610bbbf67a74be3ebca1b33648116326f3",
+            "frames": 153,
+            "model": "local",
+            "prompt": "第二镜 · 星河旅店门口 · 星河旅店，三年前那场大火之后，它不是早就永远关门了吗？"
+          }
+        }
+      ],
+      "selected": 0,
+      "placed": {
+        "title": "第二镜 · 星河旅店门口",
+        "caption": "星河旅店，三年前那场大火之后，它不是早就永远关门了吗？",
+        "style": "night",
+        "accent": "",
+        "animation": {
+          "id": "307bd1df890a403dd0eb14f2bf601a610bbbf67a74be3ebca1b33648116326f3",
+          "frames": 153,
+          "model": "local",
+          "prompt": "第二镜 · 星河旅店门口 · 星河旅店，三年前那场大火之后，它不是早就永远关门了吗？"
+        }
+      },
+      "voice": {
+        "id": "2c34754b8683325689d53fe4ee530d1810155ea9b710b3c1f3d9a94da5f5f305",
+        "text": "星河旅店，三年前那场大火之后，它不是早就永远关门了吗？",
+        "voice": "male-qn-jingying",
+        "speed": 1,
+        "frames": 138,
+        "model": "speech-2.8-hd"
+      },
+      "cinema": {
+        "framing": "全景",
+        "angle": "平视",
+        "move": "弧移",
+        "light": "暖调侧光"
+      }
+    },
+    {
+      "id": "2edd3076-346b-4faf-8ded-cea26bdfc6da",
+      "frames": 242,
+      "art": "type",
+      "form": "animation",
+      "direction": "第三镜 · 雨夜迎客。苏晚对白：关门的是白天的世界。只要雨还没停，旅店的灯就会一直亮着。",
+      "speaker": "苏晚",
+      "draft": {
+        "title": "第三镜 · 雨夜迎客",
+        "caption": "关门的是白天的世界。只要雨还没停，旅店的灯就会一直亮着。"
+      },
+      "choices": [
+        {
+          "title": "第三镜 · 雨夜迎客",
+          "caption": "关门的是白天的世界。只要雨还没停，旅店的灯就会一直亮着。",
+          "style": "night",
+          "accent": "",
+          "animation": {
+            "id": "987c7d4140154fdd2dcc9ee67f839236245c4c2626cb182b883fc5534ce6d00c",
+            "frames": 242,
+            "model": "local",
+            "prompt": "第三镜 · 雨夜迎客 · 关门的是白天的世界。只要雨还没停，旅店的灯就会一直亮着。"
+          }
+        }
+      ],
+      "selected": 0,
+      "placed": {
+        "title": "第三镜 · 雨夜迎客",
+        "caption": "关门的是白天的世界。只要雨还没停，旅店的灯就会一直亮着。",
+        "style": "night",
+        "accent": "",
+        "animation": {
+          "id": "987c7d4140154fdd2dcc9ee67f839236245c4c2626cb182b883fc5534ce6d00c",
+          "frames": 242,
+          "model": "local",
+          "prompt": "第三镜 · 雨夜迎客 · 关门的是白天的世界。只要雨还没停，旅店的灯就会一直亮着。"
+        }
+      },
+      "voice": {
+        "id": "292a55bfb2e77721fad240bb799c85b6ad53bb0809120191a936d5c853eedeb1",
+        "text": "关门的是白天的世界。只要雨还没停，旅店的灯就会一直亮着。",
+        "voice": "female-yujie",
+        "speed": 1,
+        "frames": 227,
+        "model": "speech-2.8-hd"
+      },
+      "cinema": {
+        "framing": "中景",
+        "angle": "仰拍",
+        "move": "缓推",
+        "light": "冷调侧光"
+      }
+    },
+    {
+      "id": "dadb4cc8-d9b9-4f67-9876-ab4822238a47",
+      "frames": 162,
+      "art": "type",
+      "form": "animation",
+      "direction": "第四镜 · 三零七号房。林深对白：那今晚，我要住进三零七号房，亲眼看看里面藏着什么秘密。",
+      "speaker": "林深",
+      "draft": {
+        "title": "第四镜 · 三零七号房",
+        "caption": "那今晚，我要住进三零七号房，亲眼看看里面藏着什么秘密。"
+      },
+      "choices": [
+        {
+          "title": "第四镜 · 三零七号房",
+          "caption": "那今晚，我要住进三零七号房，亲眼看看里面藏着什么秘密。",
+          "style": "night",
+          "accent": "",
+          "animation": {
+            "id": "e2c4b756a2efcff38615f5cbd26ab3d150d81ae82b8fc16d137c013228a7c684",
+            "frames": 162,
+            "model": "local",
+            "prompt": "第四镜 · 三零七号房 · 那今晚，我要住进三零七号房，亲眼看看里面藏着什么秘密。"
+          }
+        }
+      ],
+      "selected": 0,
+      "placed": {
+        "title": "第四镜 · 三零七号房",
+        "caption": "那今晚，我要住进三零七号房，亲眼看看里面藏着什么秘密。",
+        "style": "night",
+        "accent": "",
+        "animation": {
+          "id": "e2c4b756a2efcff38615f5cbd26ab3d150d81ae82b8fc16d137c013228a7c684",
+          "frames": 162,
+          "model": "local",
+          "prompt": "第四镜 · 三零七号房 · 那今晚，我要住进三零七号房，亲眼看看里面藏着什么秘密。"
+        }
+      },
+      "voice": {
+        "id": "0996495e302fc533ee14c5813be053d9e68cff2f33fb93b15e6fb45e913275f8",
+        "text": "那今晚，我要住进三零七号房，亲眼看看里面藏着什么秘密。",
+        "voice": "male-qn-jingying",
+        "speed": 1,
+        "frames": 147,
+        "model": "speech-2.8-hd"
+      },
+      "cinema": {
+        "framing": "近景",
+        "angle": "平视",
+        "move": "后拉",
+        "light": "暖调侧光"
+      }
+    }
+  ],
+  "sounds": [
+    {
+      "src": "b5cc636377c6114f7a2e0f628f21ce2dc903d692b2818943e21a912abba7c21b",
+      "sourceFrames": 844,
+      "model": "local",
+      "id": "0c585cbb-d038-4373-88e8-e7bb0eeecde3",
+      "kind": "music",
+      "name": "星河旅店 · 雨夜爵士主题配乐",
+      "start": 0,
+      "offset": 0,
+      "frames": 729,
+      "gain": 0.22,
+      "fadeIn": 18,
+      "fadeOut": 24,
+      "loop": false,
+      "muted": false
+    }
+  ]
+}

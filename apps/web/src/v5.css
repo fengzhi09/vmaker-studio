@@ -1,0 +1,171 @@
+/* vmaker v5 通用修复：根布局、视口与对话框焦点 */
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#root > .topbar {
+  flex: none;
+}
+
+#root > main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#root > main > .view {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+dialog:focus {
+  outline: none;
+}
+
+dialog :focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+
+canvas[data-error] {
+  outline: 1px solid #ffae9d80;
+}
+
+/* 窄屏：顶栏固定，剪辑页整体纵向滚动，内容按真实高度排布 */
+@media (max-width: 860px) {
+  #root > main {
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #root > main > #cutView,
+  #root > main > #cutView.focusMode {
+    flex: none;
+    height: auto;
+    min-height: calc(100dvh - var(--top));
+    grid-template-rows: auto auto auto auto;
+  }
+
+  #root > main > #cutView.focusMode {
+    grid-template-rows: auto auto;
+  }
+
+  #cutView .viewer {
+    overflow: visible;
+  }
+
+  #cutView .stage {
+    min-height: 0;
+  }
+
+  #cutView .shots {
+    flex: none;
+  }
+
+  #cutView #shotList {
+    flex: none;
+    min-height: 0;
+    max-height: calc((100vw - 36px) * 0.1875 + 40px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  #cutView .inspector {
+    flex: none;
+    min-height: 0;
+  }
+
+  #cutView #propsPanel {
+    flex: none;
+    max-height: min(58dvh, 480px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  #cutView #aiPanel {
+    flex: none;
+    min-height: 0;
+  }
+
+  #cutView #messages {
+    flex: none;
+    max-height: min(54dvh, 420px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* 顶栏：保证项目切换器不被保存按钮和脏标挤掉 */
+  #root > .topbar {
+    column-gap: 6px;
+  }
+
+  #root > .topbar .project {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  #root > .topbar .brand {
+    flex: none;
+  }
+
+  #root > .topbar #switchProject {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  #root > .topbar #projectName {
+    min-width: 0;
+  }
+
+  #root > .topbar .project .dirtyTag {
+    flex: none;
+    padding-inline: 5px;
+    font-size: 0.65rem;
+  }
+
+  #root > .topbar .tools {
+    flex: none;
+  }
+}
+
+@media (max-width: 720px) {
+  #root > .topbar .project .dirtyTag {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  #root > .topbar .project .prototype {
+    display: none;
+  }
+}

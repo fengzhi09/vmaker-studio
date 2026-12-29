@@ -1,0 +1,926 @@
+/* vmaker v5 App 顶栏与项目弹窗补充样式，沿用 studio.css 变量 */
+.project .dirtyTag {
+  background: #3d2f1c;
+  color: #ffd08a;
+  font-size: 0.6875rem;
+  line-height: 18px;
+  padding-inline: 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex: none;
+}
+
+#switchProject {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+#switchProject #projectName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (width <= 1440px) {
+  .project .prototype {
+    display: none;
+  }
+}
+
+/* 顶栏窄宽自适应：先压缩，再借第二排，避免遮挡项目切换入口 */
+@media (min-width: 1251px) and (max-width: 1500px) {
+  .topbar { grid-template-columns:minmax(0,1fr) auto auto; gap:10px; padding-inline:14px; }
+  .topbar .project { gap:7px; }
+  .topbar .brand { flex:none; gap:5px; }
+  .topbar .brand svg { width:24px; height:24px; }
+  .topbar .project .divider { margin-inline:2px 0; }
+  .topbar #switchProject { gap:3px; padding-inline:4px; }
+  .topbar #switchProject svg { flex:none; }
+  .topbar #projectName { min-width:0; }
+  .topbar nav button { padding-inline:8px; gap:5px; }
+}
+
+@media (min-width: 1251px) and (max-width: 1360px) {
+  .topbar .brand b { display:none; }
+}
+
+@media (min-width: 721px) and (max-width: 1250px) {
+  .topbar:has(#switchProject) { grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto; height:auto; padding-block:5px; gap:5px 10px; }
+  .topbar:has(#switchProject) .project { grid-column:1; grid-row:1; gap:7px; }
+  .topbar:has(#switchProject) .brand { flex:none; }
+  .topbar:has(#switchProject) .tools { grid-column:2; grid-row:1; }
+  .topbar:has(#switchProject) nav { grid-column:1/-1; grid-row:2; width:100%; }
+  .topbar:has(#switchProject) nav button { flex:1; }
+  .topbar:has(#switchProject) #projectName { min-width:0; }
+}
+
+@media (max-width: 600px) {
+  .topbar:has(#switchProject):has(#openMedia) { grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto auto; height:auto; padding-block:5px; gap:4px 6px; }
+  .topbar:has(#switchProject):has(#openMedia) .project { grid-column:1; grid-row:1; width:100%; }
+  .topbar:has(#switchProject):has(#openMedia) .tools { grid-column:1; grid-row:2; }
+  .topbar:has(#switchProject):has(#openMedia) nav { grid-column:1; grid-row:3; width:100%; }
+}
+
+.spaceBadge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex: none;
+}
+
+.spaceBadge.mine {
+  background: #74e8c51c;
+  border: 1px solid #74e8c555;
+  color: var(--mint);
+}
+
+.spaceBadge.demo {
+  background: #ffb86b1f;
+  border: 1px solid #ffb86b55;
+  color: #ffd08a;
+}
+
+#quickNewProject,
+#cloneDemoBtn {
+  min-height: 28px;
+  padding: 3px 9px;
+  font-size: 0.78rem;
+  color: var(--mint);
+  border-color: #39594f;
+  background: #1b2f2b;
+  white-space: nowrap;
+  flex: none;
+}
+
+#quickNewProject:hover,
+#cloneDemoBtn:hover {
+  background: #24403a;
+}
+
+.tools #save {
+  margin-left: 8px;
+  min-height: 34px;
+  padding-inline: 14px;
+}
+
+.tools #save svg {
+  width: 15px;
+  height: 15px;
+}
+
+.tools #save:disabled {
+  opacity: 0.6;
+}
+
+dialog.wideDialog {
+  width: 660px;
+}
+
+.projectSection {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.projectListHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--note);
+  font-size: 0.8125rem;
+}
+
+.projectListHead .minor {
+  min-height: 30px;
+  padding: 4px 11px;
+  font-size: 0.78rem;
+}
+
+.projectList {
+  display: grid;
+  gap: 6px;
+  max-height: min(40dvh, 280px);
+  overflow: auto;
+  padding: 6px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: #15181d;
+}
+
+.projectRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: #1c2026;
+  color: #dfe5ec;
+  text-align: left;
+}
+
+.projectRow:enabled:hover {
+  background: #262c34;
+  border-color: #46505d;
+}
+
+.projectRow.active,
+.projectRow.active:enabled:hover {
+  background: #74e8c510;
+  border-color: #74e8c59e;
+  color: var(--mint);
+}
+
+.projectRowName {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 550;
+}
+
+.projectCurrentTag {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #74e8c524;
+  border: 1px solid #74e8c566;
+  color: var(--mint);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.projectMoreOps {
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #15181d;
+}
+
+.projectMoreOps > summary {
+  cursor: pointer;
+  font-size: 0.78rem;
+  color: var(--note);
+  user-select: none;
+}
+
+.projectMoreOps[open] > summary {
+  margin-bottom: 10px;
+  color: #dfe5ec;
+}
+
+.projectMoreOps .projectOps {
+  margin-top: 8px;
+}
+
+.episodeQuickSwitch {
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: #161b20;
+  min-width: 0;
+}
+
+.episodeQuickHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: var(--note);
+  min-width: 0;
+}
+
+.episodeSeriesName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--mint);
+}
+
+.episodeQuickCount {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+}
+
+.episodeQuickControls {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) 26px;
+  gap: 4px;
+  align-items: center;
+  min-width: 0;
+}
+
+.episodeQuickControls button.icon {
+  min-width: 26px;
+  width: 26px;
+  min-height: 28px;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.episodeQuickControls select {
+  min-width: 0;
+  width: 100%;
+  min-height: 28px;
+  padding: 3px 6px;
+  font-size: 0.76rem;
+}
+
+.cm-trackPresets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: var(--note);
+}
+
+.cm-trackPresets button {
+  min-height: 28px;
+  padding: 3px 10px;
+  font-size: 0.76rem;
+  color: var(--mint);
+  border-color: #39594f;
+  background: #1b2f2b;
+}
+
+.projectRowMeta {
+  flex: none;
+  color: var(--quiet);
+  font: 400 0.7rem/1 var(--mono);
+}
+
+.projectEmpty {
+  margin: 0;
+  padding: 10px 8px;
+  color: var(--note);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.renameRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.renameRow input {
+  flex: 1;
+}
+
+.projectOps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.projectOps .minor {
+  min-height: 34px;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  gap: 5px;
+}
+
+.projectOps .minor svg {
+  width: 14px;
+  height: 14px;
+}
+
+#pasteDialog #newName {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 720px) {
+  .tools #save {
+    margin-left: 4px;
+    padding-inline: 10px;
+    min-height: 32px;
+  }
+  .project .dirtyTag {
+    display: none;
+  }
+}
+
+@media (max-width: 470px) {
+  .tools #save {
+    padding-inline: 8px;
+    gap: 4px;
+    font-size: 0.78rem;
+  }
+  .tools #save svg {
+    display: none;
+  }
+  .renameRow {
+    flex-wrap: wrap;
+  }
+}
+
+/* 顶栏 AI 制作入口与导出配音选项 */
+#openMedia {
+  white-space: nowrap;
+  min-height: 34px;
+  margin-left: 4px;
+  padding-inline: 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.exportVoiceSummary {
+  display: grid;
+  gap: 4px;
+}
+
+#exportDialog .exportVoiceSummary p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+#exportDialog .exportVoiceSummary b {
+  color: var(--mint);
+  font-weight: 650;
+}
+
+.exportWarn {
+  color: #ffcf8a;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+#exportDialog p.exportWarn {
+  margin: 0;
+}
+
+.exportAudio {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: #15181d;
+  min-width: 0;
+}
+
+.exportAudio legend {
+  padding-inline: 5px;
+  color: var(--note);
+  font-size: 0.78rem;
+}
+
+.exportRadio {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #dfe5ec;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.exportRadio input {
+  margin: 3px 0 0;
+  flex: none;
+  accent-color: #63e4c0;
+}
+
+.exportAudio:disabled .exportRadio {
+  opacity: 0.65;
+  cursor: default;
+}
+
+@media (max-width: 1150px) {
+  #openMedia {
+    padding-inline: 9px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 720px) {
+  #openMedia {
+    margin-left: 2px;
+    min-height: 31px;
+    padding-inline: 8px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 470px) {
+  #openMedia {
+    padding-inline: 6px;
+    font-size: 0.7rem;
+    margin-left: 1px;
+  }
+}
+
+@media (max-width: 355px) {
+  #openMedia {
+    padding-inline: 5px;
+    font-size: 0.65rem;
+  }
+}
+
+/* 顶栏模型设置文字入口与常驻锁屏按钮 */
+.tools #musicSettings {
+  width: auto;
+  padding-inline: 9px;
+  gap: 5px;
+}
+
+.tools #musicSettings svg {
+  width: 17px;
+  height: 17px;
+}
+
+.tools #musicSettings .topbarToolLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.tools .workspaceLockButton {
+  margin-left: 2px;
+}
+
+.tools .workspaceLockButton.configured {
+  color: var(--mint);
+  background: #74e8c512;
+}
+
+.tools .workspaceLockButton.configured:enabled:hover {
+  color: #9af5d9;
+  background: #74e8c520;
+}
+
+@media (max-width: 860px) {
+  .tools #musicSettings {
+    width: 32px;
+    padding-inline: 0;
+    gap: 0;
+  }
+  .tools #musicSettings .topbarToolLabel {
+    display: none;
+  }
+}
+
+@media (max-width: 470px) {
+  .tools #musicSettings {
+    width: 25px;
+  }
+}
+
+/* 片名旁改名与管理菜单 */
+button.titleIcon {
+  flex: none;
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+button.titleIcon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.projectManageWrap {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+}
+
+.projectManageMenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  width: min(264px, calc(100vw - 24px));
+  display: grid;
+  gap: 2px;
+  padding: 8px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: #1b2027;
+  box-shadow: 0 14px 34px #000a;
+}
+
+.manageHead {
+  display: grid;
+  gap: 2px;
+  padding: 4px 8px 8px;
+  border-bottom: 1px solid var(--edge);
+  margin-bottom: 4px;
+  min-width: 0;
+}
+
+.manageHead strong {
+  font-size: 0.72rem;
+  color: var(--mint);
+  font-weight: 600;
+}
+
+.manageHead span {
+  font-size: 0.78rem;
+  color: var(--note);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.projectManageMenu > button,
+.manageActions button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #dfe5ec;
+  font-size: 0.8rem;
+  text-align: left;
+}
+
+.projectManageMenu > button:hover:enabled,
+.manageActions button:hover:enabled {
+  background: #262c34;
+  border-color: #46505d;
+}
+
+.projectManageMenu > button small {
+  color: var(--quiet);
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.projectManageMenu > button.danger,
+.manageActions button.danger {
+  color: #ffae9d;
+}
+
+.projectManageMenu > button.danger:hover:enabled,
+.manageActions button.danger:hover:enabled {
+  background: #3a2424;
+  border-color: #6d3e39;
+}
+
+.manageDeleteConfirm {
+  display: grid;
+  gap: 8px;
+  padding: 4px 6px 6px;
+}
+
+.manageDeleteConfirm p {
+  margin: 0;
+  color: var(--note);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.manageActions {
+  display: flex;
+  gap: 8px;
+}
+
+.manageActions button {
+  justify-content: center;
+  flex: 1;
+  width: auto;
+  border-color: var(--edge);
+}
+
+.manageError {
+  margin: 4px 6px 0;
+  color: #ffae9d;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+dialog.renameProjectDialog {
+  width: min(440px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  padding: 18px;
+}
+
+.renameProjectDialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.renameProjectDialog header h1 {
+  margin: 0;
+}
+
+.renameProjectDialog form {
+  display: grid;
+  gap: 8px;
+}
+
+.renameCurrent {
+  margin: 0;
+  color: var(--note);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.renameProjectDialog label {
+  font-size: 0.76rem;
+  color: var(--note);
+}
+
+.renameProjectDialog input {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: #15181d;
+  color: var(--ink);
+  font-size: 0.88rem;
+}
+
+.renameHint {
+  margin: 0;
+  color: var(--quiet);
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+
+.renameConflict {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #7a5a32;
+  border-radius: 8px;
+  background: #241d14;
+  color: #ffd2a0;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.renameError,
+.importError,
+.importFieldError {
+  margin: 0;
+  color: #ffae9d;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.renameProjectDialog footer {
+  margin-top: 8px;
+}
+
+/* 统一工程导入校验弹窗 */
+dialog.projectImportDialog {
+  width: min(560px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  padding: 18px;
+}
+
+.projectImportDialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.projectImportDialog header h1 {
+  margin: 0;
+}
+
+.importNote,
+.importHint,
+.importCheckError p {
+  margin: 0;
+  color: var(--note);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.importCheckError {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.importBlock {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: #15181d;
+  min-width: 0;
+}
+
+.importBlock h2 {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+
+.importBlock > p {
+  margin: 0;
+  color: var(--note);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.importDuplicate label {
+  font-size: 0.74rem;
+  color: var(--note);
+}
+
+.importDuplicate input {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: #101419;
+  color: var(--ink);
+  font-size: 0.86rem;
+}
+
+.importSummary strong {
+  color: #ffc09f;
+}
+
+.importMissingList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.importMissingRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid #5a3c30;
+  border-radius: 8px;
+  background: #201a19;
+  min-width: 0;
+}
+
+.importMissingInfo {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.importMissingInfo strong {
+  font-size: 0.8rem;
+  color: #ffd2b8;
+}
+
+.importMissingId {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--quiet);
+  overflow-wrap: anywhere;
+}
+
+.importMissingActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.importMissingActions .minor {
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+}
+
+.importRepaired {
+  margin: 8px 0 0;
+  color: var(--mint);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.projectImportDialog .importHint {
+  margin-top: 4px;
+  color: #ffc09f;
+}
+
+.projectImportDialog .importError {
+  margin-top: 10px;
+}
+
+.projectImportDialog footer {
+  margin-top: 16px;
+}
+
+@media (max-width: 720px) {
+  button.titleIcon {
+    width: 28px;
+    min-width: 28px;
+    height: 28px;
+    min-height: 28px;
+  }
+  .projectManageMenu {
+    right: auto;
+    left: 0;
+  }
+}
+
+@media (max-width: 470px) {
+  .topbar .project {
+    min-width: 0;
+    flex-wrap: nowrap;
+  }
+  .projectManageMenu {
+    position: fixed;
+    top: 52px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-width: none;
+  }
+}

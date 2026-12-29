@@ -1,0 +1,268 @@
+.motionReview, .motionPanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-inline-size: 0;
+  align-content: start;
+}
+.motionReview {
+  margin-block-start: 8px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+.motionPanel { gap: 6px; min-width: 0; }
+.motionPanel[hidden] { display: none !important; }
+.motionPanelHead h3, .motionReviewHead h3 { margin: 0; font-size: .9rem; line-height: 1.35; }
+.motionReviewHead, .motionReportHead, .motionToolbar, .motionToolbarGroup, .motionStatus, .motionProblem,
+.motionCheckHead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 7px;
+  min-inline-size: 0;
+}
+.motionReviewHead small, .motionReport small {
+  color: var(--note);
+  font-size: .72rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.motionToolbar {
+  justify-content: space-between;
+  gap: 4px 8px;
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--body);
+}
+.motionToolbarGroup { gap: 4px 6px; }
+.motionToolbarEnd { margin-inline-start: auto; }
+.motionBilling {
+  margin: 0;
+  color: var(--note);
+  font-size: .72rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.motionActions button, .motionProblem button, .motionLocate { flex: none; }
+.motionStatus { margin: 0; color: var(--ink); font-size: .76rem; }
+.motionStatus:empty { display: none; }
+.motionStatus progress { max-inline-size: 5rem; accent-color: var(--mint); }
+.motionProblem { margin: 0; color: #ffae9d; font-size: .76rem; }
+.motionProblem p { margin: 0; overflow-wrap: anywhere; }
+.motionReport { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; min-inline-size: 0; }
+.motionReportHead h4 { margin: 0; font-size: .82rem; line-height: 1.35; }
+.motionChecks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  min-inline-size: 0;
+}
+.motionCheck {
+  min-inline-size: 0;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--line);
+  border-radius: 7px;
+  background: var(--body);
+}
+.motionCheck.motion-issue { border-inline-start-color: #ff8f7d; }
+.motionCheck.motion-uncertain { border-inline-start-color: #f6c76a; }
+.motionCheck.motion-clear { border-inline-start-color: var(--mint); }
+.motionCheckHead strong { font-size: .8rem; line-height: 1.35; }
+.motionBadge {
+  font-size: .69rem;
+  line-height: 1.3;
+  padding: 0 5px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.motion-issue .motionBadge { color: #ffae9d; }
+.motion-uncertain .motionBadge { color: #f6c76a; }
+.motion-clear .motionBadge { color: var(--mint); }
+.motionLocate { margin-inline-start: auto; font-size: .71rem; padding: 2px 6px; min-block-size: 0; }
+.motionCheck p {
+  margin: 2px 0 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 5px;
+  color: var(--ink);
+  font-size: .75rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.motionCheck p > span:first-child { color: var(--note); }
+.motionCheckDetail, .motionCompareGroup { min-inline-size: 0; }
+.motionCheckDetail > summary, .motionCompareGroup > summary {
+  cursor: pointer;
+  color: var(--note);
+  font-size: .72rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.motionCheckDetail > summary {
+  margin-block-start: 2px;
+  padding-block: 1px;
+}
+.motionCheckDetail > summary:hover, .motionCompareGroup > summary:hover,
+.motionCheckDetail[open] > summary, .motionCompareGroup[open] > summary { color: var(--ink); }
+.motionCompareGroup {
+  margin-block-start: 3px;
+  padding-block-start: 2px;
+  border-block-start: 1px dashed var(--line);
+}
+.motionCompare {
+  display: grid;
+  gap: 2px;
+  margin-block-start: 3px;
+  padding-block-start: 3px;
+  border-block-start: 1px dashed var(--line);
+  min-inline-size: 0;
+}
+.motionCompareGroup .motionCompare {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.motionCompare h5 { margin: 0; font-size: .73rem; line-height: 1.35; color: var(--note); }
+.motionCompare ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+}
+.motionCompare li {
+  display: grid;
+  gap: 1px;
+  font-size: .73rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.motionCompare .motionChanged { color: var(--ink); }
+.motionCompare .motionOldEvidence { color: var(--note); }
+.motionCaveat { display: block; }
+.motionRepairEmpty {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 14px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: .82rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.motionRepairEmpty h3 { margin: 0; font-size: .9rem; }
+.motionRepairEmpty p { margin: 0; max-inline-size: 60ch; color: var(--note); }
+.modelMotion { display: grid; gap: 6px; min-inline-size: 0; }
+.modelMotionToggle { justify-self: start; max-inline-size: 100%; white-space: normal; text-wrap: balance; }
+.modelMotionNote { margin: 0; color: var(--note); font-size: .76rem; line-height: 1.55; overflow-wrap: anywhere; }
+.geometryCheck {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+  margin-block-start: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--body);
+  min-inline-size: 0;
+}
+.geometryHead, .geometryIssue, .geometryMetricValue {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 7px;
+  min-inline-size: 0;
+}
+.geometryHead h4 { margin: 0; font-size: .8rem; line-height: 1.35; }
+.geometryHead button { flex: none; }
+.geometryHeadActions { display: inline-flex; align-items: center; gap: 4px; margin-inline-start: auto; }
+.geometryVerdict { color: var(--mint); font-size: .72rem; line-height: 1.35; }
+.geometryVerdictIssue { color: #ffae9d; }
+.geometryVerdictWarn { color: #f6c76a; }
+.geometryDetails { min-inline-size: 0; }
+.geometryDetails > summary {
+  cursor: pointer;
+  color: var(--note);
+  font-size: .72rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  padding-block: 1px;
+}
+.geometryDetails > summary:hover, .geometryDetails[open] > summary { color: var(--ink); }
+.geometryDetails > .geometryReport { margin-block-start: 4px; }
+.geometryNote, .geometryHint, .geometryCaveat, .geometryUnsupported, .geometrySummary, .motionCoverage {
+  margin: 0;
+  color: var(--note);
+  font-size: .72rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.geometryUnsupported { color: #f6c76a; }
+.geometryStatus { margin: 0; color: var(--ink); font-size: .76rem; }
+.geometryStatus:empty { display: none; }
+.geometryStatus progress { max-inline-size: 5rem; accent-color: var(--mint); }
+.geometryReport { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-inline-size: 0; }
+.geometryMetrics {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  min-inline-size: 0;
+}
+.geometryMetrics li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1px 6px;
+  min-inline-size: 0;
+  font-size: .74rem;
+  line-height: 1.4;
+}
+.geometryMetricName { flex: none; min-inline-size: 5.5em; color: var(--note); }
+.geometryMetricValue { color: var(--ink); overflow-wrap: anywhere; }
+.geometryLocate, .geometryIssues .motionLocate { margin-inline-start: 0; }
+.geometryIssues {
+  display: grid;
+  gap: 3px;
+  padding: 4px 6px;
+  border: 1px solid #ff8f7d55;
+  border-radius: 6px;
+  min-inline-size: 0;
+}
+.geometryIssues strong { font-size: .74rem; color: #ffae9d; }
+.geometryIssues ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; min-inline-size: 0; }
+.geometryIssue { font-size: .74rem; line-height: 1.4; color: var(--ink); overflow-wrap: anywhere; }
+.geometryIssue > span { min-inline-size: 0; }
+.motionDownload { flex: none; font-size: .73rem; padding: 3px 7px; min-block-size: 0; }
+.motionReportHead .motionDownload { margin-inline-start: auto; }
+@media (width >= 900px) {
+  .motionChecks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .geometryMetrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; }
+  .geometryMetrics li:last-child { grid-column: 1 / -1; }
+}
+@media (width < 700px) {
+  .motionReview { padding: 7px; }
+  .motionToolbar { padding: 4px 5px; }
+  .motionLocate { margin-inline-start: 0; }
+  .motionReportHead .motionDownload { margin-inline-start: 0; }
+  .motionCheck p { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .geometryMetricName { flex-basis: 100%; min-inline-size: 0; }
+}
+@media (pointer: coarse) {
+  .motionActions button, .motionToolbar button, .motionProblem button, .motionLocate, .modelMotionToggle, .motionDownload,
+  .geometryHead button { min-block-size: 48px; }
+  .motionCheckDetail > summary, .motionCompareGroup > summary, .geometryDetails > summary { padding-block: 6px; }
+}

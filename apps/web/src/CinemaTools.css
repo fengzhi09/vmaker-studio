@@ -1,0 +1,177 @@
+.shotOptions { display: flex; flex-wrap: wrap; inline-size: 100%; gap: 4px 12px; align-items: center; }
+.shotOptions :is(.openCinema, .openLibrary, .openModelEditor) {
+  padding: 2px 0;
+  min-block-size: 24px;
+  font-size: .8rem;
+  color: var(--mint);
+}
+.openLibrary::after { content: ''; border: 4px solid transparent; border-block-start-color: currentColor; margin-block-start: 5px; }
+.openLibrary[aria-expanded=true]::after { transform: rotate(180deg); margin-block-start: -3px; }
+.blenderLibrary {
+  display: grid;
+  flex: 1 0 100%;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 8px;
+}
+.blenderLibrary button {
+  display: grid;
+  gap: 4px;
+  padding: 4px;
+  white-space: normal;
+  font-size: .78rem;
+  background: var(--body);
+  border: 1px solid var(--line);
+}
+.blenderLibrary button:hover { border-color: var(--mint); }
+.blenderLibrary img { width: 100%; border-radius: 4px; }
+.blenderLibrary :is(p,span) { grid-column: 1 / -1; color: var(--note); font-size: .78rem; }
+.blenderLibrary a { color: var(--mint); }
+.cineDialog { width: 700px; max-height: calc(100dvh - 24px); overflow: hidden; padding: 18px 20px; }
+.cineDialog[open] { display: flex; flex-direction: column; }
+.cineDialog header { flex: none; margin-block-end: 10px; }
+.cineForm { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.cineBody { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-inline-end: 4px; }
+.cineDialog p, .cineFields p, .cineDialog footer span, .cinePreview {
+  margin: 0;
+  color: var(--note);
+  line-height: 1.55;
+  font-size: .78rem;
+  overflow-wrap: anywhere;
+}
+.cineFields { container: cinema / inline-size; display: grid; gap: 12px; margin-block-end: 10px; }
+.cineFields fieldset { border: 0; min-width: 0; margin: 0; padding: 0; display: grid; gap: 7px; }
+.cineFields legend { padding: 0; color: var(--mint); font-size: .82rem; font-weight: 600; margin-block-end: 5px; }
+.cineField { display: grid; min-inline-size: 0; gap: 3px; }
+.cineFields label, .cineScope label { font-size: .76rem; }
+.cineRow, .cineBeats, .cineCamera, .cinePicker { display: grid; gap: 8px; min-inline-size: 0; align-items: center; }
+.cineRow { grid-template-columns: minmax(0, 1fr) 9rem; }
+.cineBeats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.cineCamera { grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); }
+.cinePickerGroup { display: grid; gap: 8px; min-inline-size: 0; }
+.cineRefPair { display: grid; gap: 6px; min-inline-size: 0; }
+.cinePicker { grid-template-columns: auto minmax(0, 1fr) auto; }
+.cinePicker small { color: var(--note); }
+.cineFields :is(input, select), .cineScope select {
+  font-size: .82rem;
+  padding: 5px 7px;
+  min-height: 34px;
+  border-color: #616975;
+}
+.cineFields :is(input,select):focus-visible, .cineScope select:focus-visible,
+.cinePreview summary:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.cineScopeBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  margin-block: 4px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--edge);
+  background: #ffffff04;
+}
+.cineScopeLabel {
+  font-size: .78rem;
+  color: var(--note);
+}
+.cineScopePills {
+  display: inline-flex;
+  gap: 3px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--black);
+  border: 1px solid var(--line);
+}
+.cineScopePills button {
+  min-height: 28px;
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 6px;
+  font-size: .78rem;
+  color: var(--note);
+}
+.cineScopePills button[aria-pressed='true'] {
+  background: #203b36;
+  color: var(--mint);
+  font-weight: 600;
+}
+.cineScopeBar select {
+  width: auto;
+  min-height: 30px;
+  padding: 3px 8px;
+  margin: 0;
+  font-size: .78rem;
+}
+.cineAdvanced {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: #ffffff03;
+  padding: 8px 11px;
+}
+.cineAdvanced > summary {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  cursor: pointer;
+  font-size: .8rem;
+  color: var(--ink);
+  list-style: none;
+}
+.cineAdvanced > summary::-webkit-details-marker { display: none; }
+.cineAdvanced > summary::before {
+  content: '▸';
+  color: var(--mint);
+  flex: none;
+  display: inline-block;
+  transition: transform 0.15s;
+}
+.cineAdvanced[open] > summary::before { transform: rotate(90deg); }
+.cineAdvTag {
+  margin-inline-start: auto;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #74e8c518;
+  border: 1px solid #74e8c544;
+  color: var(--mint);
+  font-size: .72rem;
+}
+.cineAdvancedBody {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--edge);
+}
+.cineFieldsCompact { margin-block-end: 8px; }
+.cineScope { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block-start: 10px; }
+.cineScope select { width: auto; }
+.cineDialog footer { flex: none; align-items: center; margin-block-start: 12px; padding-block-start: 10px; border-top: 1px solid var(--line); }
+.cineDialog footer span { margin-inline-end: auto; }
+.cineDialog [role=alert], .blenderLibrary [role=alert] { color: #ffae9d; }
+.cinePreview summary { min-block-size: 24px; color: var(--mint); cursor: pointer; }
+.cinePreview[open] { white-space: pre-line; }
+#pasteDialog .cinePreview { margin-block: 0 10px; }
+.cineReference {
+  margin: 4px 0;
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #ffcf8a;
+  font-size: .78rem;
+}
+.cineReference img { width: min(100px, 40%); aspect-ratio: 16/9; object-fit: contain; border-radius: 4px; }
+.cinePicker .cineReference { grid-column: auto; width: 14rem; max-width: 100%; margin: 0; }
+.cinePicker img { width: 72px; }
+.clipRequests li { white-space: pre-line; }
+@container cinema (inline-size < 31rem) {
+  .cineBeats, .cinePicker { grid-template-columns: minmax(0,1fr); }
+  .cineRow { grid-template-columns: minmax(0,1fr) minmax(6rem,33%); align-items: end; }
+}
+@media (pointer: coarse) {
+  .shotOptions button, .cineFields :is(input,select), .cineScope select, .cineDialog button, .cinePreview summary {
+    min-block-size: 48px;
+    font-size: 1rem;
+  }
+}

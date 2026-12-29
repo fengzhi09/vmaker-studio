@@ -1,0 +1,74 @@
+.refRatio {
+  display: grid; gap: 8px; min-inline-size: 0; max-width: 100%;
+  padding: 8px; border: 1px solid #74e8c544; border-radius: 8px; background: #74e8c508;
+}
+.refRatioHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; min-inline-size: 0; }
+.refRatioNote { color: var(--note); font-size: .68rem; line-height: 1.4; }
+.refRatioStageGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; min-inline-size: 0; }
+.refRatio .projectionViews { grid-template-columns: repeat(3, minmax(0, 1fr)); min-inline-size: 0; }
+.refRatio .projectionViewTab { min-inline-size: 0; white-space: normal; }
+.refRatio .projectionViewTab strong, .refRatio .projectionViewTab span { min-inline-size: 0; white-space: normal; overflow-wrap: anywhere; }
+.refRatioPanel { display: grid; gap: 5px; min-inline-size: 0; }
+.refRatioPanelHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; min-inline-size: 0; }
+.refRatioPanelHead strong { color: var(--ink); font-size: .74rem; overflow-wrap: anywhere; }
+.refRatioPanelHead span { color: var(--note); font-size: .68rem; overflow-wrap: anywhere; padding: 1px 6px; border: 1px solid var(--line); border-radius: 999px; background: #ffffff06; }
+.refRatioCanvasBox {
+  border: 1px solid var(--line); border-radius: 6px; background: #0d1117;
+  overflow: auto; max-height: min(56vh, 460px); min-inline-size: 0; max-width: 100%;
+}
+.refRatioCanvas {
+  display: block; width: 100%; max-width: 100%; height: auto; border: 0;
+  background: #0d1117; image-rendering: auto; cursor: crosshair; touch-action: manipulation;
+}
+.refRatioModelCanvas { cursor: pointer; }
+.refRatioTools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-inline-size: 0; }
+.refRatioTolerance { display: inline-flex; align-items: center; gap: 4px; font-size: .68rem; color: var(--note); min-inline-size: 0; white-space: nowrap; }
+.refRatioToolLabel { flex: none; white-space: nowrap; }
+.refRatioTolerance input[type=range] { width: 76px; max-width: 26vw; min-width: 48px; accent-color: #74e8c5; margin: 0; }
+.refRatioSelectLabel { display: inline-flex; align-items: center; gap: 4px; font-size: .68rem; color: var(--note); min-inline-size: 0; max-width: 100%; flex-wrap: nowrap; }
+.refRatioSelect {
+  min-height: 28px; max-width: 100%; min-inline-size: 0; padding: 2px 6px; border-radius: 6px;
+  border: 1px solid var(--line); background: #0d1117; color: var(--ink); font-size: .72rem;
+}
+.refRatioPartList { display: flex !important; flex-wrap: wrap; gap: 4px !important; min-inline-size: 0; }
+.refRatioPartList li {
+  display: inline-flex; align-items: center; gap: 4px; max-width: 100%;
+  padding: 2px 4px 2px 7px; border: 1px solid #74e8c555; border-radius: 999px;
+  background: #74e8c512; color: var(--ink); font-size: .68rem; line-height: 1.35;
+}
+.refRatioPartList li span {
+  min-inline-size: 0; max-inline-size: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.refRatioPartList li button {
+  min-height: 22px !important; padding: 0 5px !important; border-radius: 999px;
+  border: 1px solid var(--line); background: #ffffff08; color: var(--note);
+}
+.refRatioStatus { color: var(--note); font-size: .68rem; line-height: 1.45; }
+.refRatioNotice { color: #ffd28a; font-size: .68rem; line-height: 1.45; }
+.refRatioEmpty, .refRatioPrompt { color: #ffd28a; font-size: .72rem; line-height: 1.45; }
+.refRatioError {
+  display: grid; gap: 4px; padding: 6px 7px; border: 1px solid #ffae9d66; border-radius: 6px;
+  background: #ffae9d12; color: #ffae9d; font-size: .7rem; line-height: 1.45;
+}
+.refRatioError p { color: #ffae9d; }
+.refRatioMetric {
+  display: grid; gap: 4px; min-inline-size: 0; padding: 7px 8px; border-radius: 7px;
+  border: 1px solid #74e8c555; background: #74e8c50d;
+}
+.refRatioMetric.isIdle { border-color: var(--line); background: #ffffff04; }
+.refRatioMain, .refRatioSub { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; min-inline-size: 0; }
+.refRatioMain span { color: var(--note); font-size: .72rem; }
+.refRatioMain strong { color: var(--mint); font-size: 1rem; overflow-wrap: anywhere; }
+.refRatioSub span { color: var(--note); font-size: .68rem; }
+.refRatioSub strong { color: var(--ink); font-size: .76rem; overflow-wrap: anywhere; }
+.refRatioFormula { font-size: .7rem; color: var(--ink); overflow-wrap: anywhere; }
+.refRatio button:disabled { opacity: .45; cursor: not-allowed; }
+@media (max-width: 560px) {
+  .refRatioStageGrid { grid-template-columns: minmax(0, 1fr); }
+  .refRatioCanvasBox { max-height: 52vh; }
+  .refRatio .projectionViewTab > span:last-child { display: none; }
+}
+@media (pointer: coarse) {
+  .refRatioSelect { min-height: 44px; }
+  .refRatioPartList li button { min-height: 32px !important; }
+}

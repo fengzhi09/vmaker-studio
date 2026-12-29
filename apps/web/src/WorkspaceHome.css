@@ -1,0 +1,740 @@
+.wsHome {
+  width: min(100%, 1240px);
+  margin-inline: auto;
+  padding: clamp(14px, 2vw, 24px) clamp(16px, 2.4vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+.wsCommandBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-radius: 13px;
+  background:
+    radial-gradient(480px 180px at 6% 0%, rgba(116, 232, 197, 0.12), transparent 70%),
+    radial-gradient(420px 160px at 95% 20%, rgba(255, 184, 107, 0.09), transparent 72%),
+    linear-gradient(160deg, #1a2127 0%, #14181e 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 0 0 1px rgba(116, 232, 197, 0.16),
+    0 10px 26px rgba(0, 0, 0, 0.25);
+}
+
+.wsCommandLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.wsBrandLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wsBrandLine h1 {
+  margin: 0;
+  font-size: 1.18rem;
+  color: #f3f7fa;
+  letter-spacing: -0.015em;
+}
+
+.wsPill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(116, 232, 197, 0.13);
+  border: 1px solid rgba(116, 232, 197, 0.28);
+  color: var(--mint);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.wsCommandLeft p {
+  margin: 0;
+  color: var(--note);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.wsCommandActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wsHeroAccentBtn {
+  color: #ffd9a8;
+  border-color: rgba(255, 184, 107, 0.34);
+  background: rgba(255, 184, 107, 0.08);
+}
+
+.wsHeroAccentBtn:enabled:hover {
+  background: rgba(255, 184, 107, 0.15);
+  border-color: rgba(255, 184, 107, 0.55);
+  color: #ffebd0;
+}
+
+.wsTabsBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+}
+
+.wsTabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wsTabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--note);
+  font-size: 0.88rem;
+}
+
+.wsTabs button[aria-selected='true'] {
+  color: var(--mint);
+  border-bottom-color: var(--mint);
+  font-weight: 600;
+}
+
+.wsTabCount {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--raised);
+  color: var(--note);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.wsTabs button[aria-selected='true'] .wsTabCount {
+  background: #74e8c51f;
+  color: var(--mint);
+}
+
+.wsInlineSearch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 6px;
+}
+
+.wsSearch {
+  width: min(240px, 60vw);
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+
+.wsInlineSearch button {
+  min-height: 32px;
+  padding: 4px 11px;
+  font-size: 0.78rem;
+}
+
+.wsPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-inline-size: 0;
+}
+
+.wsPanel[hidden] {
+  display: none;
+}
+
+.wsError {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ff8e7f55;
+  background: #ff7a6a14;
+  color: #ffb5a6;
+  font-size: 0.84rem;
+}
+
+.wsNote,
+.wsSpaceNotice {
+  margin: 0;
+  color: var(--note);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.wsSpaceNotice {
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--edge);
+  background: var(--panel);
+}
+
+.wsEmpty {
+  padding: 20px;
+  border-radius: 13px;
+  border: 1px dashed var(--line);
+  background: var(--panel);
+  display: grid;
+  gap: 14px;
+}
+
+.wsEmptyHead h2 {
+  margin: 0;
+  font-size: 1.04rem;
+  color: var(--ink);
+}
+
+.wsEmptyHead p {
+  margin: 4px 0 0;
+  color: var(--note);
+  font-size: 0.83rem;
+}
+
+.wsNewGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.wsNewCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 15px 16px;
+  border-radius: 11px;
+  background: var(--raised);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 0 0 1px var(--edge);
+  transition: box-shadow 0.16s, background-color 0.16s;
+}
+
+.wsNewCard:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 0 0 1px rgba(116, 232, 197, 0.35),
+    0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+.wsNewFeatured {
+  background: linear-gradient(160deg, #1a2d29 0%, #172122 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(116, 232, 197, 0.12),
+    0 0 0 1px rgba(116, 232, 197, 0.34);
+}
+
+.wsNewFeatured.warm {
+  background: linear-gradient(160deg, #272219 0%, #1b1a18 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 184, 107, 0.14),
+    0 0 0 1px rgba(255, 184, 107, 0.36);
+}
+
+.wsTrackBadge {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(116, 232, 197, 0.15);
+  color: var(--mint);
+  font-size: 0.7rem;
+  font-weight: 650;
+}
+
+.wsTrackBadge.warm {
+  background: rgba(255, 184, 107, 0.16);
+  color: #ffd08a;
+}
+
+.wsTrackBadge.neutral {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--note);
+}
+
+.wsNewCard h3 {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.wsNewCard p {
+  margin: 0;
+  color: var(--note);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  flex: 1;
+}
+
+.wsNewCard > button {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.wsGuideBtns {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.wsGroups {
+  display: grid;
+  gap: 12px;
+}
+
+.wsSeriesBox {
+  border-radius: 12px;
+  background: var(--panel);
+  padding: 12px 14px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 0 0 1px var(--edge);
+}
+
+.wsSeriesHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  cursor: pointer;
+}
+
+.wsSeriesName {
+  font-size: 0.98rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.wsSeriesMeta {
+  color: var(--note);
+  font-size: 0.78rem;
+  margin-inline-end: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.wsSeriesKindBadge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: rgba(150, 172, 255, 0.14);
+  color: #b7c6ff;
+}
+
+.wsSeriesKindBadge.project {
+  background: rgba(116, 232, 197, 0.16);
+  color: var(--mint);
+}
+
+.wsSeriesKindBadge.mv {
+  background: rgba(116, 232, 197, 0.14);
+  color: var(--mint);
+}
+
+.wsSeriesKindBadge.product {
+  background: rgba(255, 184, 107, 0.16);
+  color: #ffd08a;
+}
+
+.wsKindFilterRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.wsKindFilterRow button {
+  min-height: 26px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  background: transparent;
+  color: var(--note);
+  border: 1px solid var(--edge);
+}
+
+.wsKindFilterRow button[aria-pressed='true'] {
+  color: var(--mint);
+  border-color: rgba(116, 232, 197, 0.45);
+  background: rgba(116, 232, 197, 0.12);
+}
+
+.wsEpBadge.product {
+  background: rgba(255, 184, 107, 0.16);
+  color: #ffd08a;
+}
+
+.wsEpBadge.mv {
+  background: rgba(116, 232, 197, 0.16);
+  color: var(--mint);
+}
+
+.wsEpBadge.drama {
+  background: rgba(150, 172, 255, 0.16);
+  color: #b7c6ff;
+}
+
+.wsPoolBtn {
+  min-height: 30px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+}
+
+.wsNextBtn {
+  color: var(--mint);
+  min-height: 30px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+}
+
+.wsSeasonList {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.wsSeasonGroup,
+.wsStandalone {
+  display: grid;
+  gap: 8px;
+}
+
+.wsStandalone h2 {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--note);
+}
+
+.wsSeasonBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--note);
+  font-size: 0.8rem;
+}
+
+.wsCardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 11px;
+}
+
+.wsDemoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (width <= 960px) {
+  .wsDemoGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.wsDemoCover {
+  position: relative;
+  border-radius: 7px;
+  overflow: hidden;
+  outline: 1px solid rgba(255, 255, 255, 0.08);
+  outline-offset: -1px;
+  background: #0b0f14;
+  aspect-ratio: 16 / 9;
+}
+
+.wsDemoCover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wsDemoModeTag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(13, 18, 24, 0.88);
+  border: 1px solid rgba(116, 232, 197, 0.55);
+  color: var(--mint);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.wsCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 10px;
+  background: var(--raised);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 0 0 1px var(--edge);
+  min-inline-size: 0;
+  transition: box-shadow 0.16s, background-color 0.16s;
+}
+
+.wsCard:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+.wsCard.active {
+  background: #172724;
+  box-shadow:
+    inset 0 1px 0 rgba(116, 232, 197, 0.12),
+    0 0 0 1px rgba(116, 232, 197, 0.65);
+}
+
+.wsDemoCard {
+  background: #1d1a14;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 184, 107, 0.1),
+    0 0 0 1px rgba(255, 184, 107, 0.32);
+}
+
+.wsCardHead {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wsCardTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wsCardTitle h3 {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.wsEpBadge {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #74e8c51f;
+  color: var(--mint);
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.wsCardMeta {
+  color: var(--note);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.wsDemoDesc {
+  margin: 0;
+  color: var(--note);
+  font-size: 0.79rem;
+  line-height: 1.5;
+}
+
+.wsCardActions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.wsCardActions button {
+  min-height: 31px;
+  padding: 4px 11px;
+  font-size: 0.79rem;
+}
+
+.wsDelBtn {
+  color: #ffb5a6;
+  border-color: #ff8e7f44;
+  margin-left: auto;
+}
+
+.wsSeriesHead .wsDelBtn {
+  margin-left: 0;
+  min-height: 30px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+}
+
+.wsDanger {
+  background: #952e26;
+  color: #fff;
+}
+
+@media (width <= 640px) {
+  .wsCommandBar {
+    padding: 12px 14px;
+  }
+  .wsCardGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wsInlineSearch {
+    width: 100%;
+  }
+  .wsSearch {
+    flex: 1;
+    width: auto;
+  }
+}
+
+.wsProjectDesc {
+  margin: 6px 0 0;
+  color: var(--note);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.wsEmptyProject {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px dashed var(--line);
+  background: var(--raised);
+  font-size: 0.8rem;
+  color: var(--note);
+}
+
+.wsEmptyProjectBtns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.wsEmptyProjectBtns button {
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+}
+
+.wsEmptyPrimary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wsEmptyPrimary button {
+  min-height: 34px;
+  padding: 5px 14px;
+  font-size: 0.86rem;
+}
+
+.wsEmptyLinks {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0;
+  color: var(--note);
+  font-size: 0.79rem;
+}
+
+.wsLinkBtn {
+  min-height: 28px;
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--mint);
+  font-size: 0.79rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.wsCardMore {
+  margin-left: auto;
+}
+
+.wsCardMore > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 31px;
+  padding: 4px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  color: var(--note);
+  font-size: 0.79rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.wsCardMore > summary::-webkit-details-marker {
+  display: none;
+}
+
+.wsCardMore[open] {
+  flex: 1 1 100%;
+  margin-left: 0;
+}
+
+.wsCardMore[open] > summary {
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.wsCardMenu {
+  margin-top: 6px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--edge);
+  background: var(--panel);
+}
+
+.wsCardMenu .wsDelBtn {
+  width: 100%;
+  margin-left: 0;
+}
+
+.wsCardDeleteConfirm p {
+  margin: 0 0 8px;
+  color: var(--note);
+  font-size: 0.79rem;
+  line-height: 1.5;
+}
+
+.wsCardDeleteBtns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.wsCardDeleteBtns button {
+  min-height: 31px;
+  padding: 4px 11px;
+  font-size: 0.79rem;
+}

@@ -1,0 +1,130 @@
+/* Inspector 局部补充样式，基础样式沿用 studio.css / proto.css */
+.inspector [hidden] {
+  display: none !important;
+}
+
+.inspector #propsPanel {
+  flex: 1;
+  min-height: 0;
+  align-content: start;
+}
+
+.inspector .propField {
+  display: grid;
+  gap: 7px;
+}
+
+.inspector .propField > label {
+  display: block;
+}
+
+.inspector .durationRow,
+.inspector .accentRow,
+.inspector .accentActions,
+.inspector .suggestionActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.inspector .durationRow input {
+  flex: 1;
+  min-width: 0;
+}
+
+.inspector .accentRow input[type="color"] {
+  width: 46px;
+  height: 36px;
+  padding: 3px;
+  flex: none;
+  cursor: pointer;
+}
+
+.inspector .accentValue {
+  font: 500 0.8rem/1.4 var(--mono);
+  color: #cbd3dc;
+  overflow-wrap: anywhere;
+}
+
+.inspector .accentActions {
+  justify-content: space-between;
+}
+
+.inspector .accentActions button {
+  font-size: 0.76rem;
+  min-height: 29px;
+  padding: 4px 9px;
+  flex: none;
+}
+
+.inspector .propHint {
+  color: var(--note);
+  font-size: 0.73rem;
+  line-height: 1.5;
+}
+
+.inspector .propError {
+  margin: 0;
+  color: #fe9a90;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.inspector .msgText {
+  min-width: 0;
+}
+
+.inspector .suggestionActions {
+  margin-top: 9px;
+}
+
+.inspector .suggestionActions .applySuggestion {
+  margin-top: 0;
+}
+
+.inspector .dismissSuggestion {
+  font-size: 0.77rem;
+  min-height: 29px;
+  padding: 4px 9px;
+  color: var(--note);
+}
+
+.inspector .msgStatus {
+  color: var(--note);
+  font-size: 0.76rem;
+}
+
+.inspector .msgStatus.failed {
+  color: #fe9a90;
+}
+
+@media (max-width: 720px) {
+  .inspector .accentActions {
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .inspector #propsPanel {
+    padding: 16px 13px;
+  }
+}
+#cutView .inspector {container-type:inline-size}
+.inspector .liveStatus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 8px;
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--edge);
+  color: var(--note);
+  font-size: .76rem;
+}
+.inspector .liveStatus strong { color: var(--mint); font-weight: 600; }
+#cutView .inspector .panels {padding-inline:10px;gap:4px}
+#cutView .inspector .panels button {flex:1;white-space:nowrap}
+#cutView .modelHint {padding:16px;color:var(--note);font-size:.82rem;line-height:1.7}
+@container (width < 316px) {
+  #cutView .inspector .panels svg {display:none}
+}

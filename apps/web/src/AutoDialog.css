@@ -1,0 +1,537 @@
+.autoDialog {
+  width: min(540px, calc(100% - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #1e2228;
+  border: 1px solid #3c434b;
+  box-shadow: 0 24px 70px #0008;
+  color: var(--ink, #edf0f3);
+  overscroll-behavior: contain;
+  overflow: hidden;
+}
+
+.autoDialog[open] { display: flex; flex-direction: column; }
+.autoDialog::backdrop { background: #05080cbd; backdrop-filter: blur(3px); }
+.autoDialog p { margin: 0; color: var(--note); font-size: .8rem; line-height: 1.65; }
+
+.autoDialog .autoHead { flex: none; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+.autoDialog .autoHead h1 { font-size: 1rem; }
+.autoDialog .autoSub { margin-top: 4px; font-size: .78rem; color: var(--note); overflow-wrap: anywhere; }
+.autoDialog .autoClose { font-size: 1.15rem; line-height: 1; color: var(--note); }
+
+.autoBody { display: grid; gap: 12px; flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-inline-end: 4px; align-content: start; }
+
+.autoCard {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  background: #171a1f;
+  border: 1px solid #2c3038;
+  border-radius: 10px;
+}
+.autoCard h2 { font-size: .8rem; font-weight: 600; color: var(--ink); letter-spacing: .02em; }
+
+.autoList { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.autoList li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: .82rem;
+  color: var(--note);
+  line-height: 1.5;
+}
+.autoList li span { min-width: 0; overflow-wrap: anywhere; }
+.autoList li b { color: var(--ink); font-weight: 600; flex: none; font-variant-numeric: tabular-nums; }
+
+.autoTotal {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px dashed #2f343c;
+  font-size: .84rem;
+  color: var(--ink);
+}
+.autoTotal b { color: var(--mint); font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.autoDialog .autoHint { color: var(--note); font-size: .78rem; line-height: 1.65; }
+.autoDialog .autoWarn {
+  padding: 8px 10px;
+  color: #ffcf8a;
+  background: #ffcf8a12;
+  border: 1px solid #ffcf8a3d;
+  border-radius: 8px;
+  font-size: .78rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.autoDialog .autoError { color: #ffae9d; }
+.autoDialog .autoMsg {
+  padding: 9px 11px;
+  background: #ffae9d12;
+  border: 1px solid #ffae9d40;
+  border-radius: 8px;
+  font-size: .8rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.autoDialog .autoOk { color: var(--mint); font-size: .84rem; font-weight: 600; line-height: 1.6; }
+.autoDialog .autoStopNote { color: #ffcf8a; font-size: .86rem; font-weight: 600; }
+
+.autoProgressTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: .84rem;
+  color: var(--ink);
+}
+.autoProgressTop b { color: var(--mint); font-variant-numeric: tabular-nums; }
+.autoBar {
+  height: 8px;
+  border-radius: 999px;
+  background: #121519;
+  border: 1px solid #2c3038;
+  overflow: hidden;
+}
+.autoBar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #56cda9, var(--mint));
+  transition: width .25s ease;
+}
+.autoDialog .autoStep {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--ink);
+  font-size: .84rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.autoSpin {
+  display: inline-block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  border-radius: 50%;
+  border: 2px solid #74e8c533;
+  border-top-color: var(--mint);
+  animation: autoSpin .8s linear infinite;
+}
+@keyframes autoSpin { to { transform: rotate(360deg); } }
+
+.autoExportCard { gap: 8px; }
+.autoExportActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.autoExportActions > button,
+.autoDownload {
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: .82rem;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.autoDownload {
+  color: #0d1f1a;
+  background: var(--mint, #74e8c5);
+  border: 1px solid var(--mint, #74e8c5);
+  font-weight: 600;
+}
+.autoDownload:hover { filter: brightness(1.05); }
+.autoDialog .autoFoot {
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+.autoDialog .autoFoot > button {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+.autoDialog .autoFoot .primary,
+.autoDialog .autoFoot .minor { min-height: 38px; }
+.autoDialog .autoGo { padding-inline: 16px; }
+.autoCount { margin-right: auto; font-size: .78rem; color: var(--note); font-variant-numeric: tabular-nums; }
+
+.autoDialog .autoStop { color: #ffae9d; border-color: #ffae9d45; background: #ffae9d12; }
+.autoDialog .autoStop:enabled:hover { color: #ffd0c6; background: #ffae9d24; }
+
+@media (max-width: 560px) {
+  .autoDialog {
+    width: calc(100% - 20px);
+    max-height: calc(100dvh - 20px);
+    padding: 16px;
+    border-radius: 14px;
+  }
+  .autoDialog .autoFoot { gap: 8px; }
+  .autoDialog .autoFoot button { flex: 1 1 auto; min-height: 42px; }
+  .autoExportActions > button,
+  .autoDownload { flex: 1 1 100%; min-height: 42px; }
+  .autoCard { padding: 11px 12px; }
+  .autoList li { font-size: .8rem; }
+}
+
+@media (max-height: 520px) {
+  .autoDialog { padding: 14px 16px; }
+  .autoDialog .autoHead { margin-bottom: 10px; }
+  .autoDialog .autoFoot { margin-top: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .autoSpin { animation-duration: 2s; }
+  .autoBar i { transition: none; }
+}
+
+.autoCheckpointBanner {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(116, 232, 197, 0.42);
+  background: rgba(116, 232, 197, 0.09);
+}
+.autoCheckpointBanner.paused {
+  border-color: rgba(255, 207, 138, 0.45);
+  background: rgba(255, 207, 138, 0.09);
+}
+.autoCheckpointTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.autoCheckpointTop strong {
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+.autoPauseTimerBtn {
+  border-color: rgba(255, 207, 138, 0.45);
+  color: #ffd89b;
+  font-size: 0.78rem;
+  min-height: 30px;
+  padding: 4px 10px;
+}
+.autoCheckpointAudio {
+  width: 100%;
+  height: 36px;
+}
+.autoCheckpointGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 8px;
+}
+.autoCpItem {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #2c3038;
+  background: #121519;
+}
+.autoCpItem img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.autoCpMeta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  font-size: 0.78rem;
+  min-width: 0;
+}
+.autoCpMeta strong { color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
+.autoCpMeta span { color: var(--mint); font-size: 0.72rem; min-width: 0; overflow-wrap: anywhere; }
+.autoCpBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.autoCpBtns button {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 28px;
+  padding: 3px 8px;
+  font-size: 0.74rem;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.autoCpBtns .autoRepackBtn {
+  color: var(--mint);
+  border-color: rgba(116, 232, 197, 0.45);
+}
+.autoRepackChoices {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid rgba(116, 232, 197, 0.35);
+  border-radius: 8px;
+  background: rgba(116, 232, 197, 0.06);
+}
+.autoRepackList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.autoRepackList li {
+  display: grid;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid #2c3038;
+  border-radius: 6px;
+  background: #121519;
+  font-size: 0.74rem;
+}
+.autoRepackList li span { color: var(--ink); overflow-wrap: anywhere; }
+.autoRepackList li b { color: var(--note); font-weight: 500; font-size: 0.7rem; }
+.autoRepackList li button,
+.autoRepackChoices > button {
+  min-height: 30px;
+  padding: 4px 8px;
+  font-size: 0.72rem;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.autoStageSteps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.autoStageSteps li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 6px;
+  border-radius: 8px;
+  border: 1px solid #2c3038;
+  background: #121519;
+  color: var(--note);
+  font-size: 0.76rem;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.autoStageSteps li span {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid #3c434b;
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+}
+.autoStageSteps li.active {
+  color: var(--ink);
+  border-color: rgba(116, 232, 197, 0.55);
+  background: rgba(116, 232, 197, 0.1);
+}
+.autoStageSteps li.active span {
+  border-color: var(--mint);
+  color: #0d1f1a;
+  background: var(--mint);
+  font-weight: 700;
+}
+.autoStageSteps li.done {
+  color: var(--mint);
+  border-color: rgba(116, 232, 197, 0.25);
+}
+.autoStageSteps li.done span { border-color: rgba(116, 232, 197, 0.55); }
+.autoStageFacts { display: grid; gap: 4px; }
+.autoCardHead h2 { min-width: 0; }
+.autoDialog .autoStageCheck > .infoHint { margin-top: 2px; }
+.autoDialog :is(.autoCardHead, .autoLabelRow, .autoCheckpointTitle, .autoProgressTitle) > .infoHint { flex: none; }
+.autoReuseList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+}
+.autoReuseList li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--note);
+  line-height: 1.5;
+}
+.autoReuseList li span { min-width: 0; overflow-wrap: anywhere; color: var(--ink); }
+.autoReuseList li b { color: var(--mint); font-weight: 600; font-size: 0.74rem; overflow-wrap: anywhere; }
+.autoCpNoImg {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  border: 1px dashed #3c434b;
+  color: var(--note);
+  font-size: 0.72rem;
+}
+@media (max-width: 560px) {
+  .autoStageSteps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.autoStageSingle {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #2c3038;
+  border-radius: 8px;
+  background: #121519;
+}
+
+/* 统一 3D 布景表单：覆盖全局 input{width:100%} / label{display:grid}，避免复选框撑满整行、标签被挤成竖排 */
+.autoDialog .autoStage { min-width: 0; }
+.autoDialog .autoStage > summary {
+  cursor: pointer;
+  min-height: 28px;
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.autoDialog .autoStageBody {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin-top: 8px;
+}
+.autoDialog .autoStageCheck {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.autoDialog .autoStageCheck input[type="checkbox"] {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  min-width: 0;
+  min-height: 0;
+  margin: 2px 0 0;
+  padding: 0;
+  accent-color: var(--mint);
+  cursor: pointer;
+}
+.autoDialog .autoStageCheck label {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: .8rem;
+  line-height: 1.55;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  cursor: pointer;
+}
+.autoDialog .autoStageField {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.autoDialog .autoStageField > label,
+.autoDialog .autoStageField > .autoLabelRow > label {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  font-size: .76rem;
+  line-height: 1.5;
+  color: var(--note);
+  overflow-wrap: anywhere;
+}
+.autoLabelRow,
+.autoCardHead,
+.autoCheckpointTitle,
+.autoProgressTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.autoProgressTitle { flex: 1 1 auto; }
+.autoCheckpointTitle { flex: 1 1 200px; }
+.autoDialog .autoStageField :is(input, textarea, select) {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  padding: 6px 9px;
+  font-size: .8rem;
+  line-height: 1.45;
+  box-sizing: border-box;
+}
+.autoDialog .autoStageField textarea {
+  min-height: 88px;
+  height: auto;
+  resize: vertical;
+}
+.autoDialog .autoStageField .autoHint,
+.autoDialog .autoStageSingle .autoHint {
+  display: block;
+  margin: 0;
+  font-size: .74rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.autoDialog .autoStageDetails {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+@media (max-width: 560px) {
+  .autoDialog .autoStageDetails { grid-template-columns: minmax(0, 1fr); }
+}
+
+.autoCpArt { position: relative; min-width: 0; }
+.autoCpArt img { display: block; }
+.autoCpBadge { position: absolute; left: 6px; top: 6px; padding: 1px 6px; border-radius: 999px; background: rgba(12, 15, 19, 0.82); color: var(--ink, #edf0f3); font-size: 0.66rem; line-height: 1.5; pointer-events: none; }
+.autoStageField select { min-width: 0; max-width: 100%; }

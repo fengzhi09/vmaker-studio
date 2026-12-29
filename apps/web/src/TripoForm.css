@@ -1,0 +1,15 @@
+.modelForm.tripo:not(.deleting) { width: 31rem; }
+.tripoForm { display: flex; flex-direction: column; gap: 12px; }
+.tripoForm .modelActions { justify-content: space-between; }
+.tripoForm :is(p, footer, select, input), .tripo dialog p { margin: 0; }
+.tripoForm [role=status] { color: var(--mint); font-size: .85rem; }
+.tripoForm [role=status]:empty { display: none; }
+.tripoForm :is(textarea,input):is(:user-invalid,[aria-invalid=true]) { border-color: #ffaea3; }
+.tripoForm progress { inline-size: 100%; accent-color: var(--mint); }
+.tripoId, .tripoForm, .tripo dialog p { overflow-wrap: anywhere; }
+.tripoId code { user-select: all; }
+.tripo dialog p { margin-block-start: 10px; }
+.tripoSettings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: 10px; }
+@media (pointer: coarse) {
+  .tripoForm :is(input, textarea, select, button), .tripo dialog button { min-block-size: 48px; font-size: 1rem; }
+}

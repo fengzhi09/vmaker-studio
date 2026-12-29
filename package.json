@@ -1,0 +1,38 @@
+{
+  "name": "vmaker",
+  "version": "5.0.0",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "packageManager": "pnpm@11.23.0",
+  "scripts": {
+    "build": "node --check apps/web/public/text-paint.js && node --check apps/web/public/paper.js && node --check apps/web/public/type-art.js && node --check apps/web/public/motion.js && node --check apps/web/public/frame.js && node --check apps/web/public/media-art.js && tsc && vite build apps/web",
+    "start": "node --import tsx apps/server/src/index.ts",
+    "test": "env -u MINIMAX_CN_API_KEY -u MINIMAX_API_KEY node --import tsx --test \"packages/**/*.test.ts\" \"apps/**/*.test.ts\"",
+    "test:three": "TSX_TSCONFIG_PATH=engines/threejs/tsconfig.test.json node --max-old-space-size=640 --import tsx --test --test-concurrency=1 engines/threejs/*.test.ts",
+    "test:reconstruction": "python3 -m unittest discover -s engines/reconstruction -p 'test_*.py' -q",
+    "relay:start": "node apps/relay/src/index.mjs",
+    "relay:test": "node --test \"apps/relay/src/*.test.mjs\"",
+    "verify:changed": "pnpm test && pnpm build",
+    "verify:release": "pnpm test && pnpm relay:test && pnpm build"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tripo-cli": "0.11.6",
+    "meshoptimizer": "1.3.0",
+    "zustand": "5.0.14",
+    "ws": "8.21.1",
+    "zod": "3.25.76",
+    "playwright-core": "1.61.1"
+  },
+  "devDependencies": {
+    "vite": "5.4.21",
+    "tsx": "4.23.1",
+    "typescript": "5.9.3",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "@types/node": "24.13.3",
+    "@types/ws": "8.18.2"
+  }
+}

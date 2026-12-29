@@ -1,0 +1,58 @@
+/* Cut 移动端布局修正：分镜区不重叠、对象工具就近显示 */
+@media (max-width: 860px) {
+  #cutView .shots {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 8px;
+    position: static;
+    padding: 4px 0 12px;
+  }
+  #cutView .shots > .episodeQuickSwitch {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin: 4px 10px 4px;
+    width: auto;
+  }
+  #cutView .shots > .sideHeading {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 40px;
+    padding-inline: 14px;
+  }
+  #cutView .shots > #toBoard {
+    position: static;
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+    align-self: center;
+    min-height: 32px;
+    margin: 0 10px 0 0;
+    padding: 4px 8px;
+  }
+  #cutView .shots > #shotList {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    max-height: none;
+    overflow: visible;
+    grid-auto-rows: max-content;
+    align-content: start;
+    padding: 0 10px 2px;
+    gap: 8px;
+  }
+  #cutView .shots > #shotList .shot {
+    min-width: 0;
+    height: auto;
+    overflow: visible;
+  }
+  #cutView .shots > #shotList .shotImage {
+    max-height: none;
+    min-height: 0;
+  }
+
+  /* 对象编辑态沿用与文字/画面一致的就近顺序：画面 -> 工具 -> 时间线 -> 分镜 */
+  #root > main > #cutView.objectMode,
+  #root > main > #cutView.objectMode.hasMotion {
+    grid-template-areas: "viewer" "inspector" "timeline" "shots";
+  }
+}

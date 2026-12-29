@@ -1,0 +1,23 @@
+[
+  {
+    "id": "5a11de00-0001-4000-8000-000000000001",
+    "file": "s01e01-3d.json",
+    "badge": "3D 动画",
+    "summary": "4 镜有声 3D 短剧（Three.js PBR + Rapier3D 物理 + IK + Quarks 雨雪粒子 + Bloom 光照 + 双人配音 + 配乐）。",
+    "coverId": "feef7ad12b233a090502db583146895208c6d6c8f0cf38fc4a1b67784d3e194a"
+  },
+  {
+    "id": "5a11de00-0002-4000-8000-000000000002",
+    "file": "s01e02-h3video.json",
+    "badge": "H3 视频直出",
+    "summary": "3 镜 18 秒电影级直出短剧（MiniMax-Hailuo-2.3 实拍质感视频 + 双角色配音 + 雨夜氛围配乐）。",
+    "coverId": "d4dbdb1cb7ae209c07a48cdd0c66bac939761df3157072a165585cf059d4ab9a"
+  },
+  {
+    "id": "5a11de00-0003-4000-8000-000000000003",
+    "file": "s01e03-image.json",
+    "badge": "图片分镜直出",
+    "summary": "4 镜有声动态漫剧（MiniMax-H3-Image 高精电影美术 + Ken Burns 运镜 + 叠化转场 + 双人配音 + 配乐）。",
+    "coverId": "26028a45b2030e7e040732076f22b64f8ac76cf3a9870e6bff5f0d9b26b9616f"
+  }
+]

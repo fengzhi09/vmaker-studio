@@ -1,0 +1,65 @@
+﻿试听编号,组别,试配年龄段（非认证）,筛选依据,模型包,说话人标识,sherpa-onnx sid,采样率 Hz,原速基频中位数估计 Hz,0.8× 时长（秒）,0.9× 时长（秒）,1.0× 时长（秒）,1.1× 时长（秒）,1.25× 时长（秒）
+ZHM01,中文男声,少年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zm_095,98,24000,152,6.669,5.533,5.055,4.715,4.037
+ZHM02,中文男声,少年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zm_065,89,24000,160,7.315,6.348,5.522,5.125,4.662
+ZHM03,中文男声,少年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zm_063,87,24000,154,6.857,6.047,5.286,5.142,4.496
+ZHM04,中文男声,少年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zm_012,61,24000,141,6.478,5.458,4.772,4.473,3.746
+ZHM05,中文男声,青年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zm_050,77,24000,141,6.197,5.274,4.67,4.547,4.022
+ZHM06,中文男声,青年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zm_013,62,24000,107,5.845,4.78,4.212,3.969,3.341
+ZHM07,中文男声,青年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zm_009,58,24000,111,6.303,5.304,4.599,4.294,3.676
+ZHM08,中文男声,青年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zm_052,78,24000,141,7.09,5.991,5.467,4.919,4.191
+ZHM09,中文男声,中年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zm_029,68,24000,103,6.7,5.766,4.907,4.749,4.119
+ZHM10,中文男声,中年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zm_033,71,24000,104,6.611,5.872,5.295,4.984,4.476
+ZHM11,中文男声,中年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zm_014,63,24000,98,6.644,5.601,5.066,4.562,3.972
+ZHM12,中文男声,中年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zm_055,81,24000,112,6.838,5.831,5.266,4.829,4.194
+ZHM13,中文男声,老年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zm_020,66,24000,196,8.749,7.644,6.854,6.287,5.497
+ZHM14,中文男声,老年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zm_080,93,24000,123,8.204,6.913,6.381,5.941,5.092
+ZHM15,中文男声,老年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zm_081,94,24000,126,7.951,6.811,6.349,5.697,4.875
+ZHM16,中文男声,老年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zm_031,70,24000,119,8.381,7.015,6.274,5.771,4.822
+ZHF01,中文女声,少年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zf_038,23,24000,270,7.737,6.481,5.862,5.104,4.492
+ZHF02,中文女声,少年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zf_074,41,24000,320,7.324,6.294,5.648,5.212,4.438
+ZHF03,中文女声,少年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zf_017,11,24000,289,6.702,5.736,5.088,4.706,3.977
+ZHF04,中文女声,少年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zf_072,39,24000,282,7.223,6.072,5.565,5.082,4.301
+ZHF05,中文女声,青年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zf_027,19,24000,229,6.047,5.024,4.525,4.088,3.584
+ZHF06,中文女声,青年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zf_088,52,24000,245,6.03,5.132,4.603,4.244,3.596
+ZHF07,中文女声,青年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zf_021,14,24000,250,6.225,5.209,4.614,4.244,3.678
+ZHF08,中文女声,青年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zf_059,34,24000,226,6.798,5.909,5.353,4.853,4.261
+ZHF09,中文女声,中年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zf_079,46,24000,137,7.094,6.303,5.707,5.216,4.565
+ZHF10,中文女声,中年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zf_099,57,24000,185,7.396,6.419,5.688,5.183,4.452
+ZHF11,中文女声,中年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zf_036,22,24000,200,6.66,5.547,4.989,4.587,3.959
+ZHF12,中文女声,中年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zf_022,15,24000,200,7.895,6.821,6.014,5.439,4.749
+ZHF13,中文女声,老年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zf_019,13,24000,166,7.611,6.792,5.93,5.386,4.593
+ZHF14,中文女声,老年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zf_051,33,24000,192,7.852,6.615,5.941,5.383,4.768
+ZHF15,中文女声,老年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zf_048,31,24000,240,8.632,7.335,6.569,6.095,5.306
+ZHF16,中文女声,老年,同稿试音选角,kokoro-int8-multi-lang-v1_1,zf_075,42,24000,245,7.974,7.081,6.299,5.636,4.955
+ENM01,英文男声,少年,LibriTTS-P · 年轻倾向 1/3,vits-piper-en_US-libritts_r-medium,Libri 4595,35,22050,154,2.74,2.612,2.566,2.508,2.287
+ENM02,英文男声,少年,LibriTTS-P · 年轻倾向 1/3,vits-piper-en_US-libritts_r-medium,Libri 3869,28,22050,162,3.042,2.844,2.798,2.717,2.485
+ENM03,英文男声,少年,LibriTTS-P · 年轻倾向 1/3,vits-piper-en_US-libritts_r-medium,Libri 8459,668,22050,149,3.007,2.844,2.81,2.752,2.496
+ENM04,英文男声,少年,LibriTTS-P · 年轻倾向 1/3,vits-piper-en_US-libritts_r-medium,Libri 1645,890,22050,125,3.239,3.03,2.961,2.856,2.635
+ENM05,英文男声,青年,LibriTTS-P · 年轻倾向 1/3,vits-piper-en_US-libritts_r-medium,Libri 6115,512,22050,117,3.123,2.926,2.891,2.844,2.566
+ENM06,英文男声,青年,LibriTTS-P · 年轻倾向 1/3,vits-piper-en_US-libritts_r-medium,Libri 3185,110,22050,131,3.158,2.972,2.937,2.868,2.647
+ENM07,英文男声,青年,LibriTTS-P · 年轻倾向 1/3,vits-piper-en_US-libritts_r-medium,Libri 770,392,22050,132,3.286,3.1,3.042,2.972,2.682
+ENM08,英文男声,青年,LibriTTS-P · 年轻倾向 1/3,vits-piper-en_US-libritts_r-medium,Libri 4433,895,22050,147,3.634,3.344,3.239,3.181,2.891
+ENM09,英文男声,中年,LibriTTS-P · 中年倾向 2/3,vits-piper-en_US-libritts_r-medium,Libri 2156,116,22050,153,3.855,3.576,3.448,3.413,3.088
+ENM10,英文男声,中年,LibriTTS-P · 中年倾向 2/3,vits-piper-en_US-libritts_r-medium,Libri 3654,618,22050,117,3.274,3.065,3.019,2.949,2.717
+ENM11,英文男声,中年,LibriTTS-P · 中年倾向 3/3,vits-piper-en_US-libritts_r-medium,Libri 2272,589,22050,122,2.937,2.821,2.74,2.717,2.496
+ENM12,英文男声,中年,LibriTTS-P · 中年倾向 2/3,vits-piper-en_US-libritts_r-medium,Libri 4854,642,22050,114,3.529,3.274,3.17,3.065,2.775
+ENM13,英文男声,老年,LibriTTS-P · 年长倾向 2/3,vits-piper-en_US-libritts_r-medium,Libri 17,805,22050,88,3.077,2.902,2.856,2.763,2.519
+ENM14,英文男声,老年,LibriTTS-P · 年长倾向 2/3,vits-piper-en_US-libritts_r-medium,Libri 7540,182,22050,98,2.995,2.833,2.798,2.74,2.554
+ENM15,英文男声,老年,LibriTTS-P · 年长倾向 3/3,vits-piper-en_US-libritts_r-medium,Libri 1445,680,22050,125,4.052,3.727,3.611,3.483,3.17
+ENM16,英文男声,老年,LibriTTS-P · 年长倾向 2/3,vits-piper-en_US-libritts_r-medium,Libri 6497,106,22050,132,3.622,3.413,3.332,3.262,2.972
+ENF01,英文女声,少年,LibriTTS-P · 年轻倾向 3/3,vits-piper-en_US-libritts_r-medium,Libri 8771,702,22050,242,3.587,3.367,3.262,3.193,2.833
+ENF02,英文女声,少年,LibriTTS-P · 年轻倾向 3/3,vits-piper-en_US-libritts_r-medium,Libri 8776,372,22050,214,3.332,3.181,3.077,2.984,2.763
+ENF03,英文女声,少年,LibriTTS-P · 年轻倾向 3/3,vits-piper-en_US-libritts_r-medium,Libri 7816,539,22050,237,3.611,3.344,3.228,3.146,2.786
+ENF04,英文女声,少年,LibriTTS-P · 年轻倾向 3/3,vits-piper-en_US-libritts_r-medium,Libri 14,307,22050,237,3.1,2.891,2.844,2.752,2.624
+ENF05,英文女声,青年,LibriTTS-P · 年轻倾向 2/3,vits-piper-en_US-libritts_r-medium,Libri 6544,9,22050,238,3.042,2.891,2.844,2.74,2.485
+ENF06,英文女声,青年,LibriTTS-P · 年轻倾向 3/3,vits-piper-en_US-libritts_r-medium,Libri 1509,180,22050,220,3.367,3.1,3.053,2.984,2.694
+ENF07,英文女声,青年,LibriTTS-P · 年轻倾向 2/3,vits-piper-en_US-libritts_r-medium,Libri 56,142,22050,194,2.833,2.705,2.682,2.647,2.392
+ENF08,英文女声,青年,LibriTTS-P · 年轻倾向 3/3,vits-piper-en_US-libritts_r-medium,Libri 1668,765,22050,227,3.32,3.111,3.077,3.019,2.682
+ENF09,英文女声,中年,LibriTTS-P · 中年倾向 2/3,vits-piper-en_US-libritts_r-medium,Libri 6189,59,22050,201,3.692,3.437,3.32,3.216,2.984
+ENF10,英文女声,中年,LibriTTS-P · 中年倾向 2/3,vits-piper-en_US-libritts_r-medium,Libri 3537,862,22050,197,3.831,3.529,3.402,3.332,3.042
+ENF11,英文女声,中年,LibriTTS-P · 中年倾向 2/3,vits-piper-en_US-libritts_r-medium,Libri 1212,580,22050,235,3.936,3.646,3.506,3.448,3.1
+ENF12,英文女声,中年,LibriTTS-P · 中年倾向 3/3,vits-piper-en_US-libritts_r-medium,Libri 2060,206,22050,190,3.379,3.1,3.053,2.984,2.728
+ENF13,英文女声,老年,LibriTTS-P · 年长倾向 1/3,vits-piper-en_US-libritts_r-medium,Libri 8300,748,22050,204,4.145,3.831,3.704,3.611,3.309
+ENF14,英文女声,老年,LibriTTS-P · 年长倾向 1/3,vits-piper-en_US-libritts_r-medium,Libri 28,26,22050,154,3.471,3.228,3.135,3.03,2.81
+ENF15,英文女声,老年,LibriTTS-P · 年长倾向 1/3,vits-piper-en_US-libritts_r-medium,Libri 7342,872,22050,208,3.901,3.634,3.553,3.46,3.088
+ENF16,英文女声,老年,LibriTTS-P · 年长倾向 1/3,vits-piper-en_US-libritts_r-medium,Libri 6139,235,22050,190,4.052,3.692,3.599,3.518,3.181

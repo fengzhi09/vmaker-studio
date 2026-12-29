@@ -1,0 +1,90 @@
+.projectionAudit { min-inline-size: 0; max-width: 100%; }
+.projectionToggle {
+  width: 100%; min-height: 28px; padding: 3px 8px; border-radius: 7px;
+  border: 1px dashed #74e8c555; background: #74e8c50d; color: var(--mint);
+  font-size: .74rem; text-align: center;
+}
+.projectionToggle:hover, .projectionToggle[aria-expanded=true] { background: #74e8c51c; border-style: solid; }
+.projectionToggle:focus-visible, .projectionAudit button:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.projectionPanel {
+  margin-block-start: 6px; padding: 8px; border: 1px solid var(--line); border-radius: 8px;
+  background: #ffffff05; display: grid; gap: 8px; min-inline-size: 0; max-width: 100%;
+  font-size: .74rem; line-height: 1.5; color: var(--note); overflow-wrap: anywhere;
+}
+.projectionPanel *, .projectionPanel *::before, .projectionPanel *::after { box-sizing: border-box; }
+.projectionPanel h5 { margin: 0; color: var(--ink); font-size: .76rem; }
+.projectionPanel p { margin: 0; }
+.projectionPanel ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; min-inline-size: 0; }
+.projectionPanel li { min-inline-size: 0; }
+.projectionPanel button { flex: none; min-height: 28px; padding: 3px 8px; font-size: .72rem; }
+.projectionIntro { display: grid; gap: 6px; min-inline-size: 0; }
+.projectionNote { color: var(--note); font-size: .7rem; line-height: 1.5; }
+.projectionLimits li { padding-inline-start: 10px; position: relative; font-size: .7rem; line-height: 1.5; }
+.projectionLimits li::before {
+  content: ''; position: absolute; inset-inline-start: 0; inset-block-start: .55em;
+  inline-size: 4px; block-size: 4px; border-radius: 50%; background: #74e8c5aa;
+}
+.projectionPrimary { justify-self: start; border: 1px solid #74e8c566; background: #74e8c515; color: var(--mint); border-radius: 6px; font-weight: 600; }
+.projectionPrimary:hover { background: #74e8c526; }
+.projectionSecondary { justify-self: start; border: 1px solid var(--line); border-radius: 6px; background: #ffffff08; color: var(--mint); }
+.projectionSecondary:hover { background: #ffffff12; }
+.projectionLoading { display: grid; gap: 5px; }
+.projectionLoading progress { width: 100%; max-width: 100%; }
+.projectionError {
+  display: grid; gap: 6px; padding: 7px 8px; border: 1px solid #ffae9d66; border-radius: 7px;
+  background: #ffae9d12; color: #ffae9d;
+}
+.projectionError p { color: #ffae9d; }
+.projectionError .projectionNote { color: #ffd0c8; }
+.projectionActions { display: flex; flex-wrap: wrap; gap: 6px; }
+.projectionViews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.projectionViewTab {
+  display: grid; gap: 1px; text-align: start; border: 1px solid #ffffff14; border-radius: 7px;
+  background: #ffffff05; color: var(--note); padding: 5px 7px !important; min-inline-size: 0;
+}
+.projectionViewTab:hover { background: #ffffff0c; }
+.projectionViewTab.isActive { border-color: #74e8c580; background: #74e8c512; }
+.projectionViewTab strong { color: var(--ink); font-size: .74rem; }
+.projectionViewTab span { font-size: .68rem; }
+.projectionViewRatio { color: var(--mint); font-weight: 600; }
+.projectionViewTab.isInvisible .projectionViewRatio { color: #ffd28a; }
+.projectionMetric { display: grid; gap: 4px; padding: 7px 8px; border-radius: 7px; border: 1px solid #74e8c544; background: #74e8c50a; }
+.projectionMetric.isInvisible { border-color: #ffd28a55; background: #ffd28a0d; }
+.projectionMetricHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 8px; }
+.projectionMetricHead span { color: var(--note); font-size: .72rem; }
+.projectionMetricHead strong { color: var(--mint); font-size: .9rem; }
+.projectionMetric.isInvisible .projectionMetricHead strong { color: #ffd28a; }
+.projectionPreviewTools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.projectionSegmented { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.projectionSegmented button { border: 1px solid var(--line); border-radius: 6px; background: #ffffff06; color: var(--note); }
+.projectionSegmented button.isActive, .projectionSegmented button[aria-pressed=true] { border-color: #74e8c580; background: #74e8c515; color: var(--mint); }
+.projectionPreviewGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; align-items: start; }
+.projectionPreviewGrid figure { margin: 0; display: grid; gap: 4px; min-inline-size: 0; }
+.projectionPreviewGrid canvas, .projectionNoRef > div {
+  display: block; width: 100%; max-width: 100%; height: auto; border-radius: 6px;
+  border: 1px solid var(--line); background: #0d1117; image-rendering: pixelated;
+}
+.projectionPreviewGrid img {
+  display: block; width: 100%; max-width: 100%; height: auto; border-radius: 6px;
+  border: 1px solid var(--line); background: #00000033; object-fit: contain;
+}
+.projectionPreviewGrid figcaption { font-size: .68rem; color: var(--note); line-height: 1.45; }
+.projectionNoRef > div { display: grid; place-items: center; min-height: 96px; color: var(--note); font-size: .7rem; aspect-ratio: 1; }
+.projectionFacts { margin: 0; display: grid; gap: 4px; }
+.projectionFacts > div { display: flex; flex-wrap: wrap; gap: 2px 8px; }
+.projectionFacts dt { flex: none; color: var(--note); }
+.projectionFacts dd { margin: 0; min-inline-size: 0; color: var(--ink); overflow-wrap: anywhere; }
+.projectionBlock { display: grid; gap: 5px; min-inline-size: 0; padding-top: 7px; border-top: 1px solid var(--line); }
+.projectionParts li { display: grid; gap: 2px; padding: 5px 7px; border: 1px solid #ffffff10; border-radius: 6px; background: #ffffff04; }
+.projectionPartHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; }
+.projectionPartHead strong { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; min-inline-size: 0; }
+.projectionPartRatio { color: var(--mint); font-weight: 600; font-size: .7rem; white-space: nowrap; }
+.projectionParts li > span { font-size: .7rem; color: var(--note); }
+.projectionInvisible { color: #ffd28a; font-size: .7rem; line-height: 1.5; }
+@media (max-width: 560px) {
+  .projectionViews { grid-template-columns: minmax(0, 1fr); }
+  .projectionPreviewGrid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (pointer: coarse) {
+  .projectionToggle, .projectionPanel button { min-height: 44px; }
+}

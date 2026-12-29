@@ -1,0 +1,22 @@
+node_modules/
+apps/web/dist/
+/tmp/
+*.log
+.DS_Store
+/.audit/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+
+# Local credentials, user libraries and packaging keys
+*.pem
+*.p12
+*.pfx
+*.key
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.vmaker-assets.json
+music-settings.json

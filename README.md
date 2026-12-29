@@ -1,0 +1,69 @@
+<p align="center"><img src="doc/mark.svg" width="58" alt=""></p>
+
+<h1 align="center">VMaker</h1>
+
+<p align="center"><strong>在自己的电脑上写分镜、调 3D 道具、剪视频。</strong></p>
+
+<p align="center">
+  <a href="https://fengzhi09.github.io/vmaker-studio/">官网与样片</a> ·
+  <a href="#第一次试剪">快速开始</a> ·
+  <a href="doc/user-guide.md">创作者手册</a> ·
+  <a href="doc/developer-guide.md">开发者指南</a> ·
+  <a href="doc/README.md">全部文档</a>
+</p>
+
+[![《星河旅店》正在编辑第二镜。左边选分镜，中间预览，右边调属性，下方剪画面、字幕和音乐。](doc/media/editor.png)](https://fengzhi09.github.io/vmaker-studio/)
+
+**先试剪，再决定用哪些生成服务。** 仓库带有三套可直接播放的示例。打开工作台、剪内置素材、查看 3D 模型都无需云端密钥。生成图片、视频或配音时，所选服务可能接收输入素材并计费。
+
+## 第一次试剪
+
+安装 Git、Docker 与 Docker Compose v2，在终端执行以下命令。
+
+```sh
+git clone https://github.com/fengzhi09/vmaker-studio.git
+cd vmaker-studio
+docker compose up -d --build studio
+```
+
+打开 [本机工作台](http://127.0.0.1:5388/)，在「项目空间」切到「示例项目」。找到《守夜之约》，点击「进入体验」，再选第二镜「提灯迎客」。想留下自己的剪辑版本，点「存到我的项目」。[查看一步步操作](doc/user-guide.md)
+
+首次构建需要联网下载依赖。启动失败可先运行 `docker compose logs --tail 60 studio`。[查看部署指南](doc/deployment.md)了解本机源码启动、数据备份和可选的团队服务。
+
+## 想拍什么
+
+| 拍摄任务 | 试试这个操作 | 入口 |
+| --- | --- | --- |
+| 产品短片 | 给产品分件，换外壳材质，用同一机位复拍对比 | [工业设计 3D 工作流](doc/industrial-3d.md) |
+| 连续短剧 | 先定角色参考图，再逐镜生成画面，下一集沿用项目资产 | [创作者手册](doc/user-guide.md) |
+| 音乐 MV | 先导入自己的音乐，按段落换景、剪镜头、调字幕 | [音乐与时间线](doc/user-guide.md#6-编辑台高频操作指南) |
+
+[![剃须刀产品短片，三个刀头分别转动](doc/media/demo-product-shaver.gif)](https://fengzhi09.github.io/vmaker-studio/#film)
+
+[播放产品样片](https://fengzhi09.github.io/vmaker-studio/#film) · [仓库内 MP4](doc/media/vmaker-product-shaver-ad.mp4) · 20.6 秒 · 1280 × 720
+
+## 当前能力与边界
+
+- **工作台**支持空项目、分镜挑片、多轨剪辑、3D 对象拾取、音画混合与 MP4 导出。本机数据和容器数据各自保存。
+- **工业设计建模处于实验阶段。** 只上传一张 30 格设计稿即可尝试本机求解。机械分件需要清晰的轮系。隐藏连接和内部厚度含推定，适合拍摄与外观验证。面素比衡量几何密度，不能证明结构准确。
+- **团队和外部服务按需启用。** 单机体验只启动 studio。打开团队权限、云端模型和对外发布前，请先看[数据与密钥说明](SECURITY.md)。
+
+## 参与开发
+
+使用 Node.js 24 和 pnpm 11.23.0。安装好 Chrome 或 Chromium、FFmpeg 和中文字体后，在仓库根目录运行以下命令。
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build
+pnpm start
+```
+
+源码服务默认打开 [127.0.0.1:5288](http://127.0.0.1:5288/)。使用重建能力还需要 Python 视觉依赖，环境见 [Dockerfile](Dockerfile)。
+
+[模块与测试](doc/developer-guide.md) · [系统架构](doc/architecture.md) · [贡献指南](CONTRIBUTING.md) · [变更记录](doc/changelog.md)
+
+## 许可
+
+VMaker 自有代码和文档采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)。源码公开可读。许可第 2 条排除 Anthropic 等主体，并对再分发设有限制。请按完整许可判断用途。第三方代码和素材保留[各自的许可与署名](doc/README.md#第三方声明)。
+
+更新于 2026-12-29 23:24（UTC+8）。

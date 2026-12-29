@@ -1,0 +1,122 @@
+#addText {color:var(--mint);border-color:#74e8c553;background:#74e8c50d}
+#addText:enabled:hover {background:#74e8c522}
+#stageWrap #titleHit {top:1%;height:23%}
+.type-project #stageWrap #titleHit {right:5%}
+body:not(.type-project) #stageWrap:not(.with-image) #captionHit {top:74%;height:21%}
+#stageWrap .editHit[aria-pressed="true"] {
+  outline:2px solid var(--mint);outline-offset:0;
+  box-shadow:0 0 0 3px #06282091, inset 0 0 0 1px #06282091;
+  background:transparent;
+}
+#stageWrap .editHit:focus-visible {outline:2px dashed white;outline-offset:2px}
+.textLayerHit {
+  cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;
+}
+.textLayerHit:active {cursor:grabbing}
+.textLayerHit[aria-pressed="true"] {z-index:1}
+.textMovement {position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap}
+.textGuide {position:absolute;z-index:2;background:#ff8ad6;box-shadow:0 0 2px #240b1a;pointer-events:none}
+.textGuide.vertical {left:50%;inset-block:0;width:1px}
+.textGuide.horizontal {top:50%;inset-inline:0;height:1px}
+
+#textPanel {
+  min-height:0;overflow:auto;overscroll-behavior:contain;padding:17px;
+  display:flex;flex-direction:column;gap:16px;
+}
+#textPanel > * {flex-shrink:0}
+#textPanel :is(input,select) {height:37px;padding:5px 8px}
+#textPanel :is(input,select):focus-visible {outline:2px solid var(--mint);outline-offset:1px}
+#textPanel button {font-size:.79rem;gap:5px;padding-inline:7px}
+#textPanel button svg {width:15px}
+.textObject,.textActions,.textPosition,.textColors > div {display:flex;align-items:center;gap:6px}
+.textObject label {flex:none}
+.textObject select {flex:1;overflow:hidden;text-overflow:ellipsis;color:var(--mint)}
+.textObject .icon {color:var(--note)}
+#textPanel .textContent {
+  margin-top:-8px;white-space:normal;text-align:left;justify-content:space-between;
+  line-height:1.6;gap:12px;padding:9px 11px;border-color:var(--line);background:var(--raised);
+}
+#textPanel .textContent:hover {border-color:var(--mint)}
+.textContent span:first-child {
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;
+  overflow:hidden;overflow-wrap:anywhere;white-space:pre-line;
+}
+.textContent span:last-child {color:var(--mint);flex:none}
+.textType {display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,32%);gap:10px}
+.textType label {min-width:0}
+.textColors {display:grid;grid-template-columns:1fr auto;gap:6px}
+.textColors > span {font:400 .78rem/1.6 var(--mono);color:var(--note)}
+.textColors > div {grid-column:1 / -1;justify-content:space-between;gap:2px}
+#textPanel #textColor {width:42px;flex:none;padding:2px 4px;cursor:pointer}
+.textColors button {width:32px}
+.textColors button::before {
+  content:'';background:var(--swatch);width:21px;height:21px;flex:none;
+  border-radius:50%;box-shadow:0 0 0 1px #ffffff45;
+}
+.textColors button[aria-pressed="true"]::before {outline:1.5px solid var(--mint);outline-offset:3px}
+.textPosition {color:var(--note);font-size:.8125rem;justify-content:space-between;gap:2px}
+.textPosition button {background:var(--raised);border-color:var(--line)}
+.textPosition button:hover {border-color:var(--mint)}
+#textPanel .propHint {margin-top:-4px}
+.textActions {justify-content:space-between;border-top:1px solid var(--edge);padding-top:10px;margin-inline:-6px}
+#deleteText {color:#ffae9d}
+#textHint {font-size:.8rem;color:var(--note);margin-bottom:10px}
+#textError {font-size:.8rem;color:#ffae9d}
+#textError:not(:empty) {margin-top:6px}
+
+#cutView.focusMode.hasText .inspector {display:flex}
+#cutView.focusMode.hasText .panels button:not(#textTab) {display:none}
+@media (min-width:861px) {
+  #cutView.focusMode.hasText {
+    grid-template-columns:minmax(0,1fr) var(--side);
+    grid-template-areas:"viewer inspector" "timeline timeline";
+  }
+}
+@media (min-width:861px) and (max-width:1120px) {
+  #cutView .panels {gap:15px;padding-inline:12px}
+  #textPanel {padding-inline:12px}
+}
+@media (max-width:860px) {
+  #cutView.hasText {grid-template-areas:"viewer" "inspector" "timeline" "shots"}
+  #root > main > #cutView.focusMode.hasText {
+    grid-template-areas:"viewer" "inspector" "timeline";grid-template-rows:auto auto auto;
+  }
+  #textPanel {padding:12px;gap:12px}
+  #textPanel :is(input,select),#textInput {font-size:1rem}
+  #textPanel .textContent {margin-top:0}
+  .textType {grid-template-columns:minmax(0,1fr) 35%}
+  .textColors > div {justify-content:start;gap:6px}
+  .textPosition {justify-content:start;gap:6px}
+  .textPosition > span {margin-right:5px}
+}
+@media (pointer:coarse) {
+  #textPanel :is(input,select,button) {min-height:44px}
+  #textPanel .textColors button,#textPanel .textPosition button {flex:1}
+}
+
+.textContentRow {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
+#textPanel .textContentRow .textContent {margin:0}
+#textHidden[aria-pressed=true] {color:var(--mint);background:var(--deep)}
+#textPanel .textFx {border:none;margin:0;padding:0;min-width:0}
+.textFx legend,.textFine summary {padding:0;font-size:.8125rem;font-weight:600;color:var(--ink)}
+.textFx legend {margin-bottom:8px}
+.textLooks {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#textPanel .textLooks button {padding:4px 0;background:var(--raised);border-color:var(--line);min-height:38px}
+#textPanel .textLooks button:is(:hover,[aria-pressed=true]) {border-color:var(--mint)}
+#textPanel .textLooks button[aria-pressed=true] {box-shadow:inset 0 0 0 1px var(--mint)}
+.textLooks span {border-radius:3px;padding:2px 4px;paint-order:stroke fill}
+.textFine summary {cursor:pointer;line-height:28px;color:var(--note)}
+.textFine summary:focus-visible {outline:2px solid var(--mint)}
+.textPair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.textPair label {min-width:0;gap:4px}
+.textPair + .textPair,.textFine .textPair {margin-top:9px}
+#textPanel .textPair input[type=color] {cursor:pointer;padding:2px 4px}
+#textPanel .textPair :disabled {opacity:.45;cursor:not-allowed}
+.textCheck {display:flex;gap:6px;align-items:center;margin-bottom:4px}
+#textPanel .textCheck input {width:16px;height:16px;min-height:0;margin:0;accent-color:var(--mint)}
+.textCheck label {cursor:pointer;flex:1}
+.textPair button {color:var(--mint);background:var(--raised)}
+@media (pointer:coarse) {
+  #textPanel .textLooks button,.textFine summary,.textCheck {min-height:44px}
+  .textFine summary {line-height:44px}
+}

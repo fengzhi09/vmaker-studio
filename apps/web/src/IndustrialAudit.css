@@ -1,0 +1,207 @@
+/* 工业 3D 资产复核：紧凑单栏行内控件，详情收在 i，窄屏自动换行不溢出、不遮挡保存。 */
+.indAudit {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  box-sizing: border-box;
+  display: grid;
+  gap: 5px;
+  padding: 5px 8px;
+  border: 1px solid #96acff3a;
+  border-radius: 8px;
+  background: #96acff08;
+  color: var(--ink);
+  font-size: .74rem;
+  line-height: 1.4;
+}
+.indAudit *,
+.indAudit *::before,
+.indAudit *::after { box-sizing: border-box; }
+.indAuditBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-inline-size: 0;
+}
+.indAuditContext {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  color: var(--note);
+  font-size: .72rem;
+  overflow-wrap: anywhere;
+}
+.indAuditButton {
+  flex: 0 0 auto;
+  max-inline-size: 100%;
+  min-height: 28px;
+  padding: 3px 10px;
+  white-space: normal;
+}
+.indAuditHint,
+.indAuditStatus,
+.indAuditNotice,
+.indAuditError,
+.indAuditNote {
+  margin: 0;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  font-size: .72rem;
+  line-height: 1.4;
+  color: var(--note);
+  overflow-wrap: anywhere;
+}
+.indAuditStatus,
+.indAuditNotice { color: var(--mint); }
+.indAuditError { color: #ffae9d; }
+.indAuditErrorRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-inline-size: 0;
+}
+.indAuditResult {
+  display: grid;
+  gap: 5px;
+  min-inline-size: 0;
+  padding-top: 5px;
+  border-top: 1px solid #96acff2e;
+}
+.indAuditHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  min-inline-size: 0;
+}
+.indAuditHead strong {
+  min-inline-size: 0;
+  color: var(--ink);
+  font-size: .76rem;
+  overflow-wrap: anywhere;
+}
+.indAuditDownload {
+  margin-inline-start: auto;
+  max-inline-size: 100%;
+  color: var(--mint);
+  font-size: .72rem;
+  overflow-wrap: anywhere;
+}
+.indAuditGrid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 10px;
+  min-inline-size: 0;
+}
+.indAuditGrid > div {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px;
+  align-items: baseline;
+  min-inline-size: 0;
+}
+.indAuditGrid dt {
+  color: var(--note);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.indAuditGrid dd {
+  margin: 0;
+  min-inline-size: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.indAuditHint {
+  display: grid;
+  gap: 5px;
+}
+.indAuditHint p,
+.indAuditHint ul { margin: 0; }
+.indAuditHint ul { padding-inline-start: 1.1rem; }
+.indAuditHint strong { color: var(--ink); font-weight: 600; }
+.indAuditHint li { overflow-wrap: anywhere; }
+
+@media (max-inline-size: 560px) {
+  .indAudit { padding: 5px 7px; }
+  .indAuditGrid { grid-template-columns: minmax(0, 1fr); }
+  .indAuditGrid > div { grid-template-columns: max-content minmax(0, 1fr); }
+  .indAuditDownload { margin-inline-start: 0; }
+}
+
+.indAuditDensity {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  border: 1px solid #96acff2e;
+  border-radius: 6px;
+  padding: 4px 6px;
+  background: #96acff08;
+}
+.indAuditDensity > summary {
+  cursor: pointer;
+  min-inline-size: 0;
+  color: var(--ink);
+  font-size: .74rem;
+  overflow-wrap: anywhere;
+}
+.indAuditDensityBody {
+  margin-top: 4px;
+  display: grid;
+  gap: 4px;
+  min-inline-size: 0;
+}
+.indAuditDensityMeta {
+  margin: 0;
+  min-inline-size: 0;
+  color: var(--note);
+  font-size: .7rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.indAuditDensitySelect {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+  color: var(--note);
+  font-size: .72rem;
+}
+.indAuditDensitySelect select {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 28px;
+  padding: 3px 6px;
+  font: inherit;
+  font-size: .74rem;
+}
+.indAuditDensityGrid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px 6px;
+  min-inline-size: 0;
+}
+.indAuditDensityGrid > div {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px;
+  align-items: baseline;
+  min-inline-size: 0;
+  line-height: 1.35;
+}
+.indAuditDensityGrid dt {
+  color: var(--note);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.indAuditDensityGrid dd {
+  margin: 0;
+  min-inline-size: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+@media (max-inline-size: 560px) {
+  .indAuditDensityGrid { grid-template-columns: minmax(0, 1fr); }
+}
+

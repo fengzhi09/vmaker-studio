@@ -1,0 +1,120 @@
+.paidAssets { display: flex; flex-direction: column; gap: 10px; min-inline-size: 0; }
+.paidAdminEntry {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 10px 12px; border: 1px solid #74e8c555; border-radius: 10px;
+  background: linear-gradient(100deg, #74e8c514, #74e8c505 60%, #ffffff04);
+}
+.paidAdminEntry > div { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; }
+.paidAdminEntry strong { color: var(--mint); font-size: .82rem; letter-spacing: .02em; }
+.paidAdminEntry p { margin: 0; color: var(--ink); font-size: .82rem; line-height: 1.45; overflow-wrap: anywhere; }
+.paidAdminEntry button { flex: none; min-height: 34px; padding: 6px 16px; }
+.paidToolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.paidToolbar p { margin: 0; flex: 1 1 240px; }
+.paidToolbarRight { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.paidCreditsPill {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid #4ea991; background: #17433d; color: #a9f0da; font-size: .8rem; white-space: nowrap;
+}
+.paidCreditsPill strong { color: var(--mint); font-variant-numeric: tabular-nums; }
+.paidToolbar button { min-height: 32px; padding: 5px 12px; border-color: var(--line); background: #ffffff0a; }
+.paidToolbar button:enabled:hover { background: #ffffff14; }
+.paidNotice {
+  margin: 0; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+}
+.paidFiltersRow { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.paidSearchInput {
+  flex: 1 1 180px; max-width: 280px; min-height: 32px; margin: 0; padding: 4px 10px;
+  border-radius: 8px; border: 1px solid var(--line); background: #0c1216; color: var(--ink); font-size: .84rem;
+}
+.paidTagFilterBar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.paidTagFilterBar button {
+  min-height: 26px; padding: 2px 9px; border-radius: 999px;
+  border: 1px solid var(--edge); background: #ffffff08; color: var(--note); font-size: .75rem;
+}
+.paidTagFilterBar button[aria-pressed=true] {
+  border-color: var(--mint); color: var(--mint); background: #74e8c51a;
+}
+.paidBadgeM4 { color: #ffe08a; border-color: #c9a63f; background: #ffd16618; }
+.paidCardTags { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.paidScenePill {
+  padding: 2px 7px; border-radius: 6px; border: 1px solid #5a8aa855; background: #5a8aa818;
+  color: #a9d6f0; font-size: .73rem;
+}
+.paidTagChip {
+  min-height: 22px; padding: 1px 7px; border-radius: 999px;
+  border: 1px solid var(--edge); background: #ffffff08; color: var(--note); font-size: .72rem;
+}
+.paidTagChip:hover { border-color: var(--mint); color: var(--mint); }
+.paidFilters { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.paidFilters button { padding: 6px 14px; border-color: var(--line); background: #ffffff0a; }
+.paidFilters button[aria-pressed=true] { color: var(--mint); border-color: var(--mint); background: #74e8c515; }
+.paidEmpty { padding: 18px 12px; border: 1px dashed var(--line); border-radius: 10px; text-align: center; }
+.paidEmpty p { margin: 0; }
+.paidEmpty p:first-child { color: var(--ink); font-size: .92rem; }
+.paidGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 12px; }
+.paidGrid article {
+  display: flex; flex-direction: column; gap: 6px; min-inline-size: 0;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 12px;
+}
+.paidGrid article.paidOwned { border-color: var(--mint); background: #18312f; }
+.paidGrid article > header { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.paidKind { color: var(--note); font-size: .78rem; }
+.paidBadge {
+  padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line);
+  color: var(--note); font-size: .76rem; white-space: nowrap;
+}
+.paidBadgeOwned { color: var(--mint); border-color: var(--mint); background: #74e8c515; }
+.paidBadges { display: flex; align-items: center; justify-content: flex-end; gap: 4px; flex-wrap: wrap; }
+.paidBadgeUnlisted { color: #ffcf8a; border-color: #c98e3f; background: #ffb86b14; }
+.paidGrid article.paidOffline:not(.paidOwned) { border-color: #6b5636; }
+.paidUnlistedNote { margin: 0; color: #ffcf8a; font-size: .8rem; line-height: 1.5; }
+.paidGrid h3 { margin: 0; font-size: .95rem; overflow-wrap: anywhere; }
+.paidPrice { margin: 0; color: var(--mint); font-size: 1.15rem; font-weight: 700; }
+.paidMeta, .paidDesc, .paidUnpaid, .paidGrid article p { margin: 0; overflow-wrap: anywhere; }
+.paidMeta { color: var(--note); font-size: .8rem; }
+.paidDesc { color: var(--ink); font-size: .84rem; line-height: 1.5; }
+.paidUnpaid { color: var(--note); font-size: .8rem; line-height: 1.5; }
+.paidDownload { min-height: 34px; }
+.paidAdmin {
+  display: flex; flex-direction: column; gap: 6px; margin-block-start: auto;
+  padding-block-start: 8px; border-top: 1px solid var(--line);
+}
+.paidAdminTarget { margin: 0; color: var(--note); font-size: .78rem; line-height: 1.45; overflow-wrap: anywhere; }
+.paidAdmin label { font-size: .8rem; color: var(--note); }
+.paidAdmin input { margin: 0; min-height: 32px; padding: 5px 8px; }
+.paidAdminUnlisted { margin: 0; color: #ffcf8a; font-size: .78rem; line-height: 1.45; overflow-wrap: anywhere; }
+.paidAdminActions { display: flex; flex-wrap: wrap; gap: 6px; }
+.paidAdminActions button { flex: 1 1 auto; min-inline-size: 0; min-height: 32px; padding-inline: 8px; }
+.paidConfirm {
+  display: flex; flex-direction: column; gap: 6px; padding: 8px;
+  border: 1px solid var(--mint); border-radius: 8px; background: #74e8c510;
+}
+.paidConfirm p { margin: 0; color: var(--ink); font-size: .82rem; line-height: 1.5; overflow-wrap: anywhere; }
+.paidAssets :is(button, input, select, textarea):focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+@media (width <= 520px) {
+  .paidToolbar { align-items: stretch; }
+  .paidToolbar button { width: 100%; }
+  .paidFiltersRow { align-items: stretch; }
+  .paidSearchInput { max-width: none; width: 100%; }
+  .paidFilters button { flex: 1; padding-inline: 6px; }
+  .paidGrid { grid-template-columns: minmax(0, 1fr); }
+  .paidAssets :is(input, select, button, textarea) { font-size: 1rem; }
+  .paidAdminEntry { align-items: stretch; }
+  .paidAdminEntry button { width: 100%; }
+}
+
+.paidLoginGate {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 14px;
+  border: 1px solid #3d675b;
+  border-radius: 10px;
+  background: #14201f;
+  max-width: 560px;
+}
+.paidLoginGate h2 { margin: 0; font-size: 0.95rem; color: var(--ink); }
+.paidLoginGate p { margin: 0; color: var(--ink); font-size: 0.84rem; line-height: 1.55; }
+.paidLoginGate small { color: var(--note); font-size: 0.76rem; line-height: 1.45; }
+.paidLoginGate .primary { min-height: 36px; padding: 6px 16px; }

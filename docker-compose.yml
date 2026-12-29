@@ -1,0 +1,44 @@
+services:
+  studio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: vmaker-v5-studio:local
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${VMAKER_V5_PORT:-5388}:${VMAKER_V5_PORT:-5388}"
+    environment:
+      - VMAKER_V5_HOST=0.0.0.0
+      - VMAKER_V5_PORT=${VMAKER_V5_PORT:-5388}
+      - VMAKER_V5_HOME=/var/lib/vmaker-v5
+      - VMAKER_CHROME=/usr/bin/chromium
+      - VMAKER_RELAY_URL=http://127.0.0.1:${VMAKER_RELAY_PORT:-5391}
+      - MINIMAX_CN_API_KEY
+      - MINIMAX_API_KEY
+    volumes:
+      - vmaker-v5-data:/var/lib/vmaker-v5
+
+  relay:
+    build:
+      context: ./apps/relay
+      dockerfile: Dockerfile
+    image: vmaker-v5-relay:local
+    restart: unless-stopped
+    network_mode: "service:studio"
+    depends_on:
+      studio:
+        condition: service_started
+    environment:
+      VMAKER_RELAY_HOST: "127.0.0.1"
+      VMAKER_RELAY_PORT: "${VMAKER_RELAY_PORT:-5391}"
+      VMAKER_RELAY_HOME: "/var/lib/vmaker-relay"
+      VMAKER_RELAY_DEV_MAIL: "${VMAKER_RELAY_DEV_MAIL:-1}"
+      VMAKER_RELAY_ADMINS: "${VMAKER_RELAY_ADMINS:-admin@vmaker.test}"
+      VMAKER_RELAY_PUBLIC_URL: "http://127.0.0.1:${VMAKER_RELAY_PORT:-5391}"
+      VMAKER_RELAY_WORKBENCH_URL: "http://127.0.0.1:${VMAKER_V5_PORT:-5388}/"
+    volumes:
+      - vmaker-v5-relay:/var/lib/vmaker-relay
+
+volumes:
+  vmaker-v5-data:
+  vmaker-v5-relay:

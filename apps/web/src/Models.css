@@ -1,0 +1,228 @@
+.modelLibrary, .modelLook, .modelBuild, .modelParts {display:flex;flex-direction:column;gap:10px;min-width:0}
+.modelLibrary {min-height:0}
+#libraryView .modelLibrary {flex:none;gap:8px}
+.modelCurrent>div {min-width:0}
+.modelLibrary .assetResults {min-height:0}
+.modelLibrary .assetTools, .modelLinks, .modelActions, .modelParts>div {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.modelLibrary .assetTools input {min-width:min(160px,100%)}
+.modelLinks, .modelForm small {color:var(--note);font-size:.78rem;line-height:1.6}
+.modelLinks a {color:var(--mint);text-decoration:none;padding-block:4px}
+.modelLinks a:hover {text-decoration:underline}
+.modelPreview {position:relative;border-radius:8px;background:radial-gradient(ellipse at 50% 65%,#314749 0,transparent 75%),#10171e;overflow:hidden}
+.modelPreview canvas, .modelPreview.empty {aspect-ratio:640 / 380}
+.modelPreview.empty {display:grid;place-items:center;color:var(--note);font-size:.83rem}
+.modelPreview [role=alert] {position:absolute;inset:0;display:grid;place-items:center;padding:12px;background:#151b20}
+.modelForm:not(.deleting) {width:min(880px, calc(100vw - 32px))}
+/* 导入 GLB：独立自适应布局，预览与文件/命名分区，底部保存按钮常驻不裁切 */
+.modelForm.importing[open] {display:flex;flex-direction:column;overflow:hidden;padding:18px;max-height:calc(100dvh - 24px)}
+.modelForm.importing:not(.deleting) {width:min(820px, calc(100vw - 32px))}
+.modelForm.importing > header {flex:none;margin-block-end:10px}
+.modelForm.importing > form {display:flex;flex-direction:column;gap:8px;min-height:0;flex:1 1 auto}
+.modelForm.importing fieldset.modelLayout {flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start}
+.modelForm.importing fieldset.modelLayout.importing {grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr);gap:16px;align-items:start}
+.modelForm.importing form > :is([role=alert],[role=status]) {flex:none;margin:0}
+.modelForm.importing form > :is([role=alert],[role=status]):empty {display:none}
+.modelForm.importing form > footer {flex:none;position:sticky;bottom:0;z-index:2;margin-block-start:0;padding-block-start:10px;border-top:1px solid var(--edge);background:var(--body,#111317)}
+.modelImport {display:flex;flex-direction:column;gap:10px;min-width:0}
+.modelImport > label {display:grid;gap:4px;min-width:0}
+.modelFileField {display:grid;gap:5px;min-width:0}
+.modelFileLabel {font-size:.82rem;color:var(--note)}
+.modelFilePick {position:relative;display:flex;align-items:center;gap:10px;min-width:0;padding:8px 10px;border:1px dashed var(--line);border-radius:8px;background:#ffffff05;cursor:pointer}
+.modelFilePick:hover {border-color:var(--mint);background:#74e8c510}
+.modelFilePick:focus-within {outline:2px solid var(--mint);outline-offset:1px}
+.modelForm .modelFileInput {position:absolute;width:1px;height:1px;margin:0;padding:0;opacity:0;pointer-events:none}
+.modelFileBtn {flex:none;display:inline-flex;align-items:center;min-height:34px;padding:4px 12px;border-radius:6px;background:var(--mint);color:var(--deep,#123a30);font-weight:600;font-size:.82rem}
+.modelFileName {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--note);font-size:.8rem}
+.modelFileName.hasFile {color:var(--ink);font-weight:500}
+.modelFileField small {color:var(--note);font-size:.78rem;line-height:1.55}
+@media (width < 700px) {
+  .modelForm.importing[open] {padding:14px}
+  .modelForm.importing fieldset.modelLayout.importing {grid-template-columns:minmax(0,1fr);gap:10px}
+  .modelForm.importing .modelLook .modelPreview canvas,
+  .modelForm.importing .modelLook .modelPreview.empty {max-height:24dvh}
+  .modelForm.importing .modelAngles label {margin-block:0}
+  .modelForm.importing form > footer {padding-block-start:8px}
+}
+.modelForm form > .characterPreview {width:100%;min-width:0}
+.modelForm fieldset.modelLayout {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;width:100%;min-width:0}
+.modelForm fieldset.modelLayout > * {min-width:0}
+.modelForm form > footer {margin-block-start:14px;gap:8px}
+.modelForm form > footer button {min-inline-size:0;max-inline-size:100%;white-space:normal;text-wrap:balance}
+.modelForm [role=alert], .modelLibrary [role=alert] {color:#ffaea3}
+.modelReviewBanner {
+  display:flex;flex-direction:column;gap:6px;
+  padding:8px 10px;border-radius:8px;border:1px solid var(--edge);background:#ffffff08;font-size:.78rem
+}
+.modelReviewBanner.good {border-color:#4ea991;background:#17433d88}
+.modelReviewHead {display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.modelReviewBanner strong {color:var(--mint);white-space:nowrap}
+.modelReviewGates {display:flex;flex-wrap:wrap;gap:5px}
+.modelGatePill {
+  display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;
+  border:1px solid #4ea99155;background:#17433d55;color:var(--mint);
+  font-size:.72rem;font-variant-numeric:tabular-nums;white-space:nowrap
+}
+.modelGatePill.warn {border-color:#ffaea366;background:#4a1d1a66;color:#ffaea3}
+.modelM4Badge {font-style:normal;color:var(--note);font-weight:600}
+.modelM4Badge.good {color:var(--mint)}
+.scultaEditor {
+  display:grid;gap:6px;padding:8px 10px;border-radius:8px;border:1px solid var(--edge);background:#0c1318
+}
+.scultaEditor summary {cursor:pointer;font-size:.78rem;color:var(--mint);font-weight:600}
+.scultaEditor textarea {font-family:var(--mono);font-size:.74rem;line-height:1.45;background:#080d12}
+.modelForm .modelParts {max-height:150px;overflow:auto;overscroll-behavior:contain}
+.modelParts>div {flex-wrap:nowrap}
+.modelParts span {flex:1;overflow-wrap:anywhere}
+.modelForm .modelParts select,.modelForm .modelActions select {width:auto;max-width:9rem;margin:0}
+.modelActions strong {margin-right:auto}
+.modelForm input[type=range] {padding:0;accent-color:var(--mint)}
+.modelForm input[type=file] {font-size:.8rem;min-width:0}
+.modelOutline {position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.modelLabel {position:absolute;top:6px;left:8px;background:#0f2329eb;color:var(--mint);pointer-events:none;padding:4px 8px;border-radius:4px;max-width:95%;font-size:.8rem}
+@media (width < 700px) {
+  .modelForm fieldset.modelLayout {grid-template-columns:minmax(0,1fr);gap:4px}
+  .modelLook .modelPreview canvas,.modelLook .modelPreview.empty {max-height:27dvh;object-fit:contain}
+  .modelForm .modelActions select {font-size:.85rem}
+  .modelForm :is(input,textarea) {font-size:1rem}
+}
+.modelTarget,.modelCurrent,.modelPair {display:flex;align-items:center;gap:12px}
+.modelTarget {align-items:flex-end;flex-wrap:wrap}
+.modelTarget label {flex:1;min-width:150px}
+.modelTarget select {width:100%;min-width:0;padding:6px}
+.modelCurrent {background:var(--panel);padding:8px;border-radius:8px}
+.modelCurrent .modelPreview {width:min(36%,170px);flex:none}
+.modelCurrent strong {overflow-wrap:anywhere}
+.modelPair {display:grid;align-items:end;grid-template-columns:repeat(auto-fit,minmax(min(45%,250px),1fr));gap:10px}
+.modelPair figure {margin:0;min-width:0}
+.modelPair figcaption {font-size:.85rem;margin-bottom:7px;overflow-wrap:anywhere}
+.modelCompare {width:760px}
+.modelCompare footer {margin-top:14px}
+.modelCompareInline {width:auto;display:grid;gap:10px;min-width:0;padding:4px 0;border:0;background:none}
+.modelCompareInline > header {padding:0}
+.modelCompareInline h2 {margin:0;font-size:1rem;color:var(--ink)}
+.modelPickSource {margin:0;font-size:.8rem;color:var(--note)}
+.modelLibrary .assetCommands .assetPick.primary {color:var(--deep);background:var(--mint);border-color:var(--mint);font-weight:600}
+.modelForm select {min-width:0;max-width:100%}
+.modelAngles {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.modelAngles label {display:grid;gap:5px;margin-block:6px 10px;min-width:0}
+.modelAngles input[type=range] {min-width:0;width:100%;padding:0;accent-color:var(--mint)}
+.modelCompare [role=alert] {color:#ffaea3}
+@media (height < 720px), (width < 700px) {
+  .modelLibrary.assetLibrary[open] {display:block}
+  .modelLibrary.assetLibrary .assetResults {overflow:visible}
+  .modelLibrary.assetLibrary > * + * {margin-top:9px}
+}
+@media (width <= 640px) {
+  .modelLibrary .assetGrid {gap:8px}
+  .modelLibrary .assetGrid article {padding:8px;gap:4px}
+  .modelLibrary .assetResults .modelPreview canvas,
+  .modelLibrary .assetResults .modelPreview.empty {max-height:7rem;object-fit:contain}
+  .modelLibrary .assetGrid small {line-height:1.4}
+}
+#motionPanel .selectedModelCard {display:grid;gap:8px;min-width:0;padding-bottom:10px;border-bottom:1px solid var(--edge);margin-bottom:10px}
+#motionPanel .selectedModelHead {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+#motionPanel .selectedModel {display:flex;align-items:center;flex-wrap:wrap;gap:6px;color:var(--mint);overflow-wrap:anywhere;font-weight:600;margin:0;min-width:0}
+.selectedModelCount {font-style:normal;font-size:.7rem;font-weight:500;padding:1px 6px;border-radius:999px;background:#74e8c51c;border:1px solid #74e8c544;color:var(--mint)}
+.modelBreadcrumb {display:flex;flex-wrap:wrap;align-items:center;gap:3px;font-size:.74rem;line-height:1.4;color:var(--note)}
+.modelCrumbItem {display:inline-flex;align-items:center;gap:3px;min-width:0}
+.modelCrumbSep {opacity:.5}
+#motionPanel .modelCrumbBtn {border:0;background:transparent;padding:1px 4px;min-height:22px;border-radius:4px;color:var(--note);font-size:inherit;width:auto}
+#motionPanel .modelCrumbBtn:hover {background:#ffffff12;color:var(--mint)}
+.modelCrumbCurrent {color:var(--ink);font-weight:600}
+#motionPanel .selectedModelActions {display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+#motionPanel .selectedModelActions button {width:auto;min-height:28px;padding:3px 9px;font-size:.76rem}
+#motionPanel .modelStateNote {margin:0;font-size:.76rem;color:var(--note);line-height:1.45}
+.addedModels {display:grid;gap:6px;min-width:0;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--edge)}
+.addedModelsHead {display:flex;align-items:center;justify-content:space-between;font-size:.76rem;color:var(--note)}
+.addedModelsList {margin:0;padding:0;list-style:none;display:grid;gap:5px;min-width:0}
+.addedModelRow {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:5px;align-items:center;min-width:0}
+#motionPanel .addedModelPick {
+  display:flex;align-items:center;gap:6px;min-width:0;text-align:start;
+  padding:5px 8px;min-height:32px;font-size:.8rem
+}
+#motionPanel .addedModelRow.active .addedModelPick {background:#17433d;border-color:#4ea991;color:var(--mint)}
+.addedModelName {min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.addedModelTag {flex:none;font-style:normal;font-size:.68rem;padding:1px 5px;border-radius:4px;background:#242c33;color:var(--note)}
+#motionPanel .addedModelBtn {width:auto;min-height:32px;padding:4px 8px;font-size:.76rem;white-space:nowrap}
+.addCharacter {
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;
+  padding:9px 14px;border-block-end:1px solid var(--edge);font-size:.8rem;color:var(--ink)
+}
+.addCharacter :is(select,button) {min-width:0;min-height:32px;padding:4px 6px;font-size:inherit}
+.addCharacter [role=alert] {grid-column:1/-1;color:#ffaea3;overflow-wrap:anywhere}
+#motionPanel .modelPlayback {display:grid;gap:8px;min-width:0;margin-bottom:12px}
+#motionPanel .modelPlayback button {color:var(--mint);flex:none;padding-inline:10px}
+@media (pointer:coarse) {
+  .addCharacter :is(select,button) {min-height:48px;font-size:1rem}
+}
+.objectTabs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.objectTabs button {position:relative}
+.objectTabs [aria-selected=true] {color:var(--mint)}
+.objectTabs [aria-selected=true]::after {content:'';position:absolute;inset:auto 14% 0;border-block-end:2px solid currentColor}
+.modelMatches,.matchList,.matchRow {display:grid;gap:6px;min-width:0}
+.matchList {margin:0;padding:0;list-style:none;grid-template-columns:auto minmax(0,1fr) auto}
+.matchRow,.matchName,.matchActions {grid-column:1 / -1}
+.matchRow {grid-template-columns:minmax(0,1fr);grid-template-columns:subgrid}
+.matchSummary {display:flex;align-items:center;justify-content:space-between;font-size:.75rem}
+#motionPanel .matchSummary button.backToHits {border:none;background:none;width:auto;padding:0;color:var(--mint);min-height:24px}
+#motionPanel button.matchName {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-columns:subgrid;
+  align-items:center;gap:9px;text-align:start;padding:6px 10px;min-height:36px
+}
+.matchName span {font-family:monospace;font-size:.76rem;color:var(--note)}
+.matchName i {display:inline-flex;align-items:center;gap:6px;color:var(--note);font-style:normal}
+.matchName strong {text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-weight:500}
+.matchPartCount {flex:none;font-style:normal;font-size:.68rem;font-weight:500;padding:1px 6px;border-radius:999px;background:#ffffff0d;color:var(--note)}
+#motionPanel .matchName[aria-pressed=true] {background:#17433d;border-color:#4ea991;color:var(--mint)}
+#motionPanel .matchName[aria-pressed=true] span {color:inherit}
+#motionPanel .matchName[aria-pressed=true] .matchPartCount {background:#74e8c522;color:var(--mint)}
+.matchDrawer {grid-column:1 / -1;display:grid;gap:7px;padding:4px 0 6px}
+.matchChildren {display:grid;gap:5px;padding:7px 8px;border-radius:8px;border:1px solid var(--edge);background:#ffffff04}
+.matchChildrenLabel {font-size:.71rem;color:var(--note)}
+.matchChildChips {display:flex;flex-wrap:wrap;gap:5px}
+#motionPanel .matchChildChip {width:auto;min-height:26px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:#ffffff08;color:var(--ink);font-size:.74rem}
+#motionPanel .matchChildChip:hover {border-color:var(--mint);color:var(--mint);background:#74e8c514}
+.matchActions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#motionPanel .matchActions .smartEdit {color:var(--mint);background:#203832}
+.deleteSource [role=alert] {color:#ffaea3}
+.renderProgress {
+  display:grid;gap:6px;min-width:0;margin-top:10px;padding:10px 12px;
+  border:1px solid var(--edge);border-radius:8px;background:#141b1d;
+}
+.renderProgressHead {display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}
+.renderProgressStage {min-width:0;min-height:1.35em;line-height:1.35;color:var(--mint);font-size:.82rem;font-weight:600;overflow-wrap:anywhere}
+.renderProgressTime {flex:none;color:var(--note);font:500 .76rem/1.35 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.renderProgressMeta {
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0;min-height:1.35em;
+  color:var(--note);font-size:.76rem;line-height:1.35;font-variant-numeric:tabular-nums;
+}
+.renderProgressFrames {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.renderProgressPercent {flex:none;white-space:nowrap}
+.renderProgress progress {
+  appearance:none;border:0 solid;overflow:clip;display:block;width:100%;height:8px;
+  border-radius:999px;background:#0d1719;box-shadow:inset 0 1px 2px rgb(0 0 0 / .35);
+  accent-color:var(--mint);
+}
+.renderProgress progress::-webkit-progress-bar {background:transparent}
+.renderProgress progress::-webkit-progress-value {
+  background:var(--mint);border-radius:999px;transition:inline-size .2s;
+}
+.renderProgress progress::-moz-progress-bar {
+  background:var(--mint);border-radius:999px;transition:inline-size .2s;
+}
+.renderProgress progress:indeterminate {
+  background-image:linear-gradient(90deg,transparent 0%,var(--mint) 30%,var(--mint) 70%,transparent 100%);
+  background-repeat:no-repeat;background-size:38% 100%;background-position:50% 0;
+  animation:render-progress-indeterminate 1.4s linear infinite;
+}
+.renderProgress progress:indeterminate::-webkit-progress-bar {background:transparent}
+.renderProgress progress:indeterminate::-webkit-progress-value {background:transparent}
+@keyframes render-progress-indeterminate {
+  from {background-position:-40% 0}
+  to {background-position:140% 0}
+}
+@media (prefers-reduced-motion: reduce) {
+  .renderProgress progress:indeterminate {animation:none;background-position:50% 0}
+  .renderProgress progress::-webkit-progress-value {transition:none}
+  .renderProgress progress::-moz-progress-bar {transition:none}
+}

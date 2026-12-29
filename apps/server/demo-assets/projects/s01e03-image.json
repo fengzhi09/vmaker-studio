@@ -1,0 +1,314 @@
+{
+  "id": "5a11de00-0003-4000-8000-000000000003",
+  "name": "星河旅店 S01E03 · 记忆钥匙",
+  "revision": 0,
+  "series": {
+    "name": "星河旅店",
+    "season": 1,
+    "episode": 3
+  },
+  "shots": [
+    {
+      "id": "47f9d079-9de9-43fe-bd93-c26d0dc0948f",
+      "frames": 160,
+      "art": "type",
+      "form": "image",
+      "direction": "雨夜复古红砖旅店街角全景，青色霓虹与暖黄门光倒映湿润石板路",
+      "speaker": "林深",
+      "draft": {
+        "title": "第一镜 · 泛黄日期",
+        "caption": "我翻开登记簿最后一页，签字日期赫然停在三年前的今天。"
+      },
+      "choices": [
+        {
+          "title": "第一镜 · 泛黄日期",
+          "caption": "我翻开登记簿最后一页，签字日期赫然停在三年前的今天。",
+          "style": "night",
+          "accent": "",
+          "image": {
+            "id": "26028a45b2030e7e040732076f22b64f8ac76cf3a9870e6bff5f0d9b26b9616f",
+            "prompt": "雨夜复古红砖旅店街角全景，青色霓虹与暖黄门光倒映湿润石板路",
+            "model": "MiniMax-H3-Image"
+          }
+        }
+      ],
+      "selected": 0,
+      "placed": {
+        "title": "第一镜 · 泛黄日期",
+        "caption": "我翻开登记簿最后一页，签字日期赫然停在三年前的今天。",
+        "style": "night",
+        "accent": "",
+        "image": {
+          "id": "26028a45b2030e7e040732076f22b64f8ac76cf3a9870e6bff5f0d9b26b9616f",
+          "prompt": "雨夜复古红砖旅店街角全景，青色霓虹与暖黄门光倒映湿润石板路",
+          "model": "MiniMax-H3-Image"
+        }
+      },
+      "voice": {
+        "id": "20966706c7895e2d11a7dcd9530c70ea41a552e2e833be104fa682983528b6cc",
+        "text": "我翻开登记簿最后一页，签字日期赫然停在三年前的今天。",
+        "voice": "male-qn-jingying",
+        "speed": 1,
+        "frames": 142,
+        "model": "speech-2.8-hd"
+      },
+      "motion": {
+        "main": {
+          "x": 50,
+          "y": 50,
+          "scale": 100,
+          "keys": [
+            {
+              "x": 50,
+              "y": 50,
+              "scale": 100,
+              "frame": 0,
+              "ease": "smooth"
+            },
+            {
+              "x": 50,
+              "y": 50,
+              "scale": 112,
+              "frame": 159,
+              "ease": "smooth"
+            }
+          ]
+        },
+        "transition": {
+          "kind": "dissolve",
+          "frames": 15
+        }
+      }
+    },
+    {
+      "id": "f76ec7ac-91ed-402b-aad7-68b2c00a8f3a",
+      "frames": 200,
+      "art": "type",
+      "form": "image",
+      "direction": "复古旅店大堂内景，深色胡桃木前台，煤油灯与黄铜铃铛",
+      "speaker": "苏晚",
+      "draft": {
+        "title": "第二镜 · 寄存记忆",
+        "caption": "走进星河旅店的人，都会在雨停前忘掉自己为什么出发。"
+      },
+      "choices": [
+        {
+          "title": "第二镜 · 寄存记忆",
+          "caption": "走进星河旅店的人，都会在雨停前忘掉自己为什么出发。",
+          "style": "night",
+          "accent": "",
+          "image": {
+            "id": "cc5b9e396a0da81b2e74281fe793a6095da0f6b1803153fcda79f4635b3d89ba",
+            "prompt": "复古旅店大堂内景，深色胡桃木前台，煤油灯与黄铜铃铛",
+            "model": "MiniMax-H3-Image"
+          }
+        }
+      ],
+      "selected": 0,
+      "placed": {
+        "title": "第二镜 · 寄存记忆",
+        "caption": "走进星河旅店的人，都会在雨停前忘掉自己为什么出发。",
+        "style": "night",
+        "accent": "",
+        "image": {
+          "id": "cc5b9e396a0da81b2e74281fe793a6095da0f6b1803153fcda79f4635b3d89ba",
+          "prompt": "复古旅店大堂内景，深色胡桃木前台，煤油灯与黄铜铃铛",
+          "model": "MiniMax-H3-Image"
+        }
+      },
+      "voice": {
+        "id": "2762f82600365871bb03cdf2bc52272c5edcd608426cfe96afcd3ad389ea3139",
+        "text": "走进星河旅店的人，都会在雨停前忘掉自己为什么出发。",
+        "voice": "female-yujie",
+        "speed": 1,
+        "frames": 182,
+        "model": "speech-2.8-hd"
+      },
+      "motion": {
+        "main": {
+          "x": 47,
+          "y": 50,
+          "scale": 110,
+          "keys": [
+            {
+              "x": 47,
+              "y": 50,
+              "scale": 110,
+              "frame": 0,
+              "ease": "smooth"
+            },
+            {
+              "x": 53,
+              "y": 50,
+              "scale": 108,
+              "frame": 199,
+              "ease": "smooth"
+            }
+          ]
+        },
+        "transition": {
+          "kind": "dissolve",
+          "frames": 15
+        }
+      }
+    },
+    {
+      "id": "3185d720-43f6-4b54-80cb-060e9358df01",
+      "frames": 149,
+      "art": "type",
+      "form": "image",
+      "direction": "暖黄台灯照亮复古木桌上旧日记本与精雕黄铜老式钥匙",
+      "speaker": "林深",
+      "draft": {
+        "title": "第三镜 · 古铜钥匙",
+        "caption": "如果记忆真能被寄存，当年把钥匙交给你的那个人，也是我吗？"
+      },
+      "choices": [
+        {
+          "title": "第三镜 · 古铜钥匙",
+          "caption": "如果记忆真能被寄存，当年把钥匙交给你的那个人，也是我吗？",
+          "style": "night",
+          "accent": "",
+          "image": {
+            "id": "ce80c399944d93f1aeac6de9b862c79f9fdd57f868f13deef6c158716d2d5ef3",
+            "prompt": "暖黄台灯照亮复古木桌上旧日记本与精雕黄铜老式钥匙",
+            "model": "MiniMax-H3-Image"
+          }
+        }
+      ],
+      "selected": 0,
+      "placed": {
+        "title": "第三镜 · 古铜钥匙",
+        "caption": "如果记忆真能被寄存，当年把钥匙交给你的那个人，也是我吗？",
+        "style": "night",
+        "accent": "",
+        "image": {
+          "id": "ce80c399944d93f1aeac6de9b862c79f9fdd57f868f13deef6c158716d2d5ef3",
+          "prompt": "暖黄台灯照亮复古木桌上旧日记本与精雕黄铜老式钥匙",
+          "model": "MiniMax-H3-Image"
+        }
+      },
+      "voice": {
+        "id": "f3d489efc3c6fd885eb11b49b7cebea6c5ca2d624c2eaf573c661c43c9baf6b1",
+        "text": "如果记忆真能被寄存，当年把钥匙交给你的那个人，也是我吗？",
+        "voice": "male-qn-jingying",
+        "speed": 1,
+        "frames": 131,
+        "model": "speech-2.8-hd"
+      },
+      "motion": {
+        "main": {
+          "x": 52,
+          "y": 50,
+          "scale": 106,
+          "keys": [
+            {
+              "x": 52,
+              "y": 50,
+              "scale": 106,
+              "frame": 0,
+              "ease": "smooth"
+            },
+            {
+              "x": 48,
+              "y": 50,
+              "scale": 114,
+              "frame": 148,
+              "ease": "smooth"
+            }
+          ]
+        },
+        "transition": {
+          "kind": "dissolve",
+          "frames": 15
+        }
+      }
+    },
+    {
+      "id": "19b3a445-f774-4b71-a37f-0a361a07abf5",
+      "frames": 186,
+      "art": "type",
+      "form": "image",
+      "direction": "暴雨夜色中复古旅店三楼唯一亮着暖黄灯光的雕花窗户",
+      "speaker": "苏晚",
+      "draft": {
+        "title": "第四镜 · 三楼孤灯",
+        "caption": "天亮之前推开三零七号房的门，你会见到自己一直想找的答案。"
+      },
+      "choices": [
+        {
+          "title": "第四镜 · 三楼孤灯",
+          "caption": "天亮之前推开三零七号房的门，你会见到自己一直想找的答案。",
+          "style": "night",
+          "accent": "",
+          "image": {
+            "id": "e7522e69ee1802c2d85dec2a2cda73230f2e84259c14d8aae97903ba4a1fe6bf",
+            "prompt": "暴雨夜色中复古旅店三楼唯一亮着暖黄灯光的雕花窗户",
+            "model": "MiniMax-H3-Image"
+          }
+        }
+      ],
+      "selected": 0,
+      "placed": {
+        "title": "第四镜 · 三楼孤灯",
+        "caption": "天亮之前推开三零七号房的门，你会见到自己一直想找的答案。",
+        "style": "night",
+        "accent": "",
+        "image": {
+          "id": "e7522e69ee1802c2d85dec2a2cda73230f2e84259c14d8aae97903ba4a1fe6bf",
+          "prompt": "暴雨夜色中复古旅店三楼唯一亮着暖黄灯光的雕花窗户",
+          "model": "MiniMax-H3-Image"
+        }
+      },
+      "voice": {
+        "id": "ca3d784934cd3e2f36d198284da567478984ca946424f51f5b5782b1dfc1a2c9",
+        "text": "天亮之前推开三零七号房的门，你会见到自己一直想找的答案。",
+        "voice": "female-yujie",
+        "speed": 1,
+        "frames": 168,
+        "model": "speech-2.8-hd"
+      },
+      "motion": {
+        "main": {
+          "x": 50,
+          "y": 52,
+          "scale": 112,
+          "keys": [
+            {
+              "x": 50,
+              "y": 52,
+              "scale": 112,
+              "frame": 0,
+              "ease": "smooth"
+            },
+            {
+              "x": 50,
+              "y": 48,
+              "scale": 106,
+              "frame": 185,
+              "ease": "smooth"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sounds": [
+    {
+      "src": "b5cc636377c6114f7a2e0f628f21ce2dc903d692b2818943e21a912abba7c21b",
+      "sourceFrames": 844,
+      "model": "local",
+      "id": "2fd8fc2c-cef8-4478-8edf-0f634b84bf7f",
+      "kind": "music",
+      "name": "星河旅店 · 雨夜爵士主题配乐",
+      "start": 0,
+      "offset": 0,
+      "frames": 695,
+      "gain": 0.22,
+      "fadeIn": 18,
+      "fadeOut": 24,
+      "loop": false,
+      "muted": false
+    }
+  ]
+}

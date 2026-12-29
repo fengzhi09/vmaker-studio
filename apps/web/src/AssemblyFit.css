@@ -1,0 +1,431 @@
+/* 机械装配求解：与静态三视图重建分开的折叠区，紧凑、可窄屏换行，无固定宽度。 */
+.assemblyFit {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  box-sizing: border-box;
+  border: 1px dashed #ffd18d66;
+  border-radius: 8px;
+  padding: 5px 8px;
+  background: #ffd18d08;
+}
+.assemblyFit *,
+.assemblyFit *::before,
+.assemblyFit *::after { box-sizing: border-box; }
+.assemblyFit > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-inline-size: 0;
+  color: var(--ink);
+  font-size: .78rem;
+}
+.assemblyFit > summary::-webkit-details-marker { display: none; }
+.assemblyFit > summary::before {
+  content: '▸';
+  color: #ffd18d;
+  flex: none;
+  display: inline-block;
+  transition: transform .15s;
+}
+.assemblyFit[open] > summary::before { transform: rotate(90deg); }
+.assemblyFitTitle { font-weight: 600; min-inline-size: 0; overflow-wrap: anywhere; }
+.assemblyFitTag {
+  margin-inline-start: auto;
+  max-inline-size: 100%;
+  font-size: .68rem;
+  line-height: 1.3;
+  color: #ffd18d;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid #ffd18d55;
+  background: #ffd18d12;
+  overflow-wrap: anywhere;
+}
+.assemblyFitBody {
+  margin-top: 6px;
+  display: grid;
+  gap: 7px;
+  min-inline-size: 0;
+}
+.assemblyFitIntro {
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  min-inline-size: 0;
+}
+.assemblyFitCopy,
+.assemblyFitHint,
+.assemblyFitNotice,
+.assemblyFitError {
+  margin: 0;
+  font-size: .74rem;
+  line-height: 1.42;
+  color: var(--note);
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+}
+.assemblyFitCopy { color: var(--ink); flex: 1 1 auto; }
+.assemblyFitMode {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+  display: grid;
+  gap: 3px;
+}
+.assemblyFit .assemblyFitMode legend {
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--note);
+  font-size: .74rem;
+}
+.assemblyFitModeOptions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  min-inline-size: 0;
+}
+/* 覆盖 .propRecon label 的 grid 布局，圆点与文案横排居中。 */
+.assemblyFit label.assemblyFitModeOption {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 0 1 auto;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  min-height: 30px;
+  margin: 0;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #10151b;
+  color: var(--ink);
+  font-size: .76rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.assemblyFit label.assemblyFitModeOption:has(input:checked) {
+  border-color: #ffd18d;
+  background: #ffd18d18;
+  color: #ffe1b5;
+}
+.assemblyFit label.assemblyFitModeOption:focus-within {
+  outline: 2px solid #ffd18d;
+  outline-offset: 2px;
+}
+.assemblyFit label.assemblyFitModeOption input {
+  flex: 0 0 16px;
+  margin: 0;
+  accent-color: #ffd18d;
+}
+.assemblyFit label.assemblyFitModeOption > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.assemblyFit label.assemblyFitModeOption:has(input:disabled) {
+  opacity: .55;
+  cursor: not-allowed;
+}
+.assemblyFitNotice { color: var(--mint); }
+.assemblyFitError { color: #ffae9d; }
+.assemblyFitField {
+  display: grid;
+  gap: 3px;
+  min-inline-size: 0;
+}
+.assemblyFitFieldHead,
+.assemblyFitGroupsHead,
+.assemblyFitMetricHead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  min-inline-size: 0;
+}
+.assemblyFit .assemblyFitFieldHead label {
+  display: inline;
+  margin: 0;
+  min-inline-size: 0;
+  color: var(--note);
+  font-size: .74rem;
+}
+.assemblyFit select {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 32px;
+  padding: 4px 8px;
+  margin: 0;
+  font: inherit;
+  font-size: .8rem;
+}
+.assemblyFit select[aria-invalid="true"] { border-color: #ffae9d; }
+.assemblyFitErrorRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: .74rem;
+  line-height: 1.4;
+  color: #ffae9d;
+  overflow-wrap: anywhere;
+}
+.assemblyFitErrorRow button { min-height: 28px; padding: 3px 10px; }
+.assemblyFitMissing {
+  display: grid;
+  gap: 2px;
+  padding: 5px 8px;
+  border: 1px solid #ffd18d55;
+  border-radius: 7px;
+  background: #ffd18d12;
+  color: #ffe1b5;
+  font-size: .74rem;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+}
+.assemblyFitMissing strong { font-weight: 600; }
+.assemblyFitMissing ul { margin: 0; padding-inline-start: 1.1rem; }
+.assemblyFitActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-inline-size: 0;
+}
+.assemblyFitActions .primary,
+.assemblyFitActions .minor,
+.assemblyFitAdopted .minor,
+.assemblyFitResult > .primary { min-height: 30px; padding: 4px 11px; }
+.assemblyFitActions .assemblyFitHint { flex: 1 1 12rem; }
+.assemblyFitAdopted {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-inline-size: 0;
+}
+.assemblyFitResult {
+  display: grid;
+  gap: 6px;
+  padding: 7px 9px;
+  border: 1px solid #74e8c53a;
+  border-radius: 8px;
+  background: #74e8c50a;
+  min-inline-size: 0;
+}
+.assemblyFitResultHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-inline-size: 0;
+}
+.assemblyFitResultHead h4 { margin: 0; font-size: .8rem; color: var(--ink); }
+.assemblyFitResultHead span { font-size: .7rem; color: var(--note); overflow-wrap: anywhere; }
+.assemblyFitPreview {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+  min-inline-size: 0;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #10151b;
+  font-size: .72rem;
+  color: var(--note);
+}
+.assemblyFitPreview figcaption { color: var(--ink); font-weight: 600; }
+.assemblyFitPreviewView {
+  display: grid;
+  gap: 4px;
+  min-inline-size: 0;
+  justify-items: center;
+}
+.assemblyFitSegmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  max-inline-size: 100%;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #0b0f14;
+}
+.assemblyFitSegment {
+  min-height: 26px;
+  padding: 2px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--note);
+  font-size: .72rem;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.assemblyFitSegment[aria-pressed="true"] {
+  border-color: #ffd18d;
+  background: #ffd18d18;
+  color: #ffe1b5;
+}
+.assemblyFitSegment:disabled { opacity: .45; cursor: not-allowed; }
+.assemblyFitSegment:focus-visible { outline: 2px solid #ffd18d; outline-offset: 2px; }
+.assemblyFitPreview .modelPreview {
+  inline-size: min(100%, 400px);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0 auto;
+  justify-self: center;
+}
+.assemblyFitPreview .modelPreview canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 640 / 380;
+  max-inline-size: 100%;
+  display: block;
+  border-radius: 6px;
+  background: #f1f2f3;
+}
+.assemblyFitPreview .modelPreview p { margin: 4px 0 0; }
+.assemblyDensity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2px 4px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  font-size: .72rem;
+  line-height: 1.4;
+  color: var(--note);
+}
+.assemblyDensityLine {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.assemblyDensity .infoHint { flex: 0 0 auto; }
+.assemblyDensityHint {
+  display: grid;
+  gap: 4px;
+  min-inline-size: 0;
+  font-size: .72rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.assemblyDensityHint p { margin: 0; }
+.assemblyDensityRegions {
+  margin: 0;
+  padding-inline-start: 1rem;
+  display: grid;
+  gap: 1px;
+  min-inline-size: 0;
+}
+.assemblyFitDownloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  min-inline-size: 0;
+}
+.assemblyFitDownloads a {
+  color: var(--mint);
+  font-size: .72rem;
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+}
+.assemblyFitMetrics {
+  margin: 0;
+  display: grid;
+  gap: 3px;
+  font-size: .74rem;
+  min-inline-size: 0;
+}
+.assemblyFitMetrics > div {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px;
+  min-inline-size: 0;
+}
+.assemblyFitMetrics dt { color: var(--note); }
+.assemblyFitMetrics dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; min-inline-size: 0; }
+.assemblyFitGroups {
+  display: grid;
+  gap: 4px;
+  font-size: .74rem;
+  min-inline-size: 0;
+}
+.assemblyFitGroupsHead strong { font-weight: 600; color: var(--ink); }
+.assemblyFitGroupList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  min-inline-size: 0;
+}
+.assemblyFitGroup {
+  display: grid;
+  gap: 1px;
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #10151b;
+  min-inline-size: 0;
+}
+.assemblyFitGroupName { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+.assemblyFitGroupMeta { color: var(--note); overflow-wrap: anywhere; }
+.assemblyFitWarnings {
+  display: grid;
+  gap: 2px;
+  font-size: .74rem;
+  line-height: 1.42;
+  color: #ffd18d;
+  overflow-wrap: anywhere;
+}
+.assemblyFitWarnings strong { font-weight: 600; }
+.assemblyFitWarnings ul { margin: 0; padding-inline-start: 1.1rem; }
+.assemblyFitWarnings > ul { margin-block-end: 2px; }
+.assemblyFitWarningDetails { min-inline-size: 0; }
+.assemblyFitWarningDetails > summary {
+  cursor: pointer;
+  color: #ffe1b5;
+  font-size: .72rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.assemblyFitWarningDetails > ul { margin-block-start: 3px; color: #ffd18d; }
+.assemblyFitNote {
+  margin: 0;
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1px solid #ffd18d55;
+  background: #ffd18d12;
+  color: #ffe1b5;
+  font-size: .72rem;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+}
+
+@media (width <= 560px) {
+  .assemblyFit { padding: 5px 6px; }
+  .assemblyFitTag { margin-inline-start: 0; }
+  .assemblyFit label.assemblyFitModeOption { padding: 3px 8px; }
+  .assemblyFitMetrics > div { grid-template-columns: minmax(0, 1fr); gap: 1px; }
+  .assemblyFitActions .primary,
+  .assemblyFitActions .minor,
+  .assemblyFitAdopted .minor,
+  .assemblyFitResult > .primary { flex: 1 1 auto; }
+}

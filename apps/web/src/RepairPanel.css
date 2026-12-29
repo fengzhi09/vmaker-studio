@@ -1,0 +1,565 @@
+.repairPanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  align-content: start;
+}
+.repairPanel[hidden] { display: none !important; }
+.repairPanel :is(button, a, select, summary, input):focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+.repairPanel button {
+  font: inherit;
+  font-size: .77rem;
+  min-block-size: 30px;
+  padding: 4px 10px;
+  color: var(--ink);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.repairPanel button:hover:enabled { border-color: var(--mint); }
+.repairPanel button:disabled { opacity: .5; cursor: not-allowed; }
+.repairPanel select {
+  font: inherit;
+  font-size: .77rem;
+  min-block-size: 30px;
+  padding: 3px 6px;
+  color: var(--ink);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  max-inline-size: 100%;
+}
+.repairPanel select:disabled { opacity: .55; }
+
+/* 覆盖 .assetForm 的表单网格、label 与控件间距，修复页自带紧凑布局。 */
+.assetForm .repairPanel :is(input, select) { margin-block-end: 0; }
+.assetForm .repairPanel label { min-inline-size: 0; }
+
+.repairBar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.repairBar > fieldset.repairRounds { order: 1; }
+.repairBar > .repairNote { order: 2; }
+.repairBar > .repairStart { order: 3; }
+.repairBar > .repairCancel { order: 4; }
+.repairPanel .repairBar > .repairStart { margin-inline-start: auto; }
+.repairPanel .repairStart {
+  flex: none;
+  color: var(--mint);
+  background: var(--deep);
+  border-color: #2c7f6a;
+  font-weight: 600;
+}
+.repairPanel .repairStart:hover:enabled,
+.repairPanel .repairStart:focus-visible { border-color: var(--mint); }
+.repairPanel .repairCancel { flex: none; color: #ffc7bc; border-color: #a45a50; }
+
+/* 轮数分段选择：五个可见数字，原生 radio 视觉隐藏但可键盘聚焦。 */
+.assetForm .repairPanel .repairBar fieldset.repairRounds,
+.repairPanel .repairBar fieldset.repairRounds {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0;
+  flex: none;
+  inline-size: auto;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--note);
+  font-size: .75rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+/* legend 左浮动后不再独占 fieldset 顶行，与 5 个轮数选项同排。 */
+.assetForm .repairPanel .repairBar fieldset.repairRounds > legend,
+.repairPanel .repairBar fieldset.repairRounds > legend {
+  display: block;
+  float: left;
+  margin: 0;
+  margin-inline-end: 6px;
+  padding: 0;
+  color: var(--note);
+  font-size: .75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.assetForm .repairPanel .repairBar fieldset.repairRounds > label,
+.repairPanel .repairBar fieldset.repairRounds > label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex: none;
+  inline-size: auto;
+  min-inline-size: 0;
+  max-inline-size: none;
+  margin: 0;
+  padding: 0;
+  color: var(--note);
+  font-size: .77rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.assetForm .repairPanel .repairBar fieldset.repairRounds input[type="radio"],
+.repairPanel .repairBar fieldset.repairRounds input[type="radio"] {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  opacity: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.repairPanel .repairBar fieldset.repairRounds > label > span {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 30px;
+  block-size: 30px;
+  padding-inline: 5px;
+  border: 1px solid var(--line);
+  background: var(--raised);
+  color: var(--note);
+  font-variant-numeric: tabular-nums;
+  transition: color .14s, background-color .14s, border-color .14s;
+}
+.repairPanel .repairBar fieldset.repairRounds > label + label > span { margin-inline-start: -1px; }
+.repairPanel .repairBar fieldset.repairRounds > label:first-of-type > span {
+  border-start-start-radius: 6px;
+  border-end-start-radius: 6px;
+}
+.repairPanel .repairBar fieldset.repairRounds > label:last-of-type > span {
+  border-start-end-radius: 6px;
+  border-end-end-radius: 6px;
+}
+.repairPanel .repairBar fieldset.repairRounds > label:hover > input:not(:checked) + span {
+  color: var(--ink);
+  border-color: #5a6472;
+  background: #282d34;
+}
+.repairPanel .repairBar fieldset.repairRounds > label > input:checked + span,
+.repairPanel .repairBar fieldset.repairRounds > label:has(input:checked) > span {
+  z-index: 1;
+  color: var(--mint);
+  background: var(--deep);
+  border-color: #2c7f6a;
+  box-shadow: inset 0 0 0 1px #74e8c52e;
+}
+.repairPanel .repairBar fieldset.repairRounds > label > input:focus-visible + span {
+  z-index: 2;
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+.repairPanel .repairBar fieldset.repairRounds > label:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: .5;
+}
+
+.repairNote, .repairMuted, .repairStatus, .repairEvidence, .repairGeometryList {
+  margin: 0;
+  color: var(--note);
+  font-size: .76rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.repairNote {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  flex: 1 1 10rem;
+  font-size: .74rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.repairLive {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-inline-size: 0;
+}
+.repairLive:empty { display: none; }
+.repairLive > :is(p, span):empty { display: none; }
+.repairStatus {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-inline-size: 0;
+  color: var(--ink);
+  font-size: .79rem;
+}
+.repairStatus:empty { display: none; }
+.repairStatus progress, .repairPreview progress { max-inline-size: 7rem; accent-color: var(--mint); }
+.repairPreview .repairMuted { display: flex; align-items: center; gap: 6px; }
+.repairPanel .repairCancelReview { flex: none; color: #ffc7bc; border-color: #a45a50; }
+
+.repairOutcome {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  min-inline-size: 0;
+  padding: 3px 8px;
+  border-inline-start: 2px solid var(--mint);
+  border-radius: 0 5px 5px 0;
+  background: #74e8c50d;
+}
+.repairOutcome:empty { display: none; }
+.repairOutcome p {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin: 0;
+  min-inline-size: 0;
+  color: var(--ink);
+  font-size: .77rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.repairOutcome p strong { flex: none; color: var(--note); font-weight: 600; }
+
+.repairProblem {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  margin: 0;
+  min-inline-size: 0;
+  color: #ffae9d;
+  font-size: .78rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.repairProblem p { margin: 0; }
+
+.repairVersionBar {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  min-inline-size: 0;
+  padding-block-start: 0;
+}
+.repairVersionBar label {
+  flex: none;
+  margin: 0;
+  color: var(--note);
+  font-size: .78rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.repairPanel .repairVersionBar select {
+  flex: 1 1 auto;
+  inline-size: auto;
+  min-inline-size: 0;
+  max-inline-size: none;
+  min-block-size: 30px;
+  padding: 3px 6px;
+  margin: 0;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.repairPanel .repairRefresh {
+  flex: none;
+  min-block-size: 26px;
+  padding: 2px 8px;
+  color: var(--note);
+  background: transparent;
+  font-size: .73rem;
+}
+.repairPanel .repairRefresh:hover:enabled { color: var(--mint); }
+
+.repairEmpty {
+  margin: 0;
+  padding: 10px;
+  border: 1px dashed var(--edge, var(--line));
+  border-radius: 8px;
+  color: var(--note);
+  font-size: .8rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.repairMain {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 6px;
+  align-items: start;
+  min-inline-size: 0;
+}
+.repairPreview, .repairDetail {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  min-inline-size: 0;
+  padding: 7px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--panel);
+}
+.repairPreviewHead, .repairDetailHead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  min-inline-size: 0;
+}
+.repairPreviewHead h5, .repairDetailHead h5 { margin: 0; font-size: .84rem; line-height: 1.35; }
+.repairPreviewName { color: var(--mint); font-size: .75rem; line-height: 1.35; overflow-wrap: anywhere; }
+.repairDetailHead small {
+  margin-inline-start: auto;
+  color: var(--note);
+  font-size: .72rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.repairDetailHead code {
+  font-size: .7rem;
+  color: var(--note);
+  padding: 0 4px;
+  border: 1px solid var(--edge, var(--line));
+  border-radius: 4px;
+}
+.repairBadge {
+  flex: none;
+  font-size: .7rem;
+  line-height: 1.4;
+  padding: 0 5px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--note);
+  white-space: nowrap;
+}
+.repairBadgeBest { color: var(--mint); }
+.repairBadgeIssue { color: #ffae9d; }
+.repairBadgeUncertain { color: #f6c76a; }
+.repairBadgeClear { color: var(--mint); }
+.repairBadgePending { color: var(--note); }
+
+.repairPanel .repairPreviewCanvas {
+  display: block;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: min(30dvh, 16rem);
+  aspect-ratio: 5 / 4;
+  margin-inline: auto;
+  object-fit: contain;
+  border: 0;
+  border-radius: 6px;
+  background: var(--black, #0d1013);
+}
+.repairPreviewControls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  min-inline-size: 0;
+}
+.repairPanel .repairPreviewControls button { flex: none; min-block-size: 28px; padding: 2px 8px; font-size: .75rem; }
+.repairToggle { margin-inline-start: auto; }
+.repairPanel .repairPreviewControls button[aria-pressed="true"] {
+  color: var(--mint);
+  border-color: var(--mint);
+  background: var(--deep);
+}
+.repairPreviewRanges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-inline-size: 0;
+}
+.repairPreviewRanges label {
+  display: grid;
+  gap: 2px;
+  flex: 1 1 9rem;
+  min-inline-size: 0;
+  color: var(--note);
+  font-size: .75rem;
+  line-height: 1.35;
+}
+.repairPreviewRanges label > span { display: flex; align-items: baseline; gap: 5px; }
+.repairPreviewRanges strong { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.repairPreviewRanges input[type="range"] {
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 18px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  accent-color: var(--mint);
+  cursor: pointer;
+}
+.repairPreviewRanges input[type="range"]:focus { box-shadow: none; }
+.repairPreviewRanges input[type="range"]:disabled { opacity: .5; cursor: not-allowed; }
+.repairPreviewRanges .repairAngle { display: flex; align-items: center; gap: 5px; flex: 0 1 auto; }
+.repairAngle span { flex: none; }
+.repairPanel .repairAngle select {
+  inline-size: auto;
+  min-block-size: 28px;
+  padding: 2px 6px;
+  margin: 0;
+  font-size: .75rem;
+}
+
+.repairSummary { margin: 0; color: var(--ink); font-size: .83rem; line-height: 1.45; overflow-wrap: anywhere; }
+.repairPatch { margin: 0; color: var(--note); font-size: .74rem; line-height: 1.4; overflow-wrap: anywhere; }
+.repairVerdict {
+  margin: 0;
+  padding: 4px 7px;
+  border-inline-start: 2px solid var(--mint);
+  border-radius: 0 5px 5px 0;
+  background: #74e8c50d;
+  color: var(--ink);
+  font-size: .78rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.repairVerdict strong { margin-inline-end: 3px; color: var(--note); font-weight: 600; }
+
+.repairEvidenceGroup {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+  padding-block-start: 1px;
+  border-block-start: 0;
+}
+.repairEvidenceGroup > :not(summary) { margin-block-start: 2px; }
+.repairEvidenceGroup summary {
+  cursor: pointer;
+  color: var(--note);
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  padding-block: 1px;
+  overflow-wrap: anywhere;
+}
+.repairEvidenceGroup summary:hover { color: var(--ink); }
+.repairEvidenceGroup[open] summary { color: var(--ink); }
+
+.repairEvidence {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 3px;
+  min-inline-size: 0;
+}
+.repairEvidence li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  color: var(--ink);
+  font-size: .75rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.repairEvidence strong { font-size: .75rem; }
+.repairEvidence small { color: var(--note); }
+.repairEvidence .repairFix { color: var(--note); }
+.repairCheck { font-size: .72rem; }
+.repair-issue { color: #ffae9d; }
+.repair-uncertain { color: #f6c76a; }
+.repair-clear { color: var(--mint); }
+.repairGeometryList { list-style: disc; padding-inline-start: 18px; color: var(--ink); font-size: .75rem; line-height: 1.45; }
+
+.repairActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 6px;
+  min-inline-size: 0;
+  padding-block-start: 2px;
+  border-block-start: 0;
+}
+.repairPanel .repairActions button,
+.repairDownload { min-block-size: 30px; padding: 3px 9px; font-size: .76rem; }
+.repairDownload {
+  display: inline-flex;
+  align-items: center;
+  color: var(--mint);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--raised);
+}
+.repairDownload:hover, .repairDownload:focus-visible { border-color: var(--mint); }
+.repairSaveState {
+  flex: 1 1 100%;
+  color: var(--note);
+  font-size: .73rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.repairSaveState.repairProblem { color: #ffae9d; }
+
+@media (width < 760px) {
+  .repairMain { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .repairPanel .repairPreviewCanvas { max-block-size: min(26dvh, 13.5rem); }
+}
+@media (width < 560px) {
+  .repairBar { gap: 5px 8px; }
+  .repairBar > .repairNote {
+    flex: 1 1 9rem;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.35;
+  }
+  .repairDetailHead small { margin-inline-start: 0; }
+  .repairOutcome p { flex-wrap: wrap; gap: 1px 5px; }
+  .repairPreview, .repairDetail { padding: 6px; gap: 4px; }
+  .repairVersionBar { gap: 5px; }
+  .repairPreviewControls { gap: 4px; }
+  .repairPreviewRanges { gap: 3px 8px; }
+}
+@media (pointer: coarse) {
+  .repairPanel button, .repairPanel select, .repairDownload { min-block-size: 44px; }
+  .repairPanel .repairRefresh { min-block-size: 44px; }
+  .repairPanel .repairBar fieldset.repairRounds > label > span {
+    min-inline-size: 40px;
+    block-size: 40px;
+  }
+  .repairPanel .repairPreviewControls button { min-block-size: 44px; }
+  .repairPanel .repairAngle select { min-block-size: 40px; }
+  .repairPreviewRanges input[type="range"] { block-size: 28px; }
+  .repairEvidenceGroup summary { padding-block: 6px; }
+}

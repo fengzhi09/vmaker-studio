@@ -1,0 +1,146 @@
+#cutView.objectMode {--side:clamp(315px,25vw,400px)}
+#editObjects {color:var(--mint);background:#17302c;border-color:#35584e}
+#editObjects[aria-pressed=true] {background:var(--mint);color:var(--black)}
+#editObjects svg {width:15px}
+@container (width < 465px) {
+  #editObjects {padding-inline:5px}
+  #editObjects svg {display:none}
+  #cutView .stageActions button {font-size:.74rem;padding-inline:5px}
+  #cutView .stageHeading {gap:2px}
+}
+@container (width < 340px) {
+  #cutView .stageHeading:has(#editObjects) h1 {display:none}
+  #cutView .stageActions {flex-wrap:wrap;justify-content:center;flex:1}
+}
+.objectMode .clip[aria-pressed=true],.objectMode .shot[aria-pressed=true] {
+  border-color:var(--mint);background:#1d3934;box-shadow:inset 0 0 0 1px var(--mint)
+}
+.objectMode .clip[aria-pressed=true] .thumbs {opacity:.73}
+.objectMark {
+  position:absolute;top:3px;left:3px;z-index:2;width:22px;height:22px;border-radius:5px;
+  display:grid;place-items:center;background:#0d1216dd;color:#fff;border:1px solid #b8cec6;
+  font:600 .9rem/1 var(--sans)
+}
+.shot .objectMark {left:10px;top:10px}
+[aria-pressed=true]>.objectMark {background:var(--mint);border-color:var(--mint);color:var(--black)}
+#sceneSurface {
+  position:absolute;inset:0;z-index:3;overflow:hidden;touch-action:none;cursor:crosshair;
+  -webkit-user-select:none;user-select:none
+}
+#sceneSurface>* {pointer-events:none}
+#sceneSurface img {display:block;width:100%;height:100%;object-fit:cover}
+.sceneFrameLabel {
+  position:absolute;left:10px;top:10px;padding:3px 7px;font-size:.73rem;
+  border-radius:5px;color:var(--mint);background:#0d151cdc
+}
+.sceneOutline {
+  position:absolute;outline:1px dashed #f9fffd;outline-offset:-1px;
+  background:#ebfff909;box-shadow:0 0 0 1px #1118
+}
+.sceneOutline.picked,.sceneOutline.marquee {outline:2px solid var(--mint);outline-offset:-2px;background:#74e8c515}
+.sceneOutline.marquee {outline-width:1px;background:#74e8c532}
+.sceneOutline span {
+  position:absolute;left:0;bottom:100%;background:#f9fffd;color:#101c1d;
+  padding:1px 5px;font-size:.72rem;line-height:1.55;white-space:nowrap
+}
+.sceneOutline.picked span {background:var(--mint);font-weight:600}
+.sceneOutline span.inside {top:0;bottom:auto}
+.objectPanel {display:flex;flex-direction:column;min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;font-size:.81rem}
+.objectPanel button {min-height:29px;font-size:.78rem;padding:4px 7px}
+.objectPanel button:enabled[aria-pressed=true] {background:#74e8c51c;color:var(--mint);border-color:#74e8c599}
+.objectPanel button:disabled[aria-pressed=true] {border-color:var(--mint)}
+.objectHeading,.objectRow,.objectBindings,.sceneActions {display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.objectHeading {
+  flex:none;min-height:46px;padding:5px 12px;gap:9px;border-bottom:1px solid var(--edge)
+}
+.objectHeading h2 {font-size:.91rem}
+.objectHeading .icon {margin-left:auto}
+.objectBody {padding:9px 13px;flex:1 0 178px;overflow:auto;min-height:0}
+@media (min-width:861px) {
+  .objectBody {container-type:size}
+  .sceneOptions .sceneList {max-height:clamp(85px,100cqh - 133px,240px)}
+  .objectPanel:has(.sceneReview) .sceneOptions .sceneList {max-height:clamp(85px,100cqh - 95px,240px)}
+  .objectPanel:has(.objectProperties) .sceneComposer textarea:placeholder-shown:not(:focus) {
+    min-height:32px;height:32px;padding-block:4px
+  }
+}
+.objectPanel p,.objectPanel small {color:var(--note);font-size:.75rem;overflow-wrap:anywhere}
+.objectPanel p[role=alert],.sceneReview details {color:#ffcd87}
+.sceneHint {margin-top:5px}
+.sceneScope {display:grid;grid-template-columns:1fr 1fr}
+.sceneScope button {background:var(--raised);border-color:var(--edge)}
+.sceneObjects {min-width:0;border:none;padding:0;margin:0}
+.sceneScope + .sceneObjects {margin-top:7px}
+.sceneObjects .objectTabs {margin-block-end:7px}
+.sceneAccessible {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.objectPanel select,.motionFields input,#objectSearch {font-size:.79rem;padding:5px 7px;min-height:32px}
+.scenePickerRow,.scenePickerRow label,.motionChoice {display:flex;align-items:center;gap:7px}
+.scenePickerRow {justify-content:space-between;margin-top:6px}
+.scenePickerRow select {width:auto}
+#sceneAdd {color:var(--mint);background:#1f3532;border-color:#35534b}
+.scenePicker {position:relative;display:block}
+.sceneSearch {display:flex;align-items:center}
+#objectSearch {padding-right:35px}
+.sceneSearch button {margin-left:-34px;width:32px;height:30px;color:var(--note)}
+.sceneSearch button[aria-expanded=true] svg {transform:rotate(180deg);color:var(--mint)}
+.sceneOptions {
+  position:absolute;z-index:2;inset:calc(100% + 3px) 0 auto;background:#21262d;
+  border:1px solid #414852;border-radius:8px;box-shadow:0 12px 26px #0006;padding:3px
+}
+.sceneOptions .objectRow {padding-left:6px;gap:0;border-bottom:1px solid var(--line)}
+.sceneOptions .objectRow button {padding-inline:5px}
+.pickerDone {color:var(--mint)}
+.sceneList {max-height:clamp(125px,21dvh,225px);overflow:auto;overscroll-behavior:contain;padding:3px}
+.sceneList p {margin:9px}
+.sceneItem {
+  display:flex;align-items:center;gap:8px;min-height:32px;border-radius:5px;padding:5px 7px;
+  color:var(--ink);font-size:.79rem;cursor:pointer;overflow-wrap:anywhere
+}
+.sceneItem:hover {background:#ffffff0c}
+.sceneItem:has(:checked) {color:var(--mint);background:#74e8c514}
+.sceneItem:focus-within {outline:1px solid var(--mint);outline-offset:-1px}
+.sceneItem input {margin:0;inline-size:15px;block-size:15px;flex:none;accent-color:var(--mint);cursor:pointer}
+.sceneItem small {margin-left:auto;font-size:.72rem;text-align:right}
+.sceneMotion {display:grid;gap:6px;margin:5px 0 7px}
+.motionChoice {display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+.motionChoice label,.motionFields label {font-size:.75rem;gap:3px}
+.motionFields {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.motionFields label:only-child {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+.motionFields label:only-child input {width:33%}
+.sceneTransform {margin-top:7px;color:var(--note)}
+.sceneTransform summary {cursor:pointer}
+#previewAction:enabled {background:var(--deep);color:var(--mint);border-color:#35584e}
+.objectProperties .removeAdded {color:#ffb69f}
+.objectProperties strong {max-width:100%;overflow-wrap:anywhere}
+.objectProperties {padding:5px 0 0;margin-top:6px;border-top:1px solid var(--edge)}
+.objectRow strong,.objectRow small,.objectRow span {margin-right:auto}
+.objectRow strong {color:var(--mint)}
+.objectFields {display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0 5px}
+.objectFields label {gap:3px;min-width:0;font-size:.74rem}
+.objectFields input {font-size:.8rem;padding:4px 5px;font-variant-numeric:tabular-nums}
+.objectBindings button {background:#273a43;color:#c6edf6;border-color:#36525b}
+.sceneComposer {
+  display:grid;gap:7px;border-top:1px solid var(--line);padding:11px 13px;flex:none;
+  background:#1a2025;min-width:0;grid-template-columns:minmax(0,1fr)
+}
+.sceneComposer textarea {font-size:.82rem;padding:7px 9px;min-height:56px;max-height:110px}
+.sceneComposer label {color:var(--ink)}
+.sceneComposer [role=alert] {max-height:85px;overflow:auto}
+.sceneActions {justify-content:flex-end}
+.sceneActions button:first-child {margin-right:auto;color:#c1c6fa}
+.sceneReview {display:grid;gap:4px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.sceneReviewList {display:flex;gap:4px;overflow-x:auto;padding-block:3px}
+.sceneReviewList button {background:var(--raised);min-width:45px}
+.sceneReview details {cursor:pointer;font-size:.74rem;max-height:85px;overflow:auto}
+@media (max-width:860px) {
+  #root > main > #cutView.objectMode {
+    grid-template-areas:"viewer" "timeline" "inspector" "shots";
+  }
+  #cutView .objectPanel {overflow:visible}
+  .objectBody {flex:none}
+  .objectPanel button {min-height:36px}
+  .objectMark {width:25px;height:25px}
+  .sceneComposer textarea,.objectFields input,.objectPanel select,.motionFields input,#objectSearch {font-size:1rem}
+  .sceneItem {min-height:39px}
+  .sceneOptions {position:static;margin-top:4px}
+}

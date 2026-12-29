@@ -1,0 +1,105 @@
+.timeline { overflow: hidden; }
+.timeline .timelineBody {
+  grid-template-columns: clamp(86px, 7.8vw, 126px) var(--track-col, minmax(0, 1fr));
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  min-height: 0;
+}
+.timeline .tracks { position: sticky; left: 0; z-index: 3; background: #1a1d22; }
+.timeline #ruler { background: none; }
+.timeline .tick { white-space: nowrap; }
+.timeline .tick.tickEnd { transform: translateX(-100%); }
+.timeline .tick.tickEnd::after { left: auto; right: 0; }
+.timeline .clip { display: block; }
+.timeline .thumbs { position: absolute; inset: 0; }
+.timeline .thumb { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; overflow: hidden; }
+.timeline .thumb canvas { width: 100%; height: auto; aspect-ratio: 16/9; opacity: .8; }
+.timeline .clip.active .thumb canvas, .timeline .clip:hover .thumb canvas { opacity: 1; }
+.timeline .captionGroup {position:absolute;top:0;height:100%}
+.timeline .subclip { display: flex; align-items: center; }
+.timeline .subclip > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.timeline .captionGroup > .voiceBar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 1;
+  display: block;
+  height: 3px;
+  min-width: 2px;
+  max-width: 100%;
+  pointer-events: auto;
+}
+.timeline .captionGroup > .voiceBar.voice-ready { background: #63e4c0; }
+.timeline .captionGroup > .voiceBar.voice-stale {
+  background: repeating-linear-gradient(90deg, #f3b65a 0 5px, #8a6427 5px 8px);
+}
+.timeline .captionGroup > .voiceBar.voice-short {
+  background: repeating-linear-gradient(135deg, #ff7b74 0 4px, #8f3532 4px 7px);
+}
+@media (max-width: 860px) {
+  .timeline .timelineBody { grid-template-columns: 73px var(--track-col, minmax(0, 1fr)); }
+}
+@media (max-width: 470px) {
+  .timeline .timelineBody { grid-template-columns: 48px var(--track-col, minmax(0, 1fr)); }
+}
+@media (max-width: 355px) {
+  .timeline .timelineBody { grid-template-columns: 40px var(--track-col, minmax(0, 1fr)); }
+}
+.timelineTitle h2 {flex:none}
+.timeline .laneTools {display:flex;align-items:center;margin-right:auto;gap:6px}
+.timeline .openMotion {color:#cfdbff;min-height:29px;padding:3px 9px;background:#28314b;border-color:#414d70}
+.timeline .openMotion svg {color:inherit}
+#cutView .timeline.expanded {
+  height:calc(var(--timeline) + min(96px, 30px * var(--lanes)));
+  --ruler:25px;
+  --cc:27px;
+}
+.timeline.expanded .timelineBody {overflow-y:auto;overscroll-behavior:contain}
+.timeline.expanded .tracks,.timeline.expanded #timelineTrack {
+  grid-template-rows:var(--ruler) minmax(42px, 1fr) var(--cc) repeat(var(--lanes), 25px);
+  padding-bottom:8px;gap:4px;
+}
+.timeline.expanded .tracks::before {content:"";grid-row:1}
+.timeline.expanded .tracks>div:last-child {grid-row:auto}
+.timeline.expanded #timelineTrack {touch-action:pan-y}
+.timeline.expanded #ruler {touch-action:none}
+.laneRow {position:relative}
+.laneClip {
+  display:block;position:absolute;height:100%;min-height:0;padding:2px 8px;overflow:hidden;
+  border-radius:5px;border:1px solid #555381;background:#373956;color:#e3e2fe;
+  text-align:left;text-overflow:ellipsis;white-space:nowrap;font-size:.77rem;
+}
+.music .laneClip {background:#453950;border-color:#735c82;color:#f2d7ff}
+.effect .laneClip {background:#4c3e33;border-color:#775c44;color:#f8d4ac}
+.letter .laneClip {background:#223c40;border-color:#396368;color:#d0feff}
+.laneClip.inactive,.subclip.inactive {opacity:.6;text-decoration:line-through}
+.laneClip:enabled:hover {border-color:var(--mint)}
+.keyDot {position:absolute;width:6px;height:6px;top:3px;transform:translateX(-50%) rotate(45deg);background:#ffe39b;box-shadow:0 0 0 1px #5d441f}
+.transitionMark {position:absolute;top:1px;right:2px;padding:0 3px;background:#262333e8;color:#f4d2ff;font-size:.68rem;border-radius:3px}
+@media (max-width:650px) {
+  .timelineTitle .metadata {display:none}
+  .timeline .laneTools {margin-right:0;gap:3px}
+}
+@media (max-width:380px) {
+  .timelineTitle {padding-inline:6px;gap:4px}
+  .timeline .laneTools button {padding-inline:5px}
+  .timelineTitle h2 svg {display:none}
+}
+.laneSegment {position:absolute;height:100%;container-type:inline-size}
+.laneSegment .laneClip {inset:0;width:100%;padding-inline:14px}
+.laneSegment .trimHandle {
+  position:absolute;inset-block:1px;width:12px;padding:0;min-height:0;
+  color:#cccaf9;border:0;cursor:ew-resize;touch-action:none;-webkit-user-select:none;user-select:none;
+}
+.laneSegment .trimHandle::before {content:"";width:2px;height:11px;border-radius:2px;background:currentColor}
+.laneSegment .trimHandle:hover,.laneSegment .trimHandle:focus-visible {background:#655f8f;color:white}
+.laneSegment .start {left:0}
+.laneSegment .end {right:0}
+.laneSegment output {position:absolute;top:-25px;padding:2px 6px;white-space:nowrap;border-radius:4px;background:#14181d;color:var(--mint)}
+.laneSegment.trimming {z-index:2}
+.laneSegment.trimming .laneClip {border-color:var(--mint)}
+@container (width < 44px) {
+  .laneSegment:not(.trimming) .trimHandle {display:none}
+  .laneSegment .laneClip {padding-inline:1px}
+}

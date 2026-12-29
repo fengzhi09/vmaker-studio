@@ -1,0 +1,282 @@
+﻿模型或包名,sherpa-onnx sid,音色标识或编号,语言及声音,采样率 Hz,官方示例音频（可用时）,来源页
+Kokoro v1.1 INT8,0,af_maple,美式英语女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/0-af_maple.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,1,af_sol,美式英语女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/1-af_sol.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,2,bf_vale,英式英语女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/2-bf_vale.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,3,zf_001,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/3-zf_001.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,4,zf_002,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/4-zf_002.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,5,zf_003,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/5-zf_003.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,6,zf_004,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/6-zf_004.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,7,zf_005,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/7-zf_005.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,8,zf_006,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/8-zf_006.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,9,zf_007,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/9-zf_007.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,10,zf_008,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/10-zf_008.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,11,zf_017,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/11-zf_017.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,12,zf_018,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/12-zf_018.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,13,zf_019,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/13-zf_019.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,14,zf_021,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/14-zf_021.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,15,zf_022,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/15-zf_022.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,16,zf_023,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/16-zf_023.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,17,zf_024,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/17-zf_024.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,18,zf_026,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/18-zf_026.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,19,zf_027,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/19-zf_027.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,20,zf_028,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/20-zf_028.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,21,zf_032,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/21-zf_032.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,22,zf_036,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/22-zf_036.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,23,zf_038,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/23-zf_038.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,24,zf_039,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/24-zf_039.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,25,zf_040,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/25-zf_040.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,26,zf_042,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/26-zf_042.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,27,zf_043,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/27-zf_043.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,28,zf_044,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/28-zf_044.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,29,zf_046,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/29-zf_046.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,30,zf_047,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/30-zf_047.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,31,zf_048,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/31-zf_048.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,32,zf_049,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/32-zf_049.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,33,zf_051,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/33-zf_051.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,34,zf_059,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/34-zf_059.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,35,zf_060,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/35-zf_060.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,36,zf_067,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/36-zf_067.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,37,zf_070,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/37-zf_070.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,38,zf_071,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/38-zf_071.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,39,zf_072,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/39-zf_072.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,40,zf_073,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/40-zf_073.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,41,zf_074,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/41-zf_074.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,42,zf_075,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/42-zf_075.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,43,zf_076,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/43-zf_076.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,44,zf_077,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/44-zf_077.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,45,zf_078,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/45-zf_078.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,46,zf_079,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/46-zf_079.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,47,zf_083,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/47-zf_083.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,48,zf_084,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/48-zf_084.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,49,zf_085,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/49-zf_085.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,50,zf_086,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/50-zf_086.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,51,zf_087,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/51-zf_087.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,52,zf_088,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/52-zf_088.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,53,zf_090,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/53-zf_090.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,54,zf_092,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/54-zf_092.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,55,zf_093,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/55-zf_093.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,56,zf_094,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/56-zf_094.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,57,zf_099,中文女声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/57-zf_099.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,58,zm_009,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/58-zm_009.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,59,zm_010,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/59-zm_010.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,60,zm_011,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/60-zm_011.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,61,zm_012,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/61-zm_012.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,62,zm_013,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/62-zm_013.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,63,zm_014,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/63-zm_014.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,64,zm_015,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/64-zm_015.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,65,zm_016,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/65-zm_016.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,66,zm_020,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/66-zm_020.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,67,zm_025,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/67-zm_025.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,68,zm_029,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/68-zm_029.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,69,zm_030,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/69-zm_030.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,70,zm_031,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/70-zm_031.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,71,zm_033,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/71-zm_033.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,72,zm_034,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/72-zm_034.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,73,zm_035,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/73-zm_035.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,74,zm_037,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/74-zm_037.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,75,zm_041,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/75-zm_041.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,76,zm_045,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/76-zm_045.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,77,zm_050,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/77-zm_050.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,78,zm_052,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/78-zm_052.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,79,zm_053,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/79-zm_053.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,80,zm_054,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/80-zm_054.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,81,zm_055,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/81-zm_055.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,82,zm_056,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/82-zm_056.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,83,zm_057,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/83-zm_057.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,84,zm_058,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/84-zm_058.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,85,zm_061,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/85-zm_061.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,86,zm_062,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/86-zm_062.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,87,zm_063,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/87-zm_063.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,88,zm_064,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/88-zm_064.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,89,zm_065,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/89-zm_065.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,90,zm_066,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/90-zm_066.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,91,zm_068,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/91-zm_068.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,92,zm_069,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/92-zm_069.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,93,zm_080,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/93-zm_080.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,94,zm_081,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/94-zm_081.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,95,zm_082,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/95-zm_082.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,96,zm_089,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/96-zm_089.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,97,zm_091,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/97-zm_091.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,98,zm_095,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/98-zm_095.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,99,zm_096,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/99-zm_096.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,100,zm_097,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/100-zm_097.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,101,zm_098,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/101-zm_098.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+Kokoro v1.1 INT8,102,zm_100,中文男声,24000,https://k2-fsa.github.io/sherpa/onnx/tts/all/kokoro/v1.1-zh/mp3/102-zm_100.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
+VITS icefall AISHELL-3,0,sid 0,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,1,sid 1,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,2,sid 2,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,3,sid 3,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,4,sid 4,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,5,sid 5,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,6,sid 6,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,7,sid 7,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,8,sid 8,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,9,sid 9,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,10,sid 10,中文，未标性别,8000,https://k2-fsa.github.io/sherpa/_static/vits-zh-aishell3/liliana-10.wav,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,11,sid 11,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,12,sid 12,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,13,sid 13,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,14,sid 14,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,15,sid 15,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,16,sid 16,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,17,sid 17,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,18,sid 18,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,19,sid 19,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,20,sid 20,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,21,sid 21,中文，未标性别,8000,https://k2-fsa.github.io/sherpa/_static/vits-zh-aishell3/liubei-21.wav,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,22,sid 22,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,23,sid 23,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,24,sid 24,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,25,sid 25,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,26,sid 26,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,27,sid 27,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,28,sid 28,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,29,sid 29,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,30,sid 30,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,31,sid 31,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,32,sid 32,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,33,sid 33,中文，未标性别,8000,https://k2-fsa.github.io/sherpa/_static/vits-zh-aishell3/liliana-33.wav,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,34,sid 34,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,35,sid 35,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,36,sid 36,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,37,sid 37,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,38,sid 38,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,39,sid 39,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,40,sid 40,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,41,sid 41,中文，未标性别,8000,https://k2-fsa.github.io/sherpa/_static/vits-zh-aishell3/demokelite-41.wav,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,42,sid 42,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,43,sid 43,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,44,sid 44,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,45,sid 45,中文，未标性别,8000,https://k2-fsa.github.io/sherpa/_static/vits-zh-aishell3/zhugeliang-45.wav,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,46,sid 46,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,47,sid 47,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,48,sid 48,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,49,sid 49,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,50,sid 50,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,51,sid 51,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,52,sid 52,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,53,sid 53,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,54,sid 54,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,55,sid 55,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,56,sid 56,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,57,sid 57,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,58,sid 58,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,59,sid 59,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,60,sid 60,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,61,sid 61,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,62,sid 62,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,63,sid 63,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,64,sid 64,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,65,sid 65,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,66,sid 66,中文，未标性别,8000,https://k2-fsa.github.io/sherpa/_static/vits-zh-aishell3/rule-66.wav,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,67,sid 67,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,68,sid 68,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,69,sid 69,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,70,sid 70,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,71,sid 71,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,72,sid 72,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,73,sid 73,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,74,sid 74,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,75,sid 75,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,76,sid 76,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,77,sid 77,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,78,sid 78,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,79,sid 79,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,80,sid 80,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,81,sid 81,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,82,sid 82,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,83,sid 83,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,84,sid 84,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,85,sid 85,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,86,sid 86,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,87,sid 87,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,88,sid 88,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,89,sid 89,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,90,sid 90,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,91,sid 91,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,92,sid 92,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,93,sid 93,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,94,sid 94,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,95,sid 95,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,96,sid 96,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,97,sid 97,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,98,sid 98,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,99,sid 99,中文，未标性别,8000,https://k2-fsa.github.io/sherpa/_static/vits-zh-aishell3/liliana-99.wav,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,100,sid 100,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,101,sid 101,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,102,sid 102,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,103,sid 103,中文，未标性别,8000,https://k2-fsa.github.io/sherpa/_static/vits-zh-aishell3/rule-103.wav,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,104,sid 104,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,105,sid 105,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,106,sid 106,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,107,sid 107,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,108,sid 108,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,109,sid 109,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,110,sid 110,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,111,sid 111,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,112,sid 112,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,113,sid 113,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,114,sid 114,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,115,sid 115,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,116,sid 116,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,117,sid 117,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,118,sid 118,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,119,sid 119,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,120,sid 120,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,121,sid 121,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,122,sid 122,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,123,sid 123,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,124,sid 124,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,125,sid 125,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,126,sid 126,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,127,sid 127,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,128,sid 128,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,129,sid 129,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,130,sid 130,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,131,sid 131,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,132,sid 132,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,133,sid 133,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,134,sid 134,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,135,sid 135,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,136,sid 136,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,137,sid 137,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,138,sid 138,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,139,sid 139,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,140,sid 140,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,141,sid 141,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,142,sid 142,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,143,sid 143,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,144,sid 144,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,145,sid 145,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,146,sid 146,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,147,sid 147,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,148,sid 148,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,149,sid 149,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,150,sid 150,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,151,sid 151,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,152,sid 152,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,153,sid 153,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,154,sid 154,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,155,sid 155,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,156,sid 156,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,157,sid 157,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,158,sid 158,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,159,sid 159,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,160,sid 160,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,161,sid 161,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,162,sid 162,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,163,sid 163,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,164,sid 164,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,165,sid 165,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,166,sid 166,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,167,sid 167,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,168,sid 168,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,169,sid 169,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,170,sid 170,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,171,sid 171,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,172,sid 172,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+VITS icefall AISHELL-3,173,sid 173,中文，未标性别,8000,,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-model-aishell3
+MeloTTS zh_en,0,sid 0,中英混读,44100,https://k2-fsa.github.io/sherpa/_static/vits-melo-tts/zh-en-0.wav,https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-melo-tts-zh-en
+Matcha Baker + Vocos,0,sid 0,中文女声,22050,https://k2-fsa.github.io/sherpa/onnx/tts/all/matcha/icefall-zh/mp3/0.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese/matcha-icefall-zh-baker.html
+Piper xiao_ya INT8,0,xiao_ya,中文，独立包,22050,https://k2-fsa.github.io/sherpa/onnx/tts/all/piper/mp3/zh_CN/vits-piper-zh_CN-xiao_ya-medium/0.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese/vits-piper-zh_CN-xiao_ya-medium.html
+Piper chaowen INT8,0,chaowen,中文，独立包,22050,https://k2-fsa.github.io/sherpa/onnx/tts/all/piper/mp3/zh_CN/vits-piper-zh_CN-chaowen-medium/0.mp3,https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese/vits-piper-zh_CN-chaowen-medium.html

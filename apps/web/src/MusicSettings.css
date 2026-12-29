@@ -1,0 +1,52 @@
+.musicSettingsDialog {width:600px}
+.musicSettingsDialog header small {margin-right:auto;color:var(--note);font-size:.77rem}
+.musicPane,.musicSettings {display:grid;gap:12px;min-width:0}
+.musicPane p,.musicSettings p {margin:0;font-size:.8rem;line-height:1.55}
+.musicSettings small,.musicPane small {color:var(--note);font-size:.75rem;line-height:1.5}
+.musicProviders {border:0;margin:0;padding:0;min-width:0}
+.musicProviders legend {margin-bottom:7px;padding:0;color:var(--note);font-size:.78rem}
+.musicProviderGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.musicProviderCard {display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;min-width:0;min-height:48px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#181b20;color:var(--note);cursor:pointer}
+.musicProviderCard:hover {border-color:#4b545f;background:#1c2026}
+.musicProviderCard:has(input:focus-visible) {outline:2px solid var(--mint);outline-offset:1px}
+.musicProviderCard input {flex:none;width:16px;height:16px;margin:0;accent-color:var(--mint)}
+.musicProviderCard > span {display:grid;gap:2px;min-width:0}
+.musicProviderCard b {color:var(--ink);font-size:.83rem;font-weight:600}
+.musicProviderCard small {font-size:.71rem}
+.musicProviderCard em {margin-left:auto;flex:none;font-style:normal;font-size:.67rem;color:var(--mint);background:#74e8c517;border:1px solid #74e8c533;border-radius:4px;padding:1px 5px}
+.musicProviderCard.active {border-color:#74e8c59e;background:#74e8c510}
+.musicProviderCard.active b {color:var(--mint)}
+.musicProtocol {display:grid;gap:4px;min-width:0}
+.musicProtocol label {gap:4px}
+.musicProtocol select {justify-self:start;max-width:100%;min-height:30px;padding:4px 8px;font-size:.78rem}
+.musicFields {display:grid;gap:7px;min-width:0}
+.musicFields label {gap:4px}
+.musicFields input {padding:7px 9px;font-size:.82rem}
+.musicFields input[aria-invalid=true] {border-color:#ffb5a6}
+.musicFields input:focus-visible {outline:2px solid var(--mint);outline-offset:1px}
+.musicHint {display:block}
+.musicError {color:#ffb5a6 !important}
+.musicWarn {color:#ffd18f !important}
+.musicSavedBox {display:grid;gap:5px;padding:9px 10px;border:1px solid #39594f;border-radius:8px;background:#20383266}
+.musicSavedBox p {display:flex;flex-wrap:wrap;gap:3px 8px;justify-content:space-between}
+.musicSavedBox p span {overflow-wrap:anywhere;color:var(--ink)}
+.musicLink {justify-self:start;min-height:26px;padding:2px 4px;border:0;background:transparent;color:var(--mint);font-size:.76rem;text-decoration:underline;text-underline-offset:3px}
+.musicWarn .musicLink {display:inline}
+.musicSavedMsg {color:var(--mint) !important}
+.musicActions {display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:2px}
+.musicActions > .minor:not(:last-child) {margin-right:auto}
+.musicActions .primary,.musicActions .minor {min-height:36px;padding:6px 14px}
+.musicPaneTop {display:flex;justify-content:flex-start}
+#soundDialog [hidden] {display:none}
+#soundDialog .musicSettingsPane {min-width:0}
+#soundDialog .musicProviderCard small {color:var(--note)}
+@media (max-width:560px) {
+  .musicSettingsDialog {padding:16px}
+  .musicSettingsDialog header {flex-wrap:wrap}
+  .musicProviderGrid {gap:6px}
+  .musicProviderCard {padding:7px 8px;gap:5px 6px}
+  .musicProviderCard b {font-size:.79rem}
+  .musicProviderCard small {font-size:.68rem}
+  .musicActions .primary {flex:1 1 100%}
+  .musicActions > .minor {flex:1 1 auto}
+}

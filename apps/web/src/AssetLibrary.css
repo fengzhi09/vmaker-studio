@@ -1,0 +1,640 @@
+.assetLibrary { width: 816px; white-space: normal; text-align: start; }
+.assetLibrary[open], #libraryView { display: flex; flex-direction: column; gap: 10px; }
+#libraryView {
+  width: min(100%, 1280px); margin-inline: auto; padding: clamp(16px, 3vw, 40px);
+  padding-block: clamp(14px, 3dvh, 32px); gap: 8px;
+  overflow-y: auto;
+}
+#libraryView h1 { font-size: 1.31rem; }
+#libraryView .assetResults { overflow: visible; }
+#libraryView .assetGrid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem),1fr)); }
+.assetLibrary > header, .assetLibrary p { margin: 0; }
+.assetForm header { margin-block-end: 12px; }
+.assetLibrary p, .assetLibrary small, .assetSummary {
+  color: var(--note); line-height: 1.55; font-size: .8rem; overflow-wrap: anywhere;
+}
+.assetLibrary [role=alert], .assetDelete { color: #ffae9d; }
+.assetDanger { background: #952e26; color: white; }
+.assetDanger:enabled:hover { background: #b1322e; }
+.assetKinds, .assetTools, .assetTone, .assetCommands, .assetSelection > div {
+  display: flex; align-items: center; gap: 6px;
+}
+.assetKinds { border-bottom: 1px solid var(--line); }
+.assetKinds button { padding: 8px 18px; border-radius: 0; }
+.assetKinds [aria-pressed=true] { color: var(--mint); border-bottom: 2px solid; }
+.assetTools { flex-wrap: wrap; }
+.assetTools label { flex: none; margin: 0; font-size: .82rem; color: var(--note); }
+.assetTools input { flex: 1 1 14rem; min-width: 10rem; width: auto; min-height: 36px; padding: 6px 10px; margin: 0; }
+.assetTools select { flex: 0 1 11rem; width: auto; min-height: 36px; padding: 5px 8px; margin: 0; }
+.assetTools button { flex: none; }
+.assetSeriesTag {
+  margin-inline-start: auto; flex: none; padding: 1px 6px; border-radius: 999px;
+  border: 1px solid #74e8c544; background: #74e8c514; color: var(--mint);
+  font-size: .7rem; font-weight: 500;
+}
+.assetVoiceTag { color: var(--mint); }
+.assetForm.designForm {
+  width: min(1000px, calc(100vw - 24px));
+  max-width: none;
+  max-height: 94dvh;
+}
+.assetForm.designForm:has(> form) { display: flex; flex-direction: column; }
+.assetForm.designForm:has(> form) > header { flex: none; min-inline-size: 0; }
+.assetForm.designForm:has(> form) > header > * { min-inline-size: 0; max-inline-size: 100%; }
+.assetForm.designForm:has(> form) > header .characterModes { flex-wrap: wrap; }
+.assetForm.designForm > form {
+  display: flex; flex-direction: column; flex: 1 1 auto;
+  min-block-size: 0; overflow-y: auto; overscroll-behavior: contain;
+}
+.assetForm.designForm > form > footer {
+  position: sticky; inset-block-end: 0; z-index: 2;
+  flex: none; margin-block-start: 12px; padding-block: 10px;
+  background: #1e2228; box-shadow: 0 -8px 12px -8px #0007;
+}
+.assetVisualFields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 8px 14px;
+  align-items: start;
+}
+.assetVisualCol {
+  display: grid;
+  gap: 7px;
+  align-content: start;
+  min-inline-size: 0;
+}
+.assetVisualPreview img { width: 100%; max-height: 175px; object-fit: cover; border-radius: 6px; display: block; }
+@media (width <= 820px) {
+  .assetVisualFields { grid-template-columns: minmax(0, 1fr); }
+}
+.assetTwoCol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.assetTwoCol label, .assetVoiceRow label, .assetVisualFields > label, .assetVisualCol > label {
+  display: grid; gap: 4px; color: var(--note); font-size: .8rem; min-inline-size: 0;
+}
+.assetVoiceRow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 10px; }
+.assetVisualFields textarea { width: 100%; min-width: 0; padding: 7px 9px; resize: vertical; line-height: 1.45; }
+.assetVisualActions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.assetUploadBtn {
+  position: relative; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 34px; padding: 6px 12px; border: 1px dashed var(--line); border-radius: 8px;
+  color: var(--ink); background: #ffffff08; cursor: pointer; font-size: .82rem;
+}
+.assetUploadBtn:hover { border-color: var(--mint); color: var(--mint); }
+.assetUploadBtn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.assetVisualPreview {
+  margin: 0; display: grid; gap: 6px; padding: 8px; border: 1px solid var(--line);
+  border-radius: 8px; background: #10151b;
+}
+.assetVisualPreview img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 6px; display: block; }
+.assetVisualPreview figcaption { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .76rem; color: var(--note); flex-wrap: wrap; }
+.assetVisualEmpty {
+  margin: 0; padding: 24px 16px; border: 1px dashed var(--line); border-radius: 10px;
+  display: grid; gap: 6px; place-items: center; text-align: center;
+  background: #ffffff03; color: var(--note); font-size: .8rem;
+}
+.assetVisualEmpty strong { color: var(--ink); font-size: .86rem; }
+.assetMore { border: 1px solid var(--edge); border-radius: 9px; padding: 8px 10px; background: #ffffff04; }
+.asset3dBox {
+  display: grid; gap: 8px; padding: 10px; border: 1px solid #74e8c53a; border-radius: 8px; background: #74e8c50a;
+}
+.asset3dHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .8rem; color: var(--ink); }
+.asset3dBox select { flex: 1 1 200px; min-height: 32px; padding: 4px 8px; margin: 0; }
+.assetMore summary {
+  cursor: pointer; color: var(--note); font-size: .8rem;
+  display: flex; align-items: center; justify-content: flex-start; gap: 6px;
+  list-style: none;
+}
+.assetMore summary::-webkit-details-marker { display: none; }
+.assetMore summary::before {
+  content: '▸'; color: var(--mint); flex: none; display: inline-block;
+  transition: transform 0.15s;
+}
+.assetMore[open] > summary::before { transform: rotate(90deg); }
+.assetMoreTag {
+  margin-inline-start: auto;
+  font-size: .72rem; color: var(--mint); padding: 1px 7px; border-radius: 999px;
+  background: #74e8c514; border: 1px solid #74e8c533;
+}
+.assetMoreBody { margin-top: 8px; display: grid; gap: 6px; }
+@media (width <= 520px) {
+  .assetTwoCol, .assetVoiceRow { grid-template-columns: minmax(0, 1fr); }
+}
+.assetPager {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  gap: 6px 10px; min-inline-size: 0; padding-block: 2px;
+}
+.assetPager button {
+  min-height: 32px; padding: 5px 12px;
+  border-color: var(--line); background: #ffffff0a;
+}
+.assetPager button:enabled:hover { background: #ffffff14; }
+.assetPager label {
+  display: inline-flex; align-items: center; gap: 5px; min-inline-size: 0;
+  color: var(--note); font-size: .82rem; white-space: nowrap;
+}
+.assetPager select {
+  width: auto; min-width: 4.5rem; max-width: 8rem; margin: 0; padding: 5px 8px;
+  font: inherit; color: var(--ink); text-align: center; text-align-last: center;
+}
+.assetPager :is(button, select):focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.assetResults { overflow-y: auto; overscroll-behavior: contain; padding: 3px; min-block-size: 9rem; }
+.assetResults h2 { margin-block: 0 8px; font-size: .85rem; color: var(--ink); }
+.assetResults section + section { margin-block-start: 18px; }
+.assetGrid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,14rem),1fr)); gap: 12px; }
+.assetGrid article {
+  display: flex; flex-direction: column; gap: 6px; min-inline-size: 0;
+  border-radius: 10px; border: 1px solid var(--line); background: var(--panel); padding: 10px;
+}
+.assetGrid h3 {
+  margin: 0; display: flex; align-items: center; gap: 6px; font-size: .9rem; overflow-wrap: anywhere;
+}
+.assetColor {
+  flex: none; display: inline-block; inline-size: 13px; block-size: 13px;
+  border: 1px solid #fff6; border-radius: 50%;
+}
+.assetArt {
+  position: relative; display: grid; place-items: center;
+  background: linear-gradient(120deg,#ffffff09,#0003), var(--raised);
+  aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden;
+}
+.assetArt svg { width: 40%; height: 70%; fill: currentColor; }
+.assetArt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.assetCardFooter {
+  margin-block-start: auto;
+  padding-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.assetCardFooter > button {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  min-height: 30px;
+  padding: 4px 8px;
+  font-size: .78rem;
+}
+.assetCardMenu {
+  position: relative;
+  flex: none;
+}
+.assetCardMenu summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: #ffffff06;
+  color: var(--note);
+  font-size: .76rem;
+  cursor: pointer;
+  user-select: none;
+}
+.assetCardMenu summary::-webkit-details-marker { display: none; }
+.assetCardMenu summary:hover,
+.assetCardMenu[open] summary {
+  border-color: #74e8c555;
+  color: var(--ink);
+  background: #ffffff10;
+}
+.assetCardPopover {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: calc(100% + 5px);
+  z-index: 20;
+  min-width: 132px;
+  display: grid;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--raised);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .55);
+}
+.assetCardPopover button {
+  justify-content: flex-start;
+  min-height: 30px;
+  padding: 4px 9px;
+  border: 0;
+  border-radius: 6px;
+  font-size: .78rem;
+  background: transparent;
+  width: 100%;
+}
+.assetCardPopover button:hover {
+  background: #ffffff12;
+}
+.assetCardPopover > p {
+  margin: 4px 6px;
+  font-size: .72rem;
+}
+.assetCommands { margin-block-start: auto; flex-wrap: wrap; gap: 2px; }
+.assetCommands button { padding-inline: 8px; }
+.assetCommands > p { flex-basis: 100%; margin: 0; }
+.assetActions { display: flex; flex-wrap: wrap; gap: 4px; margin-block-start: auto; }
+.assetActions button {
+  flex: 1 1 auto; min-inline-size: 0; padding-inline: 6px;
+  border-color: var(--line); background: #ffffff0a;
+}
+.assetActions button:first-child { color: var(--mint); background: #74e8c515; }
+.assetActions button:enabled:hover { background: #ffffff14; }
+.assetActions button:first-child:enabled:hover { background: #74e8c526; }
+.assetActions + .assetCommands { margin-block-start: 0; }
+.assetPick { color: var(--mint); background: #74e8c515; }
+.assetPick:disabled { opacity: 1; cursor: default; }
+.assetForm { text-align: start; }
+.assetForm fieldset { display: grid; gap: 6px; min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.assetForm :is(input, select) { margin-block-end: 6px; }
+.assetForm input[type=color] { padding: 3px; width: 54px; height: 34px; margin: 0; }
+.assetTone { margin-block-end: 6px; gap: 12px; }
+.assetSelection { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit,minmax(min(100%,9rem),1fr)); margin-block-end: 12px; }
+.assetSelection > div { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); gap: 0; }
+.assetSelection button:first-child { min-inline-size: 0; flex: 1; padding-inline: 5px; color: var(--mint); }
+.assetSelection button span { text-overflow: ellipsis; overflow: hidden; }
+.assetGrid .assetCurrent, .assetSelection .assetCurrent { background: #18312f; border-color: var(--mint); }
+@media (width < 980px) {
+  .topbar nav button { padding-inline: 6px; gap: 5px; }
+}
+@media (width < 800px) {
+  .topbar nav button svg { display: none; }
+}
+@media (width <= 520px) {
+  .assetLibrary, .assetForm, .cineDialog { padding: 14px; }
+  .assetTools { display: grid; grid-template-columns: auto minmax(0,1fr) auto; }
+  .assetTools .primary { grid-column: 1 / -1; }
+  .assetKinds button { flex: 1; padding-inline: 4px; }
+  .assetSelection { grid-template-columns: minmax(0,1fr); }
+  .assetLibrary :is(input,select) { font-size: 1rem; }
+  .assetLibrary[open] { gap: 6px; }
+  .assetLibrary { max-height: calc(100dvh - 12px); }
+  .assetArt { max-height: 5.5rem; width: 100%; }
+  .assetGrid { gap: 8px; }
+  .assetGrid article { padding: 8px; gap: 4px; }
+  .assetGrid article > p {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  }
+  .assetResults section + section { margin-block-start: 10px; }
+  .assetResults h2 { margin-block-end: 4px; }
+  .assetCommands { gap: 3px; }
+  .assetPager { gap: 4px 6px; }
+}
+@media (pointer: coarse) {
+  .assetLibrary button, .assetSelection button { min-height: 44px; }
+  .assetPager select { min-height: 44px; }
+}
+
+.assetSeriesBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.assetSeriesBar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--note);
+  white-space: nowrap;
+}
+.assetSeriesBar label span {
+  white-space: nowrap;
+}
+.assetSeriesBar select {
+  min-width: 170px;
+  max-width: 260px;
+}
+.assetPackBtns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.assetCloneBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(116, 232, 197, 0.35);
+  background: rgba(116, 232, 197, 0.08);
+  font-size: 0.82rem;
+}
+.assetCloneBar input {
+  flex: 1 1 220px;
+  min-width: 160px;
+}
+
+/* 克隆 / 导入共用目标控件与面板 */
+.assetCloneBar { flex-direction: column; align-items: stretch; gap: 10px; min-inline-size: 0; }
+.assetFlowHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; line-height: 1.45; }
+.assetFlowHead span { overflow-wrap: anywhere; }
+.assetCloneBar .assetTarget { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.assetTarget legend { padding: 0; margin-block-end: 4px; font-size: 0.75rem; color: var(--note); }
+.assetTarget label { display: flex; flex-direction: column; gap: 4px; flex: 1 1 190px; min-inline-size: 0; font-size: 0.78rem; color: var(--note); }
+.assetTarget :is(select, input) { width: 100%; min-inline-size: 0; min-height: 34px; padding: 5px 8px; box-sizing: border-box; }
+.assetCloneBar input { flex: 0 0 auto; min-width: 0; }
+.assetNote { margin: 0; color: var(--note); font-size: 0.78rem; line-height: 1.5; overflow-wrap: anywhere; }
+.assetSheetDownload { margin: 0; font-size: 0.82rem; line-height: 1.5; overflow-wrap: anywhere; }
+.assetSheetDownload a { font-weight: 600; text-decoration: underline; }
+.assetWarn { color: #ffd28a; }
+
+.assetConfirm {
+  grid-column: 1 / -1; display: grid; gap: 6px; padding: 8px 10px;
+  border: 1px solid #74e8c566; border-radius: 8px; background: #74e8c50f;
+}
+.assetConfirm p { margin: 0; }
+.assetPathList { display: grid; gap: 8px; }
+.assetPath {
+  display: grid; gap: 5px; padding: 8px; border: 1px solid var(--line);
+  border-radius: 8px; background: #ffffff04;
+}
+.assetPathHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.assetPathHead strong { font-size: .82rem; color: var(--ink); }
+.assetPathHead button { flex: none; }
+.assetPath .assetNote { font-size: .74rem; }
+@media (width <= 520px) {
+  .assetPathHead button { width: 100%; }
+  .assetConfirm .assetVisualActions button { flex: 1 1 auto; }
+}
+
+/* 卡片母版验收入口：默认只显示一行轻量按钮，点击后才读取本地 GLB。 */
+.masterAudit { min-inline-size: 0; max-width: 100%; }
+.masterAuditToggle {
+  width: 100%; min-height: 28px; padding: 3px 8px; border-radius: 7px;
+  border: 1px dashed #74e8c555; background: #74e8c50d; color: var(--mint);
+  font-size: .74rem; text-align: center;
+}
+.masterAuditToggle:hover, .masterAuditToggle[aria-expanded=true] { background: #74e8c51c; border-style: solid; }
+.masterAuditToggle:focus-visible, .masterAudit button:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.masterAuditPanel {
+  margin-block-start: 6px; padding: 8px; border: 1px solid var(--line); border-radius: 8px;
+  background: #ffffff05; display: grid; gap: 8px; min-inline-size: 0; max-width: 100%;
+  font-size: .74rem; line-height: 1.5; color: var(--note); overflow-wrap: anywhere;
+}
+.masterAuditPanel *, .masterAuditPanel *::before, .masterAuditPanel *::after { box-sizing: border-box; }
+.masterAuditPanel h4, .masterAuditPanel h5 { margin: 0; color: var(--ink); }
+.masterAuditPanel h4 { font-size: .82rem; line-height: 1.35; overflow-wrap: anywhere; }
+.masterAuditPanel h5 { font-size: .76rem; }
+.masterAuditPanel p { margin: 0; }
+.masterAuditPanel ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; min-inline-size: 0; }
+.masterAuditPanel li { min-inline-size: 0; }
+.masterAuditHead { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+.masterAuditHead h4 { flex: 1 1 auto; min-inline-size: 0; }
+.masterAuditPanel button { flex: none; min-height: 28px; padding: 3px 8px; font-size: .72rem; }
+.masterAuditClose { border: 1px solid var(--line); background: #ffffff08; color: var(--note); border-radius: 6px; }
+.masterAuditClose:hover { color: var(--ink); background: #ffffff12; }
+.masterAuditVerdict { padding: 7px 8px; border-radius: 7px; border: 1px solid var(--line); background: #ffffff06; display: grid; gap: 4px; }
+.masterAuditVerdictLine { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 8px; }
+.masterAuditVerdictLine span { color: var(--note); font-size: .72rem; }
+.masterAuditVerdictLine strong { color: var(--ink); font-size: .84rem; }
+.masterAuditVerdict.is-pass { border-color: #74e8c566; background: #74e8c512; }
+.masterAuditVerdict.is-pass .masterAuditVerdictLine strong { color: var(--mint); }
+.masterAuditVerdict.is-fail { border-color: #ffae9d66; background: #ffae9d12; }
+.masterAuditVerdict.is-fail .masterAuditVerdictLine strong { color: #ffae9d; }
+.masterAuditVerdict.is-missing-basis, .masterAuditVerdict.is-unverified, .masterAuditVerdict.is-unrated, .masterAuditVerdict.is-limited { border-color: #ffd28a55; background: #ffd28a0d; }
+.masterAuditVerdict.is-missing-basis .masterAuditVerdictLine strong,
+.masterAuditVerdict.is-unverified .masterAuditVerdictLine strong,
+.masterAuditVerdict.is-unrated .masterAuditVerdictLine strong,
+.masterAuditVerdict.is-limited .masterAuditVerdictLine strong { color: #ffd28a; }
+.masterAuditRecordNote { color: var(--note); }
+.masterAuditFacts { margin: 0; display: grid; gap: 4px; }
+.masterAuditFacts > div { display: flex; flex-wrap: wrap; gap: 2px 8px; }
+.masterAuditFacts dt { flex: none; color: var(--note); }
+.masterAuditFacts dd { margin: 0; min-inline-size: 0; color: var(--ink); overflow-wrap: anywhere; }
+.masterAuditActual { padding-inline-start: 14px !important; list-style: disc !important; }
+.masterAuditBlock { display: grid; gap: 5px; min-inline-size: 0; padding-top: 7px; border-top: 1px solid var(--line); }
+.masterAuditNote { color: var(--note); font-size: .72rem; line-height: 1.5; }
+.masterAuditTargets { display: grid; gap: 4px; }
+.masterAuditTargets li { display: grid; gap: 1px; padding: 5px 7px; border-radius: 6px; background: #ffffff05; }
+.masterAuditTargets span { color: var(--note); font-size: .7rem; }
+.masterAuditTargets strong { color: var(--ink); font-weight: 600; }
+.masterAuditTiers summary { cursor: pointer; color: var(--mint); font-size: .72rem; padding: 2px 0; }
+.masterAuditTiers summary:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.masterAuditTiersList { margin-block-start: 5px !important; }
+.masterAuditTiersList li, .masterAuditChecks li, .masterAuditParts li, .masterAuditRecordedParts li {
+  display: grid; gap: 2px; padding: 5px 7px; border: 1px solid #ffffff10; border-radius: 6px; background: #ffffff04;
+}
+.masterAuditTiersList li.isTarget { border-color: #74e8c555; background: #74e8c50d; }
+.masterAuditTiersList strong, .masterAuditParts strong, .masterAuditRecordedParts strong {
+  color: var(--ink); font-weight: 600; overflow-wrap: anywhere;
+}
+.masterAuditTiersList span, .masterAuditParts span, .masterAuditRecordedParts span { font-size: .7rem; overflow-wrap: anywhere; }
+.masterAuditCheck.is-fail { border-color: #ffae9d55; }
+.masterAuditCheck.is-missing-basis, .masterAuditCheck.is-unverified, .masterAuditCheck.is-unrated, .masterAuditCheck.is-limited { border-color: #ffd28a44; }
+.masterAuditCheck.is-pass { border-color: #74e8c544; }
+.masterAuditCheckHead { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+.masterAuditCheckHead strong { color: var(--ink); min-inline-size: 0; overflow-wrap: anywhere; }
+.masterAuditBadge { flex: none; padding: 1px 6px; border-radius: 999px; border: 1px solid currentColor; font-size: .66rem; white-space: nowrap; }
+.masterAuditCheck.is-pass .masterAuditBadge { color: var(--mint); }
+.masterAuditCheck.is-fail .masterAuditBadge { color: #ffae9d; }
+.masterAuditCheck.is-missing-basis .masterAuditBadge,
+.masterAuditCheck.is-unverified .masterAuditBadge,
+.masterAuditCheck.is-unrated .masterAuditBadge,
+.masterAuditCheck.is-limited .masterAuditBadge { color: #ffd28a; }
+.masterAuditCheckValues { font-size: .7rem; color: var(--ink); }
+.masterAuditList li { padding-inline-start: 10px; position: relative; }
+.masterAuditList li::before {
+  content: ''; position: absolute; inset-inline-start: 0; inset-block-start: .55em;
+  inline-size: 4px; block-size: 4px; border-radius: 50%; background: #ffd28a;
+}
+.masterAuditReference figure { margin: 0; display: grid; gap: 4px; }
+.masterAuditReference img {
+  display: block; width: 100%; max-width: 100%; height: auto; max-height: 150px;
+  object-fit: contain; border-radius: 6px; border: 1px solid var(--line); background: #00000033;
+}
+.masterAuditReference figcaption { font-size: .7rem; color: var(--note); }
+.masterAuditStats { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: 4px; }
+.masterAuditStats > div { padding: 5px 7px; border-radius: 6px; background: #ffffff05; min-inline-size: 0; }
+.masterAuditStats dt { font-size: .68rem; color: var(--note); }
+.masterAuditStats dd { margin: 0; color: var(--ink); font-weight: 600; font-size: .78rem; overflow-wrap: anywhere; }
+.masterAuditMuted { color: var(--note); font-style: italic; }
+.masterAuditMore { justify-self: start; border: 1px solid var(--line); border-radius: 6px; background: #ffffff08; color: var(--mint); }
+.masterAuditMore:hover { background: #ffffff12; }
+.masterAuditLoading { display: grid; gap: 5px; }
+.masterAuditLoading progress { width: 100%; max-width: 100%; }
+.masterAuditError {
+  display: grid; gap: 6px; padding: 7px 8px; border: 1px solid #ffae9d66; border-radius: 7px;
+  background: #ffae9d12; color: #ffae9d;
+}
+.masterAuditError p { color: #ffae9d; }
+.masterAuditActions { display: flex; flex-wrap: wrap; gap: 6px; }
+.masterAuditRetry { border: 1px solid #74e8c566; background: #74e8c515; color: var(--mint); border-radius: 6px; }
+.masterAuditRetry:hover { background: #74e8c526; }
+@media (pointer: coarse) {
+  .masterAuditToggle, .masterAuditPanel button { min-height: 44px; }
+}
+
+/* 母版验收宽面板布局：展开时卡片占满整行，面板独立滚动并固定顶部关闭栏。
+   仅作用于资产池卡片内展开后的母版验收；未展开卡片保持原有网格。 */
+.assetGrid article:has(> .masterAudit > .masterAuditPanel) {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 7px;
+  min-inline-size: 0;
+}
+.assetGrid article:has(> .masterAudit > .masterAuditPanel) > .assetArt {
+  inline-size: min(100%, 13rem);
+  max-height: 8rem;
+  aspect-ratio: 16 / 9;
+}
+.assetGrid article:has(> .masterAudit > .masterAuditPanel) > h3,
+.assetGrid article:has(> .masterAudit > .masterAuditPanel) > p,
+.assetGrid article:has(> .masterAudit > .masterAuditPanel) > small,
+.assetGrid article:has(> .masterAudit > .masterAuditPanel) > .assetVoiceTag {
+  grid-column: 1;
+  min-inline-size: 0;
+}
+.assetGrid article:has(> .masterAudit > .masterAuditPanel) > .masterAudit,
+.assetGrid article:has(> .masterAudit > .masterAuditPanel) > .assetCardFooter {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+}
+.assetGrid article:has(> .masterAudit > .masterAuditPanel) > .assetCardFooter {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  padding-top: 0;
+}
+.assetGrid article:has(> .masterAudit > .masterAuditPanel) > .assetCardFooter > button {
+  flex: 0 1 auto;
+  min-inline-size: 6.5rem;
+}
+@media (width >= 720px) {
+  .assetGrid article:has(> .masterAudit > .masterAuditPanel) {
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+    column-gap: 14px;
+  }
+  .assetGrid article:has(> .masterAudit > .masterAuditPanel) > .assetArt {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    inline-size: 100%;
+    max-height: 9rem;
+  }
+  .assetGrid article:has(> .masterAudit > .masterAuditPanel) > h3,
+  .assetGrid article:has(> .masterAudit > .masterAuditPanel) > p,
+  .assetGrid article:has(> .masterAudit > .masterAuditPanel) > small,
+  .assetGrid article:has(> .masterAudit > .masterAuditPanel) > .assetVoiceTag {
+    grid-column: 2;
+  }
+}
+
+.assetGrid article .masterAudit { container-type: inline-size; }
+.assetGrid .masterAuditPanel {
+  display: flex;
+  flex-direction: column;
+  max-height: clamp(320px, calc(100dvh - 220px), 720px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: 0 0 10px;
+  gap: 9px;
+  border-color: var(--line);
+  background: #1b1f25;
+}
+.assetGrid .masterAuditPanel > * { min-inline-size: 0; }
+.assetGrid .masterAuditPanel > :not(.masterAuditHead) { margin-inline: 10px; }
+.assetGrid .masterAuditPanel > .masterAuditHead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 3;
+  align-items: center;
+  margin: 0;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 7px 7px 0 0;
+  background: #1b1f25;
+}
+.assetGrid .masterAuditPanel > :not(.masterAuditHead) { scroll-margin-block-start: 52px; }
+.assetGrid .masterAuditPanel button { white-space: normal; }
+
+/* 宽面板内多列排布检查项，减少长页面高度；窄容器自动回落单列。 */
+.assetGrid .masterAuditPanel .masterAuditFacts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 4px 12px;
+}
+.assetGrid .masterAuditPanel .masterAuditTargets {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+.assetGrid .masterAuditPanel .masterAuditChecks {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: start;
+}
+.assetGrid .masterAuditPanel .masterAuditParts,
+.assetGrid .masterAuditPanel .masterAuditRecordedParts,
+.assetGrid .masterAuditPanel .masterAuditTiersList {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: start;
+}
+.assetGrid .masterAuditPanel .masterAuditReference figure { max-inline-size: 22rem; }
+.assetGrid .masterAuditPanel .masterAuditReference img { max-height: 13rem; }
+
+/* 面／像素比：三个视角与预览图在宽面板内并排，窄容器改为纵向；解除按钮全局 nowrap，防文字重叠。 */
+.assetGrid .masterAuditPanel .projectionPanel {
+  padding: 10px;
+  gap: 10px;
+  background: #14181e;
+}
+.assetGrid .masterAuditPanel .projectionViews {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+.assetGrid .masterAuditPanel .projectionViewTab {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 2px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: 6px 8px !important;
+  white-space: normal;
+  text-align: start;
+  line-height: 1.35;
+}
+.assetGrid .masterAuditPanel .projectionViewTab :is(strong, span) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.assetGrid .masterAuditPanel .projectionViewTab .projectionViewRatio { font-size: .7rem; }
+.assetGrid .masterAuditPanel .projectionPreviewGrid {
+  grid-template-columns: repeat(2, minmax(0, 22rem));
+  justify-content: start;
+  align-items: start;
+  gap: 10px 12px;
+}
+.assetGrid .masterAuditPanel .projectionPreviewGrid figure {
+  min-inline-size: 0;
+  max-inline-size: 22rem;
+}
+.assetGrid .masterAuditPanel .projectionPreviewGrid :is(canvas, img) {
+  width: 100%;
+  height: auto;
+  max-height: 15rem;
+  object-fit: contain;
+}
+.assetGrid .masterAuditPanel .projectionNoRef > div {
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  max-height: 15rem;
+}
+.assetGrid .masterAuditPanel .projectionFacts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 4px 12px;
+}
+@container (max-width: 660px) {
+  .assetGrid .masterAuditPanel .projectionViews { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 560px) {
+  .assetGrid .masterAuditPanel .projectionPreviewGrid { grid-template-columns: minmax(0, 1fr); }
+}

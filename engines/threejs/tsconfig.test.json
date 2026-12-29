@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "three": ["../../apps/web/node_modules/three/build/three.module.js"],
+      "three/addons/*": ["../../apps/web/node_modules/three/examples/jsm/*"]
+    }
+  }
+}

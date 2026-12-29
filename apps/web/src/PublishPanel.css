@@ -1,0 +1,493 @@
+.publishPanel {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+#exportDialog .publishPanel p {
+  margin: 0;
+}
+.publishPanel h2 {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+.publishSectionHead {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.publishSectionHead h2 {
+  margin-right: auto;
+}
+.publishSettings,
+.publishCompose,
+.publishResults {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px 9px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: #15181d;
+}
+.publishStatusBadge,
+.publishTargetBadge,
+.publishTag,
+.publishFlow {
+  padding: 1px 6px;
+  border: 1px solid #4a5562;
+  border-radius: 999px;
+  color: #c6cfd8;
+  background: #121519;
+  font-size: 0.64rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.publishStatusBadge.ok,
+.publishTag {
+  color: #a9f3dc;
+  border-color: #74e8c566;
+  background: #74e8c510;
+}
+.publishStatusBadge.warn,
+.publishTargetBadge.warn {
+  color: #ffd0b8;
+  border-color: #9a654d;
+  background: #3a251c;
+}
+.publishFlow {
+  font-family: var(--mono);
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+#exportDialog .publishPanel .minor {
+  min-height: 30px;
+  padding: 4px 9px;
+  font-size: 0.72rem;
+}
+#exportDialog .publishPanel .primary {
+  min-height: 34px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+}
+.publishSettingsDetails {
+  min-width: 0;
+}
+.publishSettingsDetails summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--note);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  user-select: none;
+}
+.publishSettingsDetails summary:hover {
+  color: var(--ink);
+}
+.publishSettingsBody {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin-top: 6px;
+}
+.publishKeyForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 6px;
+  align-items: end;
+  min-width: 0;
+}
+.publishKeyForm label,
+.publishContentFields label,
+.publishOptionRow label {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  color: var(--note);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+.publishKeyForm input,
+.publishContentFields input,
+.publishContentFields textarea,
+.publishOptionRow select,
+.publishOptionRow input {
+  width: 100%;
+  min-width: 0;
+  min-height: 32px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+}
+.publishContentFields textarea {
+  min-height: 56px;
+  resize: vertical;
+}
+.publishOptionRow input[type="number"] {
+  appearance: textfield;
+}
+.publishHint {
+  margin: 0;
+  color: var(--note);
+  font-size: 0.7rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.publishHint b {
+  color: #d4dde6;
+  font-weight: 600;
+}
+.publishError {
+  margin: 0;
+  color: #ffae9d;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.publishWarn {
+  margin: 0;
+  color: #ffcf8a;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.publishNotice {
+  margin: 0;
+  color: var(--mint);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.publishLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  font-size: 0.72rem;
+}
+.publishLinks a {
+  color: var(--mint);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.publishLinks a:hover {
+  color: #a9f3dc;
+}
+.publishAccountsFieldset,
+.publishOptions {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.publishAccountsFieldset legend,
+.publishOptions legend {
+  padding: 0;
+  color: #e1e7ed;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+.publishPlatformGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+  min-width: 0;
+}
+.publishPlatformGroup {
+  display: grid;
+  gap: 3px;
+  align-content: start;
+  min-width: 0;
+  padding: 5px 6px;
+  border: 1px solid #2c323a;
+  border-radius: 8px;
+  background: #121519;
+}
+.publishPlatformTitle {
+  color: #b9c4cf;
+  font-size: 0.68rem;
+  font-weight: 650;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.publishAccountRow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 1px 0;
+  color: #d4dbe3;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.publishAccountRow.disabled {
+  color: var(--quiet);
+  cursor: not-allowed;
+}
+.publishAccountRow input {
+  width: 14px;
+  height: 14px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  flex: none;
+  accent-color: var(--mint);
+}
+.publishAccountName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.publishTag {
+  margin-left: auto;
+  flex: none;
+  font-size: 0.58rem;
+  padding: 0 5px;
+}
+.publishContentFields {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  gap: 6px;
+  align-items: start;
+  min-width: 0;
+}
+.publishField {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.publishOptionGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 0;
+}
+.publishOptionRow {
+  min-width: 0;
+}
+.publishCheckline {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  color: #d4dbe3;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.publishCheckline input {
+  width: 14px;
+  height: 14px;
+  min-height: 0;
+  margin: 2px 0 0;
+  padding: 0;
+  flex: none;
+  accent-color: var(--mint);
+}
+.publishDestination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid #33453f;
+  border-radius: 8px;
+  background: #162421;
+  color: #d6e2dd;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+.publishDestination ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.publishDestination li {
+  padding: 1px 6px;
+  border: 1px solid #3c5d54;
+  border-radius: 999px;
+  background: #1b322d;
+  overflow-wrap: anywhere;
+}
+#exportDialog .publishPanel .publishSubmit {
+  width: 100%;
+  min-height: 36px;
+}
+.publishResultList {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.publishResultRow {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid #2d333b;
+  border-radius: 8px;
+  background: #121519;
+  font-size: 0.74rem;
+}
+.publishResultRow.status-success {
+  border-color: #35594f;
+}
+.publishResultRow.status-action {
+  border-color: #6d513c;
+}
+.publishResultRow.status-failed {
+  border-color: #6b3f38;
+}
+.publishResultHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.publishResultWho {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #dfe5eb;
+}
+.publishBadge {
+  flex: none;
+  padding: 1px 6px;
+  border: 1px solid #4a5562;
+  border-radius: 999px;
+  color: #c6cfd8;
+  background: #121519;
+  font-size: 0.64rem;
+  font-weight: 650;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.publishBadge.success {
+  color: #a9f3dc;
+  border-color: #74e8c566;
+  background: #74e8c512;
+}
+.publishBadge.submitted,
+.publishBadge.pending {
+  color: #ffe0a8;
+  border-color: #8e6d3d;
+  background: #322817;
+}
+.publishBadge.action {
+  color: #ffd0b8;
+  border-color: #9a654d;
+  background: #3a251c;
+}
+.publishBadge.failed {
+  color: #ffae9d;
+  border-color: #9a5145;
+  background: #3a1f1b;
+}
+.publishBadge.unknown {
+  color: #d9c6ad;
+  border-color: #75604a;
+  background: #2b241d;
+}
+.publishResultMsg {
+  color: #c6cfd8;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.publishResultLink {
+  justify-self: start;
+  color: var(--mint);
+  font-size: 0.72rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.publishResultLink:hover {
+  color: #a9f3dc;
+}
+@media (max-width: 820px) {
+  .publishPlatformGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .publishOptionGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .publishContentFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .publishKeyForm {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .publishKeyForm label {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 480px) {
+  .publishPlatformGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .publishOptionGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+.publishSettingsBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 9px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: #15181d;
+}
+.publishNoAccountCard {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  padding: 10px;
+  border: 1px dashed #3d675b;
+  border-radius: 10px;
+  background: #14201f;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.publishNoAccountCard strong { color: var(--ink); font-size: 0.84rem; }
+.publishNoAccountCard span { color: var(--note); }
+.publishNoAccountCard .primary { min-height: 34px; padding: 5px 14px; }
+.publishFooter {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  gap: 4px;
+  padding: 8px 0 2px;
+  background: linear-gradient(to top, #15181d 82%, #15181df0);
+}
+@media (max-width: 620px) {
+  .publishFooter {
+    position: sticky;
+    bottom: -6px;
+    padding: 8px 0 8px;
+    box-shadow: 0 -8px 16px #0b0e12cc;
+  }
+}

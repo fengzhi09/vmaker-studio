@@ -1,0 +1,58 @@
+/* 三维导演：独立弹窗与列表入口状态，沿用 studio.css 的深色薄荷变量 */
+.directorDialog { width: 940px; }
+.directorDialog header { margin-block-end: 12px; }
+.directorDialog [role=alert] { color: #ffaea3; }
+.directorDialog :is(p, small) { margin: 0; color: var(--note); font-size: .78rem; line-height: 1.55; overflow-wrap: anywhere; }
+.directorDialog [role=status] { color: var(--mint); }
+.directorDialog [role=status]:empty { display: none; }
+.directorTarget strong { color: var(--ink); }
+.directorLayout {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 18px; align-items: start; margin-block-start: 12px;
+}
+.directorDialog form, .directorStage { display: grid; align-content: start; gap: 12px; min-width: 0; }
+.directorDialog fieldset { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.directorDialog fieldset fieldset { gap: 4px; }
+.directorDialog legend { padding: 0; margin-block-end: 2px; color: var(--mint); font-size: .82rem; font-weight: 600; }
+.directorChoices { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.directorChoice { display: inline-flex; align-items: center; gap: 6px; }
+.directorChoice label {
+  display: inline-flex; align-items: center; min-height: 32px; color: var(--ink); font-size: .8125rem; cursor: pointer;
+}
+.directorDialog input[type=radio] { width: auto; margin: 0; padding: 0; accent-color: var(--mint); }
+.directorRange { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 8px; }
+.directorRange label { grid-column: 1; font-size: .76rem; }
+.directorRange output { color: var(--ink); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.directorRange input[type=range] { grid-column: 1 / -1; padding: 0; accent-color: var(--mint); }
+.directorDialog input[type=range]:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.directorField { display: grid; gap: 2px; }
+.directorDialog :is(textarea, select) { font-size: .8125rem; }
+.directorDialog textarea[aria-invalid=true] { border-color: #ffaea3; }
+.directorActions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.directorTabs { display: inline-flex; gap: 2px; }
+.directorTabs button[aria-pressed=true] { color: var(--mint); background: #74e8c519; }
+.directorFrame {
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px;
+  background: radial-gradient(ellipse at 50% 65%, #314749 0, transparent 75%), #10171e;
+}
+.directorFrame :is(img, video) { display: block; width: 100%; height: 100%; object-fit: contain; }
+.directorFrame.empty { display: grid; place-items: center; padding: 12px; text-align: center; color: var(--note); font-size: .83rem; }
+.directorBadge { position: absolute; inset: 6px auto auto 6px; padding: 3px 8px; border-radius: 4px; background: #3a2a12eb; color: #ffcf8a; font-size: .75rem; }
+.directorRendering {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; padding: 12px;
+  text-align: center; background: #151b20eb; color: var(--ink); font-size: .85rem;
+}
+.directorRendering progress { width: min(60%, 220px); accent-color: var(--mint); }
+.directorResults { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.directorResults li { display: grid; gap: 6px; padding: 8px 10px; border: 1px solid var(--edge); border-radius: 8px; background: var(--panel); }
+.directorResults strong { font-size: .8125rem; }
+.directorDialog a.minor { color: #e1e6eb; text-decoration: none; }
+.directorDialog footer { justify-content: space-between; }
+.assetGrid small.directorStatus { color: var(--mint); }
+@media (width < 700px) {
+  .directorDialog { padding: 14px; }
+  .directorDialog :is(textarea, select) { font-size: 1rem; }
+}
+@media (pointer: coarse) {
+  .directorDialog :is(button, select, textarea, a.minor), .directorChoice label { min-block-size: 48px; font-size: 1rem; }
+}

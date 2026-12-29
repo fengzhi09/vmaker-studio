@@ -1,0 +1,462 @@
+#exportDialog {
+  width: 450px;
+  grid-template-columns: minmax(0, 1fr);
+}
+#exportDialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+}
+#exportDialog > header {
+  flex: none;
+  margin-bottom: 0;
+}
+#exportDialog > .exportTabs {
+  flex: none;
+  margin-top: 0;
+}
+#exportDialog .exportRadio {
+  min-height: 26px;
+  line-height: 1.6;
+}
+#exportDialog .exportRadio input {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  margin-top: 2px;
+}
+#exportDialog .exportRadio input:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+#exportDialog .exportWarn {
+  color: #ffcf8a;
+  line-height: 1.6;
+}
+#exportDialog .mixReceipt {
+  border-top: 1px solid var(--edge);
+  padding-top: 8px;
+  color: var(--note);
+  font-size: .8rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+#exportDialog .mixReceipt summary {
+  color: var(--mint);
+  cursor: pointer;
+}
+#exportDialog #renderMovie {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#exportDialog[data-tab="publish"][open] {
+  width: min(900px, calc(100vw - 24px));
+}
+.exportTabs {
+  display: flex;
+  gap: 2px;
+  margin-top: -6px;
+  border-bottom: 1px solid var(--edge);
+}
+.exportTabs [role="tab"] {
+  position: relative;
+  min-height: 34px;
+  padding: 6px 15px;
+  border-radius: 0;
+  color: var(--note);
+  background: transparent;
+  font-weight: 550;
+}
+.exportTabs [role="tab"]:hover {
+  color: var(--ink);
+}
+.exportTabs [role="tab"][aria-selected="true"] {
+  color: var(--mint);
+  background: transparent;
+}
+.exportTabs [role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  border-block-end: 2px solid var(--mint);
+}
+#exportDialog .exportTabPanel {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 2px;
+}
+#exportDialog .exportTabPanel[hidden] {
+  display: none;
+}
+#exportDialog .exportPublishPrompt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border: 1px solid #3d675b;
+  border-radius: 10px;
+  background: #17322e;
+  color: #d9eee7;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+#exportDialog .exportPublishPrompt span {
+  flex: 1 1 170px;
+  min-width: 0;
+}
+#exportDialog .exportPublishPrompt .minor {
+  min-height: 34px;
+  padding: 4px 12px;
+  flex: none;
+}
+.exportQuickPresets {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: var(--note);
+}
+.exportQuickPresets .chip {
+  min-height: 28px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+}
+.exportQuickPresets .chip.active {
+  border-color: var(--mint);
+  color: var(--mint);
+  background: #74e8c518;
+}
+.exportSection {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: #13171c;
+}
+.exportSectionTitle {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+.exportSummary {
+  margin: 0;
+  color: #d8e2e8;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.exportHint {
+  margin: 0;
+  color: var(--note);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+.exportOther {
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: #13171c;
+}
+.exportOtherGrid {
+  display: grid;
+  gap: 6px;
+}
+.exportOtherItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: #171b21;
+}
+.exportOtherText {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.exportOtherText strong {
+  font-size: 0.76rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.exportOtherText small {
+  color: var(--note);
+  font-size: 0.68rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.exportOtherItem button {
+  flex: none;
+  min-height: 32px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+.exportFooter {
+  flex: none;
+  display: grid;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--edge);
+  background: #1e2228;
+}
+.exportFooterActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.exportFooterActions #renderMovie {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 40px;
+}
+.exportFooterActions #cancelRender {
+  flex: none;
+}
+#exportDialog .exportFooter #exportStatus {
+  margin: 0;
+  text-align: left;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--note);
+}
+#exportDialog .exportFooter #exportStatus:empty {
+  display: none;
+}
+.exportError {
+  margin: 0;
+  color: #ffae9d;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.exportResult {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid #3d675b;
+  border-radius: 10px;
+  background: #17322e;
+}
+.exportResultHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+  font-size: 0.78rem;
+  color: #d9eee7;
+}
+#exportDialog .exportResult #download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  font-weight: 650;
+  text-decoration: none;
+}
+#exportDialog .exportResult #download[hidden] {
+  display: none;
+}
+.exportUsageDetails summary {
+  cursor: pointer;
+  color: var(--mint);
+  font-size: 0.76rem;
+}
+#exportDialog .exportResult .exportPublishPrompt {
+  background: #142b27;
+}
+@media (max-width: 520px) {
+  #exportDialog[open] {
+    width: min(100vw - 16px, 450px);
+    padding: 14px;
+    gap: 8px;
+    max-height: calc(100dvh - 24px);
+  }
+  .exportOtherItem {
+    padding: 5px 6px;
+  }
+  .exportOtherItem button {
+    padding-inline: 8px;
+  }
+}
+
+#exportDialog .exportRerender {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #3d675b;
+  border-radius: 10px;
+  background: #13171c;
+}
+#exportDialog .exportRerenderHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 10px;
+}
+#exportDialog .exportRerenderHead span {
+  color: var(--note);
+  font-size: .72rem;
+}
+#exportDialog .exportRerenderScope {
+  margin: 0;
+  color: #d8e2e8;
+  font-size: .76rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#exportDialog .exportRerenderActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+#exportDialog .exportRerenderActions button {
+  min-height: 34px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#exportDialog .exportRerenderActions #rerenderLocal3d {
+  flex: 1 1 210px;
+  min-width: 0;
+}
+#exportDialog .exportRerenderStatus {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+#exportDialog .exportRerenderSummary {
+  margin: 0;
+  color: var(--mint);
+  font-size: .76rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#exportDialog .exportRerenderItems {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#exportDialog .exportRerenderItems li {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 5px 7px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: #171b21;
+  font-size: .72rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#exportDialog .exportRerenderItems li[data-status="done"] strong {
+  color: var(--mint);
+}
+#exportDialog .exportRerenderItems li[data-status="failed"] {
+  border-color: #7a3b35;
+  color: #ffae9d;
+}
+#exportDialog .exportRerenderItemHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+#exportDialog .exportRerenderItemHead span {
+  color: var(--note);
+  flex: none;
+}
+#exportDialog .exportRerenderItems progress {
+  width: 100%;
+  height: 8px;
+}
+#exportDialog .exportRerenderRangeEntry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+#exportDialog #rerenderRangeToggle {
+  max-width: 100%;
+  min-height: 30px;
+  padding: 2px 10px;
+  font-size: .74rem;
+  color: var(--mint);
+  background: transparent;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#exportDialog #rerenderRangeToggle[aria-expanded="true"] {
+  border-color: #3d675b;
+  background: #17322e;
+}
+#exportDialog .exportRerenderRange {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: #171b21;
+}
+#exportDialog .exportRerenderRange label {
+  color: #d8e2e8;
+  font-size: .74rem;
+  font-weight: 550;
+}
+#exportDialog #rerenderShotRange {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 34px;
+  padding: 6px 8px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: #101418;
+  color: var(--ink);
+  font: inherit;
+  font-size: .8rem;
+}
+#exportDialog #rerenderShotRange[aria-invalid="true"] {
+  border-color: #a25a4f;
+}
+#exportDialog #rerenderShotRange:disabled {
+  opacity: .6;
+}
+#exportDialog .exportRerenderRange small {
+  color: var(--note);
+  font-size: .68rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+#exportDialog .exportRerenderRange .exportRerenderRangeError {
+  margin: 0;
+  font-size: .72rem;
+  overflow-wrap: anywhere;
+}

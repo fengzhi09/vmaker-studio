@@ -1,0 +1,102 @@
+.usageDialog {
+  width: 960px;
+  font-variant-numeric: tabular-nums;
+  container: usage / inline-size;
+  overflow-wrap: anywhere;
+}
+.usageDialog header {
+  position: sticky;
+  inset-block-start: -22px;
+  z-index: 3;
+  margin: -22px -22px 0;
+  padding: 16px 22px;
+  background: #1e2228;
+  border-bottom: 1px solid var(--line);
+}
+.usageDialog header h1 { margin-inline-end: auto; }
+.usageDialog .minor { min-block-size: 32px; padding: 5px 12px; }
+.usageDialog p { margin: 4px 0 0; line-height: 1.55; font-size: .8rem; }
+.usageDialog > p { margin-block-start: 16px; }
+.usageDialog [role=alert], .usageDialog .usageWarn { color: #ffd18f; }
+.usageHeading {
+  display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap;
+  justify-content: space-between; margin-block: 16px 9px;
+}
+.usageHeading p { margin: 0; }
+.usageHeading [role=group], .usageSwitch { display: flex; border-radius: 7px; padding: 2px; background: var(--body); }
+.usageHeading button, .usageSwitch button { min-height: 28px; padding: 3px 8px; font-size: .78rem; }
+.usageHeading button[aria-pressed=true], .usageSwitch button[aria-pressed=true] { background: var(--deep); color: var(--mint); }
+.usageStats {
+  display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 1px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--line); overflow: hidden;
+  margin: 10px 0;
+}
+.usageStats > div { background: var(--panel); padding: 12px 14px; }
+.usageStats dt { color: var(--note); font-size: .8rem; }
+.usageStats dd { margin: 2px 0 0; font-size: 1.27rem; font-weight: 600; }
+.usageStats > div:nth-child(4) { background: #17322e; color: var(--mint); }
+.usageUnknown { color: var(--note); font-size: .84rem; font-weight: normal; }
+.usageDialog small, .usageDialog time {
+  display: block; color: var(--note); font-size: .76rem; font-weight: normal;
+}
+.usageScroll {
+  max-block-size: min(440px,58dvh); overflow: auto;
+  border: 1px solid var(--line); border-radius: 9px; background: var(--panel);
+}
+.usageDialog table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .82rem; }
+.usageDialog :is(th,td) { text-align: end; padding: 9px 12px; white-space: nowrap; }
+.usageDialog th { font-weight: 500; }
+.usageDialog thead { position: sticky; inset-block-start: 0; z-index: 2; }
+.usageDialog thead th { background: #272c33; color: #c2c9d2; font-size: .78rem; }
+.usageDialog th:first-child { text-align: start; }
+.usageDialog tbody th {
+  position: sticky; inset-inline-start: 0; white-space: normal; min-width: 10rem;
+  background: var(--panel); max-width: 18rem;
+}
+.usageDialog tbody tr + tr > * { border-block-start: 1px solid var(--edge); }
+.usageDialog .usageFoot { padding-block-start: 12px; border-block-start: 1px solid var(--line); }
+@container usage (inline-size < 47rem) {
+  .usageStats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .usageStats > div { padding: 9px 10px; }
+  .usageStats > div:nth-child(4) { grid-column: 1 / -1; grid-row: 1; }
+  .usageDialog :is(table,tbody,tr,th,td) { display: block; }
+  .usageDialog thead { display: none; }
+  .usageDialog tbody th {
+    inset-block-start: 0; z-index: 1; width: 100%; max-width: none;
+    background: #272c33; font-weight: 600; padding: 8px 10px;
+  }
+  .usageDialog td {
+    display: grid; grid-template-columns: 1fr minmax(0,1fr); gap: 1px 6px;
+    white-space: normal; padding: 6px 10px;
+  }
+  .usageDialog td small { grid-column: 2; }
+  .usageDialog td::before { content: attr(data-label); text-align: start; color: var(--note); }
+  .usageDialog tbody tr + tr td { border-block-start: none; }
+}
+@media (width < 550px) {
+  .usageDialog { padding: 14px; max-width: calc(100% - 16px); }
+  .usageDialog header { inset-block-start: -14px; margin: -14px -14px 0; padding: 12px 14px; gap: 8px; }
+  .usageDialog header h1 { font-size: .9rem; }
+}
+@media (860px < width < 1180px) {
+  .topbar { grid-template-columns: minmax(0,1fr) auto auto; }
+  .topbar .brand b, .topbar .project .divider { display: none; }
+}
+@media (width < 1180px) {
+  .topbar nav button { padding-inline: 7px; }
+}
+@media (width < 1080px) {
+  .topbar nav button svg { display: none; }
+}
+@media (width < 470px) {
+  .topbar nav button { font-size: .77rem; padding-inline: 3px; }
+}
+@media (pointer: coarse) {
+  .usageDialog button { min-height: 44px; }
+}
+.usageSummaryWrap { container: usage / inline-size; min-inline-size: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.usageDialog > .usageSummaryWrap { margin-block-start: 14px; }
+#exportDialog:has(.usageSummaryWrap) { width: 570px; }
+#exportDialog .usageSummaryWrap p { margin-block: 4px 0; }
+.usageSummaryWrap [role=alert] { color: #ffd18f; }
+.usageSwitch { width: fit-content; max-width: 100%; flex-wrap: wrap; }

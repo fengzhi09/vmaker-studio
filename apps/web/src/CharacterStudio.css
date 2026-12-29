@@ -1,0 +1,107 @@
+.characterStudio[open], .sheetView[open] {
+  width: min(1000px, calc(100% - 32px)); height: min(790px, calc(100dvh - 32px));
+  display: flex; flex-direction: column; padding: 0; background: var(--panel); overflow: hidden;
+}
+.characterStudio > header, .sheetView > header {
+  flex: none; padding: 14px 20px; border-bottom: 1px solid var(--line); margin: 0;
+}
+.characterStudio > footer {
+  flex: none; align-items: center; border-top: 1px solid var(--line); padding: 12px 20px; margin: 0;
+}
+.characterStudio .partColumns {
+  flex: 1; min-block-size: 0; min-inline-size: 0; margin: 0; padding: 0; border: 0;
+  display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+}
+.partsPreview, .partEditor, .partFields {
+  min-block-size: 0; min-inline-size: 0; display: flex; flex-direction: column; gap: 12px;
+}
+.partsPreview, .partFields {padding: 16px 20px; overflow: auto; overscroll-behavior: contain}
+.partEditor {gap: 0; border-inline-start: 1px solid var(--line)}
+.partEditor .partFields {flex: 1}
+.partFields > * {flex: none}
+.characterStudio :is(p,small), .partFeedback {
+  font-size: .8rem; color: var(--note); line-height: 1.6; margin: 0; overflow-wrap: anywhere;
+}
+.characterStudio :is(.partWarn,[role="alert"]) {color: #ffb79b}
+.characterStudio .partLine {display: flex; align-items: center; gap: 8px; flex-wrap: wrap}
+.characterStudio .partLine label {flex: 1}
+.characterStudio .partLine strong, .partFeedback {flex: 1; min-width: 0; overflow-wrap: anywhere}
+.characterStudio .partPair {display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px 16px}
+.characterStudio label {gap: 4px; min-inline-size: 0; font-variant-numeric: tabular-nums}
+.characterStudio :is(input,select,textarea) {font-size: .82rem; padding: 7px 9px}
+.characterStudio :is(input[type=range],progress) {accent-color: var(--mint); padding: 0; margin: 0; min-block-size: 1.5rem}
+.characterStudio progress {max-width: 6rem}
+.characterStudio input[type=file] {font-size: .75rem; padding: 5px}
+.characterStudio input::file-selector-button {
+  font: inherit; background: var(--raised); color: var(--ink); cursor: pointer; border-radius: 4px;
+  border: 1px solid var(--line); padding: 4px 9px; margin-right: 8px;
+}
+.characterStudio .partLine label:has(input[type=color]) {flex: none}
+.characterStudio input[type=color] {width: 46px; height: 36px; padding: 3px}
+.partFigures {display: flex; flex: 1 0 185px; min-height: 0; gap: 3px; border-radius: 9px; overflow: hidden}
+.partFigure {position: relative; flex: 1; min-width: 0; background: #f1f2f3}
+.partFigure canvas {position: absolute; inset: 0; height: 100%; width: 100%; object-fit: contain}
+.partFigure span {
+  position: absolute; inset: 10px auto auto 10px; color: white; background: #17242aca; font-size: .76rem;
+  padding: 3px 8px; border-radius: 5px; white-space: normal; overflow-wrap: anywhere; max-width: calc(100% - 20px);
+}
+.partFigure progress {position: absolute; inset: 45% auto auto 36%}
+.partFigures + .partLine, .characterStudio .partBoard, .partFields .partLine {align-items: flex-end}
+.characterStudio :is(.partBoard,.partStudy) {border-top: 1px solid var(--line); padding-top: 10px}
+.partBoard button, .partStudy button {flex: 1}
+.partStudy button:first-child:enabled {color: var(--mint)}
+.characterStudio .partStudyConfirm p {margin-top: 12px}
+.characterStudio .partStudyConfirm h1 + p {color: var(--ink)}
+.partTabs {flex: none; display: flex; padding: 12px 18px 0; border-bottom: 1px solid var(--line)}
+.partTabs button {flex: 1; font-size: .875rem; padding-bottom: 10px; border-radius: 0}
+.partTabs [aria-pressed=true], .partsPreview [aria-pressed=true] {color: var(--mint); border-bottom: 2px solid}
+.partSave {flex: none; border-top: 1px solid var(--edge); padding: 10px 16px}
+.partSave button:first-child {color: var(--mint)}
+.partSave button:last-child {margin-left: auto; color: var(--note)}
+.partFields .partFabric, .partSheets button {
+  padding: 2px; min-width: 0; height: auto; color: var(--note); cursor: zoom-in;
+  overflow: hidden; border: 1px solid var(--line);
+}
+.partFabric img {width: 48px; height: 48px; object-fit: cover; border-radius: 4px}
+.partSheets {display: flex; gap: 6px}
+.partSheets button {flex: 1; flex-direction: column; padding: 6px; gap: 4px}
+.partSheets img {width: 100%; aspect-ratio: 20 / 13; object-fit: contain}
+.partPhase {
+  display: grid; gap: 8px; min-width: 0; margin: 0; padding: 7px 10px 10px;
+  border-radius: 9px; border: 1px solid var(--line); background: #14171a;
+}
+.partPhase legend {font-size: .8rem; color: var(--mint); padding-inline: 4px}
+.partPhase .phaseTools {gap: 2px}
+.phaseTools button {min-width: 30px; padding: 4px}
+.sheetView[open] {width: 94vw; height: 94dvh}
+.sheetView header {flex-wrap: wrap}
+.sheetView h1 {flex: 1; overflow-wrap: anywhere}
+.sheetView > div {flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain}
+.sheetView img {display: block; width: 100%; height: 100%; object-fit: contain}
+.sheetView img.sheetLarge {width: auto; height: auto}
+.sheetRetry {display: grid; min-height: 100%; place-content: center; justify-items: center; gap: 12px; padding: 16px}
+@media (width <= 775px), (height <= 530px) {
+  .characterStudio[open] {height: auto; overflow: auto}
+  .characterStudio .partColumns {display: block; flex: none}
+  .characterStudio .partEditor {border: none}
+  .partTabs {border-top: 1px solid var(--line)}
+  .partsPreview {gap: 8px}
+  .partFigures {flex-basis: clamp(170px, 26dvh, 320px)}
+  .characterStudio > footer {position: sticky; bottom: 0; background: var(--panel)}
+}
+@media (width <= 520px) {
+  .characterStudio[open], .sheetView[open] {width: calc(100% - 10px); max-width: none; max-height: calc(100dvh - 10px)}
+  .partsPreview, .partFields, .partSave, .characterStudio > footer, .characterStudio > header, .sheetView > header {padding: 10px}
+  .characterStudio .partLine {gap: 6px}
+  .characterStudio .partPair {gap: 6px}
+  .characterStudio .partLine .minor, .characterStudio > footer button, .sheetView .minor {padding-inline: 7px}
+  .characterStudio .partLine label {flex-basis: 5rem}
+  .characterStudio .partLine label:has(input[type=color]) {flex-basis: 38px}
+  .characterStudio input[type=color] {width: 38px}
+  .characterStudio :is(input,select,textarea) {font-size: 1rem; padding-inline: 4px}
+  .partFeedback {min-width: 100%}
+}
+@media (pointer: coarse) {
+  .characterStudio :is(button,select,input) {min-height: 44px}
+}
+.partLegend {position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%)}

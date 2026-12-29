@@ -1,0 +1,138 @@
+--- a/xiaohongshu/login.go
++++ b/xiaohongshu/login.go
+@@ -3,6 +3,7 @@
+ import (
+ 	"context"
+ 	"encoding/json"
++	"strings"
+ 	"time"
+ 
+ 	"github.com/go-rod/rod"
+@@ -18,9 +19,11 @@
+ }
+ 
+ func (a *LoginAction) CheckLoginStatus(ctx context.Context) (bool, error) {
+-	// 加超时保护：只是查登录态的快速检查，不应无限挂（登录扫码的等待在 Login/WaitForLogin 里）
+-	pp := a.page.Context(ctx).Timeout(30 * time.Second)
+-	pp.MustNavigate("https://www.xiaohongshu.com/explore").MustWaitLoad()
++	// 页面加载阶段限时 30 秒，登录态检查和后续扫码等待使用调用方 context
++	pp := a.page.Context(ctx)
++	if err := navigateAndWaitLoad(pp, "https://www.xiaohongshu.com/explore"); err != nil {
++		return false, errors.Wrap(err, "navigate explore page failed")
++	}
+ 
+ 	time.Sleep(1 * time.Second)
+ 
+@@ -36,6 +39,44 @@
+ 	return true, nil
+ }
+ 
++// navigateAndWaitLoad 用正常错误处理完成导航并等待页面加载。
++// 页面重定向会替换 JS 执行上下文并让 Navigate/WaitLoad 返回“目标已导航或关闭”，
++// 这时继续等待最终页面加载完成；其他加载或网络错误保持失败。
++func navigateAndWaitLoad(page *rod.Page, url string) error {
++	// 只给页面加载阶段 30 秒超时；派生 context 在返回前释放，不把超时带给后续扫码和登录判断。
++	loadCtx, cancel := context.WithTimeout(page.GetContext(), 30*time.Second)
++	defer cancel()
++	pp := page.Context(loadCtx)
++
++	if err := pp.Navigate(url); err != nil && !isNavigationInterrupted(err) {
++		return err
++	}
++
++	for {
++		err := pp.WaitLoad()
++		if err == nil {
++			return nil
++		}
++		if !isNavigationInterrupted(err) {
++			return err
++		}
++		select {
++		case <-loadCtx.Done():
++			return loadCtx.Err()
++		case <-time.After(100 * time.Millisecond):
++		}
++	}
++}
++
++func isNavigationInterrupted(err error) bool {
++	if err == nil {
++		return false
++	}
++	msg := err.Error()
++	return strings.Contains(msg, "Inspected target navigated or closed") ||
++		strings.Contains(msg, "Execution context was destroyed")
++}
++
+ // CurrentUser 当前登录用户的基础信息。
+ type CurrentUser struct {
+ 	Nickname string `json:"nickname"`
+@@ -74,7 +115,9 @@
+ 	pp := a.page.Context(ctx)
+ 
+ 	// 导航到小红书首页，这会触发二维码弹窗
+-	pp.MustNavigate("https://www.xiaohongshu.com/explore").MustWaitLoad()
++	if err := navigateAndWaitLoad(pp, "https://www.xiaohongshu.com/explore"); err != nil {
++		return errors.Wrap(err, "navigate explore page failed")
++	}
+ 
+ 	// 等待一小段时间让页面完全加载
+ 	time.Sleep(2 * time.Second)
+@@ -92,11 +135,31 @@
+ 	return nil
+ }
+ 
++var ErrNetworkRestricted = errors.New("XHS_NETWORK_RESTRICTED_300012")
++
++// isNetworkRestricted 只在当前页面可见文本同时包含安全限制提示和错误码 300012 时返回 true。
++func isNetworkRestricted(page *rod.Page) bool {
++	checkPage := page.Timeout(2 * time.Second)
++	defer checkPage.CancelTimeout()
++
++	res, err := checkPage.Eval(`() => document.body ? document.body.innerText : ""`)
++	if err != nil {
++		return false
++	}
++	return isNetworkRestrictedText(res.Value.Str())
++}
++
++func isNetworkRestrictedText(text string) bool {
++	return strings.Contains(text, "安全限制") && strings.Contains(text, "300012")
++}
++
+ func (a *LoginAction) FetchQrcodeImage(ctx context.Context) (string, bool, error) {
+ 	pp := a.page.Context(ctx)
+ 
+ 	// 导航到小红书首页，这会触发二维码弹窗
+-	pp.MustNavigate("https://www.xiaohongshu.com/explore").MustWaitLoad()
++	if err := navigateAndWaitLoad(pp, "https://www.xiaohongshu.com/explore"); err != nil {
++		return "", false, errors.Wrap(err, "navigate explore page failed")
++	}
+ 
+ 	// 等待一小段时间让页面完全加载
+ 	time.Sleep(2 * time.Second)
+@@ -106,8 +169,22 @@
+ 		return "", true, nil
+ 	}
+ 
++	// 页面显示安全限制提示时立即停止取码
++	if isNetworkRestricted(pp) {
++		return "", false, ErrNetworkRestricted
++	}
++
++	// 有时限等待二维码元素，避免 MustElement 无限等待或 panic
++	qrcode, err := pp.Timeout(7 * time.Second).Element(".login-container .qrcode-img")
++	if err != nil {
++		if isNetworkRestricted(pp) {
++			return "", false, ErrNetworkRestricted
++		}
++		return "", false, errors.New("qrcode element not found within timeout")
++	}
++
+ 	// 获取二维码图片
+-	src, err := pp.MustElement(".login-container .qrcode-img").Attribute("src")
++	src, err := qrcode.Attribute("src")
+ 	if err != nil {
+ 		return "", false, errors.Wrap(err, "get qrcode src failed")
+ 	}

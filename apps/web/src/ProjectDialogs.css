@@ -1,0 +1,35 @@
+/* 新建视频弹窗 · ADR-006 精细度门槛与完成后导出有声 MP4 选项 */
+#pasteDialog .cm-detailThresholds {
+  margin: 2px 0 0;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--note);
+  overflow-wrap: anywhere;
+}
+
+#pasteDialog .cm-detailThresholdsAll {
+  margin: 0;
+  font-size: 0.7rem;
+  line-height: 1.45;
+  color: var(--note);
+  opacity: 0.86;
+  overflow-wrap: anywhere;
+}
+
+#pasteDialog .cm-autoExport {
+  margin: 2px 0 6px;
+  padding: 6px 8px;
+  border: 1px solid #ffffff1a;
+  border-radius: 8px;
+  background: #ffffff03;
+  box-sizing: border-box;
+}
+
+#pasteDialog .cm-autoExport span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  #pasteDialog .cm-autoExport { padding: 6px; }
+}

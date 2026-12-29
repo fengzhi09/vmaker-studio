@@ -1,0 +1,317 @@
+.platformSettings {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  color: #e6ebf0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+.platformSettings *,
+.platformSettings *::before,
+.platformSettings *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.platformSettings p {
+  margin: 0;
+}
+.platformSettings h2,
+.platformSettings h3 {
+  margin: 0;
+  color: #e6ebf0;
+  font-weight: 650;
+}
+.platformSettings h2 {
+  font-size: 0.86rem;
+}
+.platformSettings h3 {
+  font-size: 0.78rem;
+}
+.platformToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.platformToolbar h2 {
+  margin-right: auto;
+}
+.platformIntro {
+  color: #96a2af;
+  font-size: 0.7rem;
+  line-height: 1.45;
+}
+.platformStatusBadge,
+.platformBadge {
+  max-width: 100%;
+  padding: 1px 6px;
+  border: 1px solid #4a5562;
+  border-radius: 999px;
+  background: #121519;
+  color: #c6cfd8;
+  font-size: 0.64rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.platformStatusBadge.ok,
+.platformBadge.ok {
+  border-color: #74e8c566;
+  background: #74e8c510;
+  color: #a9f3dc;
+}
+.platformStatusBadge.warn,
+.platformBadge.warn {
+  border-color: #9a654d;
+  background: #3a251c;
+  color: #ffd0b8;
+}
+.platformBadge.pending {
+  border-color: #8e6d3d;
+  background: #322817;
+  color: #ffe0a8;
+}
+.platformSettings .minor {
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 0.72rem;
+}
+.platformError,
+.platformWarn,
+.platformNotice {
+  font-size: 0.72rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.platformError {
+  color: #ffb8a6;
+}
+.platformWarn {
+  color: #ffd0b8;
+}
+.platformNotice {
+  color: #a9f3dc;
+}
+.platformHint,
+.platformMeta,
+.platformEmpty {
+  color: #96a2af;
+  font-size: 0.68rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.platformKey,
+.platformAuth {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #343b45;
+  border-radius: 10px;
+  background: #181b20;
+}
+.platformAuth {
+  border-color: #74e8c566;
+  background: #14181d;
+}
+.platformKeyHead,
+.platformAuthHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.platformKeyHead h3,
+.platformAuthHead h3 {
+  margin-right: auto;
+}
+.platformKeyForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: end;
+  gap: 6px;
+  min-width: 0;
+}
+.platformKeyForm label {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  color: #96a2af;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+.platformKeyForm input {
+  width: 100%;
+  min-width: 0;
+  min-height: 32px;
+  padding: 5px 8px;
+  border: 1px solid #3d4753;
+  border-radius: 6px;
+  background: #111419;
+  color: #e6ebf0;
+  font: inherit;
+  font-size: 0.78rem;
+}
+.platformKeyForm input:focus-visible,
+.platformSettings .minor:focus-visible,
+.platformAuthLink:focus-visible,
+.platformLinks a:focus-visible {
+  outline: 2px solid #74e8c5;
+  outline-offset: 2px;
+}
+.platformLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  min-width: 0;
+}
+.platformLinks a {
+  color: #a9f3dc;
+  font-size: 0.7rem;
+  overflow-wrap: anywhere;
+}
+.platformGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+.platformCard {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid #343b45;
+  border-radius: 10px;
+  background: #181b20;
+}
+.platformCard.connected {
+  border-color: #74e8c544;
+}
+.platformCard.active {
+  border-color: #74e8c5aa;
+}
+.platformCardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.platformCardHead h3 {
+  margin-right: auto;
+}
+.platformAccounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+.platformAccounts li {
+  max-width: 100%;
+  padding: 1px 6px;
+  border: 1px solid #35404b;
+  border-radius: 999px;
+  background: #121519;
+  color: #dce4ec;
+  font-size: 0.68rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.platformAuthBody {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 8px 12px;
+  min-width: 0;
+}
+.platformAuthQr {
+  display: block;
+  width: 160px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 6px;
+  border-radius: 8px;
+  background: #ffffff;
+  object-fit: contain;
+}
+.platformAuthInfo {
+  display: grid;
+  gap: 5px;
+  justify-items: start;
+  min-width: 0;
+}
+.platformAuthInfo > p {
+  overflow-wrap: anywhere;
+}
+.platformAuthInstruction {
+  color: #ffe0a8;
+}
+.platformAuthLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 34px;
+  padding: 5px 13px;
+  border-radius: 7px;
+  background: #74e8c5;
+  color: #0c2821;
+  font-size: 0.76rem;
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.platformAuthLink:hover {
+  background: #9af5d9;
+  color: #071e19;
+}
+@media (max-width: 640px) {
+  .platformGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .platformAuthBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .platformAuthQr {
+    margin: 0 auto;
+  }
+}
+@media (max-width: 560px) {
+  .platformKeyForm {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .platformKeyForm label {
+    grid-column: 1 / -1;
+  }
+}
+
+.platformBackBar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.platformKeyDetails {
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid #343b45;
+  border-radius: 10px;
+  background: #181b20;
+}
+.platformKeyDetails > summary {
+  cursor: pointer;
+  color: #a9f3dc;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  user-select: none;
+}
+.platformKeyDetails[open] > summary { margin-bottom: 6px; }

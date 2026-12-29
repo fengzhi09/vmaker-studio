@@ -1,0 +1,92 @@
+#soundTools {min-height:29px;padding:3px 9px;color:var(--mint);background:#203832;border-color:#39594f}
+#soundTools:hover {background:#2a4840}
+#soundTools svg {color:inherit}
+#soundDialog {width:840px;white-space:normal}
+#soundDialog :is(h1,h2) {color:var(--ink)}
+#soundDialog header small {margin-right:auto;font-variant-numeric:tabular-nums}
+#soundDialog small {color:var(--note);font-size:.77rem}
+#soundDialog p {margin:0;font-size:.79rem}
+#soundDialog .soundGrid {display:grid;grid-template-columns:minmax(0, 2fr) minmax(0, 3fr);gap:20px}
+#soundDialog .soundSource {border-right:1px solid var(--line);padding-right:20px}
+#soundDialog :is(.soundContent,.soundSource,form,fieldset) {display:grid;gap:12px;align-content:start;min-width:0}
+#soundDialog :is(.soundSource,.soundSource form) {gap:9px}
+#soundDialog .soundSource :is(input[type=text],select,textarea) {padding:6px 9px}
+#soundDialog .soundSource :is([aria-invalid=true],:user-invalid) {border-color:#ffb5a6}
+#soundDialog .soundSource > label {border-top:1px solid var(--line);padding-top:10px}
+#soundDialog fieldset {border:0;margin:0;padding:0;gap:7px}
+#soundDialog legend {font-size:.78rem;color:var(--note)}
+#soundDialog input[type=file] {padding:5px;font-size:.77rem}
+#soundDialog input::file-selector-button {border:none;background:var(--line);color:var(--ink);padding:5px 10px;cursor:pointer;border-radius:4px}
+#soundDialog input:focus-visible,#soundDialog select:focus-visible,#soundDialog textarea:focus-visible {outline:2px solid var(--mint);outline-offset:1px}
+#soundDialog label,#soundDialog select {min-width:0}
+#soundDialog label {gap:4px}
+#soundDialog .soundRow {display:flex;align-items:center;gap:5px 12px;flex-wrap:wrap;justify-content:space-between}
+#soundDialog fieldset .soundRow {justify-content:start;gap:20px}
+#soundDialog .soundRow label {display:flex;align-items:center;min-height:32px;gap:6px;cursor:pointer;color:var(--ink)}
+#soundDialog .soundRow input {width:16px;height:16px;margin:0;accent-color:var(--mint)}
+#soundDialog .soundRow button {color:var(--mint);padding:3px 4px;font-size:.78rem}
+#soundDialog #soundDownload {color:var(--mint);font-size:.81rem;display:inline-flex;align-items:center;min-height:32px;text-underline-offset:3px}
+#soundDialog .soundEmpty {border:1px dashed var(--line);border-radius:8px;padding:35px 20px;text-align:center}
+#soundDialog [role=status] {font-size:.8rem;color:#ffb5a6;overflow-wrap:anywhere}
+#soundDialog [role=status]:empty {display:none}
+#soundDialog audio {width:100%;min-width:0;height:40px}
+#soundDialog .soundParams {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#soundDialog .soundParams input {padding:7px 9px;font-variant-numeric:tabular-nums}
+#soundDialog .soundRemove {color:#ffb5a6;margin-right:auto}
+#soundDialog footer {margin-top:2px}
+@media (max-width:780px) {
+  #soundDialog {padding:15px}
+  #soundDialog .soundGrid {grid-template-columns:minmax(0,1fr)}
+  #soundDialog .soundSource {padding:0 0 15px;border:0;border-bottom:1px solid var(--line)}
+  #soundDialog .soundParams {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #soundDialog header {flex-wrap:wrap}
+  #soundTools svg {display:none}
+}
+@media (pointer:coarse) {
+  #soundDialog :is(button,.soundRow label,#soundDownload,input[type=text],select) {min-height:48px}
+  #soundDialog :is(input,select,textarea) {font-size:1rem}
+}
+
+#soundDialog .soundMusicMeta {display:grid;gap:5px;padding:8px 10px;border:1px solid var(--edge);border-radius:8px;background:#181b20;min-width:0}
+#soundDialog .soundMusicMeta small {overflow-wrap:anywhere}
+#soundDialog .soundMusicMeta .soundTemp {color:#ffd18f}
+#soundDialog .soundMetaActions {display:flex;flex-wrap:wrap;gap:6px}
+#soundDialog .soundMetaActions .minor {min-height:28px;padding:3px 9px;font-size:.76rem;color:var(--mint)}
+#soundDialog .musicSettingsPane {min-width:0}
+#soundDialog .soundLibPane {min-width:0;max-height:66vh;overflow:auto}
+#soundDialog .soundLibSaved {color:var(--mint);font-size:.78rem}
+/* 声音来源分栏、窄屏底部操作常驻、待添加高级项折叠 */
+#soundDialog[open] {display:flex;flex-direction:column;max-height:calc(100dvh - 24px);overflow:hidden}
+#soundDialog > header,#soundDialog .soundModes,#soundDialog .soundPanelError {flex:none}
+#soundDialog [hidden] {display:none!important}
+#soundDialog .soundModes {display:flex;gap:6px;padding:2px 0 4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#soundDialog .soundModes button {min-height:32px;padding:4px 12px;border-radius:8px 8px 0 0;background:transparent;color:var(--note);border:1px solid transparent;border-bottom:0}
+#soundDialog .soundModes button[aria-selected=true] {color:var(--mint);background:#203832;border-color:var(--edge);font-weight:600}
+#soundDialog .soundGrid {flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start}
+#soundDialog .soundLibPane {flex:1 1 auto;min-height:0;overflow:auto;max-height:none}
+#soundDialog .soundLibHint {margin:0 0 10px;color:var(--note);font-size:.78rem}
+#soundDialog .soundPanelError {margin:0;color:#ffb5a6;font-size:.8rem}
+#soundDialog .soundEdit {min-height:0}
+#soundDialog .soundEdit footer {position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:10px 0 2px;background:linear-gradient(transparent,var(--panel) 32%)}
+#soundDialog .soundEdit footer .soundRemove {margin-right:auto}
+#soundDialog .soundPendingNote {margin:0;padding:7px 9px;border-radius:8px;background:#ffffff08;border:1px solid var(--edge);color:var(--ink);font-size:.8rem}
+#soundDialog .soundAdvanced {border:1px solid var(--edge);border-radius:8px;padding:6px 9px;background:#ffffff04;display:grid;gap:8px;min-width:0}
+#soundDialog .soundAdvanced > summary {cursor:pointer;color:var(--mint);font-size:.8rem;font-weight:600;min-height:28px;display:flex;align-items:center}
+#soundDialog .soundAdvanced:not([open]) > :not(summary) {display:none}
+#soundDialog .soundAdvanced[open] {padding-bottom:10px}
+#soundDialog .soundRow label {min-height:28px}
+#soundLibraryQuick {min-height:29px;padding:3px 9px;color:var(--mint);background:#203832;border-color:#39594f}
+#soundLibraryQuick:hover {background:#2a4840}
+@media (max-width:780px) {
+  #soundDialog[open] {max-height:calc(100dvh - 12px);padding:12px}
+  #soundDialog .soundGrid {gap:10px}
+  #soundDialog .soundContent {min-height:0}
+  #soundDialog .soundEdit footer {justify-content:stretch}
+  #soundDialog .soundEdit footer .primary {flex:1 1 100%;min-height:44px}
+  #soundDialog .soundEdit footer > button:not(.primary) {flex:0 1 auto}
+  #soundLibraryQuick {min-height:40px}
+}
+
+@media (max-width:780px) {
+  #soundDialog .soundMetaActions .minor {min-height:40px}
+}

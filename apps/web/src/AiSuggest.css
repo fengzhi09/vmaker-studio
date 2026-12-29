@@ -1,0 +1,162 @@
+/* “问 AI”助手局部样式，与 Inspector 既有卡片风格保持一致 */
+.inspector .aiLog {
+  display: grid;
+  gap: 8px;
+}
+
+.inspector .aiHint {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px dashed rgba(148, 163, 184, 0.32);
+  border-radius: 8px;
+  color: var(--note);
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+.inspector .aiHintTitle {
+  color: #cbd3dc;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.inspector .aiHint p {
+  margin: 0;
+}
+
+.inspector .aiStatus {
+  color: var(--note);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.inspector .aiCard {
+  margin-top: 7px;
+  padding: 8px 10px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+}
+
+.inspector .aiMeta {
+  color: var(--note);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.inspector .aiRows {
+  display: grid;
+  gap: 4px;
+}
+
+.inspector .aiRow {
+  display: grid;
+  grid-template-columns: 2.6em minmax(0, 1fr);
+  gap: 6px;
+  font-size: 0.77rem;
+  line-height: 1.45;
+}
+
+.inspector .aiRowLabel {
+  color: var(--note);
+}
+
+.inspector .aiRowVal {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #e2e8f0;
+}
+
+.inspector .aiOld {
+  color: var(--note);
+  text-decoration: line-through;
+  text-decoration-color: rgba(254, 154, 144, 0.55);
+  margin-right: 5px;
+}
+
+.inspector .aiArrow {
+  color: var(--note);
+  margin-right: 5px;
+}
+
+.inspector .aiPrompt {
+  display: grid;
+  gap: 6px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.25);
+  padding-top: 7px;
+}
+
+.inspector .aiPromptHead {
+  color: var(--note);
+  font-size: 0.72rem;
+}
+
+.inspector .aiPromptText {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #e2e8f0;
+  background: rgba(15, 23, 42, 0.35);
+  border-radius: 6px;
+  padding: 6px 8px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.inspector .aiImgBtn,
+.inspector .askAi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  min-height: 29px;
+  padding: 4px 9px;
+  white-space: nowrap;
+}
+
+.inspector .aiImgBtn {
+  justify-self: start;
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+
+.inspector .askAi {
+  margin-left: auto;
+  flex: none;
+}
+
+.inspector .aiCard .suggestionActions {
+  margin-top: 0;
+}
+
+.inspector .aiCard .suggestionActions button[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.inspector .aiImgStatus {
+  color: var(--note);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.inspector .aiImgStatus.failed {
+  color: #fe9a90;
+}
+
+.inspector .aiError {
+  margin: 0;
+  color: #fe9a90;
+  font-size: 0.77rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .inspector .askAi {
+    padding: 4px 8px;
+  }
+}

@@ -1,0 +1,254 @@
+.shareModelDialog {
+  width: min(560px, calc(100vw - 24px));
+  max-height: min(92dvh, 720px);
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: var(--bg2, #12191e);
+  color: var(--ink);
+  overflow: hidden;
+}
+.shareModelDialog::backdrop {
+  background: rgba(5, 10, 14, 0.72);
+  backdrop-filter: blur(4px);
+}
+.shareModelHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px 10px;
+  border-bottom: 1px solid var(--edge);
+}
+.shareModelHead h2 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+.shareModelSub {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  color: var(--note);
+}
+.shareModelBody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 18px 16px;
+  overflow-y: auto;
+  max-height: calc(min(92dvh, 720px) - 66px);
+}
+.shareM4Banner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--edge);
+  background: #ffffff08;
+  font-size: 0.8rem;
+}
+.shareM4Banner.good {
+  border-color: #4ea991;
+  background: #17433d88;
+}
+.shareM4Score {
+  font-weight: 600;
+  color: var(--mint);
+  white-space: nowrap;
+}
+.shareM4Note {
+  color: var(--ink);
+  flex: 1;
+  min-width: 0;
+}
+.shareRowTwo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+}
+.shareField {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.shareField > span {
+  font-size: 0.78rem;
+  color: var(--note);
+}
+.shareField input[type="text"],
+.shareField textarea {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #0c1216;
+  color: var(--ink);
+  font-size: 0.86rem;
+}
+.shareKindPills {
+  display: inline-flex;
+  gap: 6px;
+}
+.shareKindPills button {
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #ffffff08;
+  color: var(--ink);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+.shareKindPills button[aria-pressed="true"] {
+  border-color: var(--mint);
+  background: #74e8c51c;
+  color: var(--mint);
+  font-weight: 600;
+}
+.shareTagRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #0c1216;
+  min-height: 36px;
+}
+.shareTagChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #74e8c51c;
+  border: 1px solid #74e8c544;
+  color: var(--mint);
+  font-size: 0.75rem;
+}
+.shareTagChip button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0 2px;
+  min-height: 0;
+  line-height: 1;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.shareTagInput {
+  flex: 1 1 90px;
+  min-width: 80px !important;
+  border: 0 !important;
+  background: transparent !important;
+  padding: 2px 4px !important;
+  outline: none;
+  font-size: 0.82rem !important;
+}
+.sharePresetTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.sharePresetTags button {
+  min-height: 24px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--edge);
+  background: #ffffff06;
+  color: var(--note);
+  font-size: 0.72rem;
+}
+.sharePresetTags button.active {
+  border-color: var(--mint);
+  color: var(--mint);
+  background: #74e8c514;
+}
+.shareTierGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+.shareTierGrid button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 44px;
+  padding: 5px 4px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #ffffff08;
+  color: var(--ink);
+}
+.shareTierGrid button strong {
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.shareTierGrid button small {
+  font-size: 0.68rem;
+  color: var(--note);
+}
+.shareTierGrid button[aria-pressed="true"] {
+  border-color: var(--mint);
+  background: #17433d;
+  color: var(--mint);
+}
+.shareTierGrid button[aria-pressed="true"] small {
+  color: #a9f0da;
+}
+.shareHint {
+  color: var(--note);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+.shareErrorBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #ff8c7a55;
+  background: #ff8c7a14;
+  color: #ffaea3;
+  font-size: 0.8rem;
+}
+.shareLoginLink {
+  min-height: 28px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--mint);
+  background: #74e8c51c;
+  color: var(--mint);
+  font-size: 0.76rem;
+}
+.shareFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--edge);
+}
+.shareFooter button {
+  min-height: 36px;
+  padding: 6px 16px;
+}
+@media (width <= 560px) {
+  .shareRowTwo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shareTierGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

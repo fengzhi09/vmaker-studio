@@ -1,0 +1,176 @@
+.assetArt.characterArt img { object-fit: contain; }
+.designForm { width: 32rem; }
+.designForm:has(.characterReference) { width: min(60rem, calc(100vw - 32px)); }
+.designForm:has(.characterReview) { width: min(56rem, calc(100vw - 32px)); }
+.designForm:has(.characterPreview) { width: min(60rem, calc(100vw - 32px)); }
+.characterModes, .characterLinks, .characterActions, .characterDesigner [role=status],
+.characterLinks a { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.characterModes { padding: 3px; gap: 2px; background: var(--black); border-radius: 8px; }
+.characterModes [aria-pressed=true] { background: var(--raised); color: var(--mint); }
+.characterDesigner .characterInput, .characterOptions, .characterReview { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-inline-size: 0; }
+.characterDesigner > .characterPreview { display: block; inline-size: 100%; min-inline-size: 0; }
+.characterDesigner .srOnly {
+  position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.characterDesigner legend { font-size: .83rem; margin-block-end: 6px; padding: 0; color: var(--ink); }
+.characterDesigner p { margin: 0; }
+.characterDesigner [role=alert] { overflow-wrap: anywhere; color: #ffae9d; }
+.characterDesigner [aria-invalid=true] { border-color: #ffae9d; }
+.characterDesigner [role=status]:not(:empty), .characterDesigner > [role=alert] { margin-block-start: 10px; }
+.characterDesigner progress { accent-color: var(--mint); max-inline-size: 6rem; }
+.characterInput input[type=file] { font-size: .8rem; padding: 6px; margin: 0; }
+.characterInput input::file-selector-button {
+  border: 1px solid var(--line); border-radius: 5px; background: var(--raised); color: var(--ink);
+  font: inherit; margin-inline-end: 8px; padding: 5px 10px; cursor: pointer;
+}
+.characterHelp { color: var(--note); font-size: .8rem; line-height: 1.55; overflow-wrap: anywhere; }
+.characterLocalImport { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-inline-size: 0; }
+.characterLocalImport label { font-size: .83rem; color: var(--ink); }
+.characterPicked {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(17rem, .85fr);
+  gap: 18px; align-items: start; min-inline-size: 0;
+}
+.characterPicked > *, .characterControls > * { min-inline-size: 0; }
+.characterControls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: start; min-inline-size: 0; }
+.characterFee { color: var(--note); font-size: .78rem; line-height: 1.55; overflow-wrap: anywhere; }
+.characterReference { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-inline-size: 0; }
+.characterReference .atlasViewer { inline-size: 100%; }
+.characterReferenceInfo { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-inline-size: 0; }
+.characterReferenceInfo p {
+  flex: 1 1 12rem; min-inline-size: 0; color: var(--note); font-size: .8rem; line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.characterReferenceInfo button { flex: none; margin-inline-start: auto; }
+.characterFormat { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-inline-size: 0; }
+.characterFormat select { inline-size: 100%; min-inline-size: 0; max-inline-size: 100%; margin-block-end: 0; }
+.characterFormat p { color: var(--note); font-size: .78rem; line-height: 1.55; overflow-wrap: anywhere; }
+.characterImportActions { display: flex; flex-wrap: wrap; gap: 8px; min-inline-size: 0; }
+.characterImportActions button {
+  flex: 40 1 0; justify-content: center; max-inline-size: 100%; min-inline-size: 0;
+  white-space: normal; text-wrap: balance;
+}
+.characterImportActions button:last-child {
+  flex-grow: 58; border-color: var(--line); background: var(--body);
+}
+.characterImportActions button:last-child:enabled:hover {
+  border-color: #525966; background: var(--raised); color: white;
+}
+.characterDesigner .characterImportActions button.primary {
+  border-color: transparent; background: var(--mint); color: #0c2821; font-weight: 650;
+}
+.characterDesigner .characterImportActions button.primary:enabled:hover {
+  border-color: transparent; background: #9af5d9; color: #071e19;
+}
+.characterDesigner .characterImportActions button.primary:enabled:active {
+  border-color: transparent; background: #56cda9; color: #071e19;
+}
+.characterOutfit { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-inline-size: 0; }
+.characterOutfit label { color: var(--ink); font-size: .83rem; }
+.characterOutfit select { inline-size: 100%; min-inline-size: 0; max-inline-size: 100%; margin-block-end: 0; }
+.characterOutfit p { color: var(--note); font-size: .8rem; line-height: 1.5; }
+.characterSheetBlock { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-inline-size: 0; }
+.characterSheetBlock .characterLinks { margin-block-start: 0; }
+.characterOptions .atlasViewer { --atlas-max-block: min(42dvh, 24rem); }
+.atlasViewer {
+  --atlas-max-block: min(52dvh, 30rem);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-inline-size: 0; margin: 0;
+}
+.atlasFull {
+  position: relative; display: block; overflow: hidden; border-radius: 6px;
+  background: var(--black); cursor: zoom-in; line-height: 0;
+  max-inline-size: 100%; max-width: 100%; min-width: 0;
+  max-block-size: var(--atlas-max-block); margin-inline: auto;
+}
+.atlasFull img { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; }
+.atlasSample {
+  position: absolute; border: 2px solid var(--mint); border-radius: 4px;
+  background: #74e8c51f; box-shadow: 0 0 0 1px #0008; pointer-events: none;
+}
+.atlasDetails { min-inline-size: 0; min-width: 0; }
+.atlasDetails summary {
+  cursor: pointer; color: var(--note); font-size: .8rem; inline-size: fit-content; max-inline-size: 100%;
+}
+.atlasDetails summary:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; border-radius: 3px; }
+.atlasDetails[open] summary { margin-block-end: 8px; }
+.atlasInspect { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-inline-size: 0; }
+.atlasInspect label { color: var(--ink); font-size: .8rem; }
+.atlasInspect select { inline-size: 100%; min-inline-size: 0; max-inline-size: 100%; margin-block-end: 0; }
+.atlasZoom {
+  position: relative; overflow: hidden; inline-size: 100%; max-inline-size: 100%; max-width: 100%; min-inline-size: 0; min-width: 0;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--black);
+}
+.atlasZoom img { position: absolute; block-size: auto; max-inline-size: none; border-radius: 0; }
+.atlasCaption { color: var(--note); font-size: .75rem; line-height: 1.45; overflow-wrap: anywhere; }
+.characterReview { grid-template-columns: minmax(0, 1.45fr) minmax(18rem, 1fr); gap: 22px; align-items: start; }
+.characterReview > div { min-inline-size: 0; }
+.characterReview h2 { font-size: .9rem; margin-block-end: 10px; }
+.characterReview h2:focus { outline: none; }
+.characterSheet, .characterSheet img { display: block; inline-size: 100%; block-size: auto; border-radius: 6px; cursor: zoom-in; }
+.characterOptions { gap: 14px; }
+.characterOptions input[name=name] { margin: 0; }
+.characterDesigner .characterLooks { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.characterDesigner .characterStyles, .characterRanges { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+.characterLooks label, .characterStyles label {
+  display: flex; justify-content: center; align-items: center; gap: 4px; padding-block: 7px;
+  border: 1px solid var(--line); border-radius: 7px; cursor: pointer;
+}
+.characterLooks label { flex-wrap: wrap; padding-block-start: 0; overflow: hidden; }
+.characterLooks label span { inline-size: 100%; aspect-ratio: 731 / 1280; background-size: 700% auto; }
+.characterLooks label:has(:checked), .characterStyles label:has(:checked) {
+  border-color: var(--mint); background: #74e8c515; color: var(--mint);
+}
+.characterDesigner input[type=radio] { inline-size: auto; accent-color: var(--mint); margin: 0; }
+.characterLinks { margin-block-start: 6px; font-size: .8rem; gap: 12px; }
+.characterLinks a { color: var(--mint); text-decoration: none; }
+.characterLinks a:hover { text-decoration: underline; }
+.characterLinks button { margin-inline-start: auto; padding-inline: 0; }
+.characterPreview .modelPreview canvas { aspect-ratio: 5 / 4; max-block-size: 42dvh; object-fit: contain; }
+.characterPreview .modelPreview [role=status] { position: absolute; inset: 0; justify-content: center; }
+.characterDesigner .characterPreview .characterOptions fieldset { margin-block-start: 0; }
+.assetForm .characterActions select { width: auto; padding: 4px 8px; margin: 0; }
+.assetForm.designForm:has(> div > .characterDesigner) { display: flex; flex-direction: column; overflow: hidden; }
+.assetForm.designForm:has(> div > .characterDesigner) > header { flex: none; }
+.assetForm.designForm:has(> div > .characterDesigner) > div {
+  display: flex; flex-direction: column; flex: 1 1 auto; min-block-size: 0;
+}
+.assetForm.designForm > div > .characterDesigner {
+  display: flex; flex-direction: column; flex: 1 1 auto; min-block-size: 0;
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.assetForm.designForm > div > .characterDesigner > * { flex: none; }
+.characterDesigner > footer {
+  position: sticky; inset-block-end: 0; z-index: 2; flex: none;
+  margin-block-start: 12px; padding-block: 10px; gap: 8px;
+  background: #1e2228; box-shadow: 0 -8px 12px -8px #0007;
+}
+.characterDesigner > footer button { min-inline-size: 0; max-inline-size: 100%; white-space: normal; text-wrap: balance; }
+.characterRanges { gap: 14px; }
+.characterRanges label { gap: 2px; min-inline-size: 0; font-variant-numeric: tabular-nums; }
+.characterRanges input[type=range] { padding: 0; margin: 0; accent-color: var(--mint); min-block-size: 1.5rem; }
+.characterOptions summary { cursor: pointer; color: var(--note); font-size: .8rem; }
+.characterOptions details[open] summary { margin-block-end: 8px; }
+@media (width <= 710px) {
+  .characterReview { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .characterPicked { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .characterPicked .characterControls { order: -1; }
+  .characterPicked .characterImportActions { order: -1; }
+  .atlasViewer { --atlas-max-block: min(34dvh, 20rem); }
+  .characterDesigner :is(input,textarea,select) { font-size: 1rem; }
+  .characterLooks label span { max-inline-size: 5rem; }
+  .characterDesigner footer { margin-block-start: 14px; }
+  .characterReferenceInfo button { margin-inline-start: 0; }
+}
+@media (width < 400px) {
+  .assetForm header:has(.characterModes) { flex-wrap: wrap; gap: 6px; }
+  .characterDesigner .characterLooks { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .characterLooks label { padding-block-end: 0; justify-content: start; }
+  .characterLooks label span { inline-size: 35%; }
+  .characterActions { gap: 5px; }
+  .characterActions button { padding-inline: 5px; }
+  .characterImportActions button,
+  .characterImportActions button:last-child { flex: 0 0 100%; }
+}
+@media (pointer: coarse) {
+  .assetForm :is(.characterModes,.characterDesigner) :is(button,select,label:has(input[type=radio]),input[type=range],a) { min-block-size: 48px; }
+}

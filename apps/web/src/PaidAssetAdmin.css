@@ -1,0 +1,103 @@
+.paidAdminPage { display: flex; flex-direction: column; gap: 8px; min-inline-size: 0; max-inline-size: 100%; }
+.paidAdminHead { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.paidAdminHead > div:first-child { flex: 1 1 240px; min-inline-size: 0; }
+.paidAdminHead h2 { margin: 0; color: var(--ink); font-size: 1.05rem; letter-spacing: .01em; }
+.paidAdminHead p { margin: 2px 0 0; color: var(--note); font-size: .8rem; line-height: 1.45; overflow-wrap: anywhere; }
+.paidAdminHeadActions { display: flex; gap: 6px; flex-wrap: wrap; }
+.paidAdminHeadActions button { min-height: 32px; padding: 5px 11px; border-color: var(--line); background: #ffffff0a; }
+.paidAdminHeadActions button:enabled:hover { background: #ffffff14; }
+.paidAdminLayout { display: grid; grid-template-columns: minmax(0, 36fr) minmax(0, 64fr); gap: 10px; align-items: start; }
+.paidAdminPanel { display: flex; flex-direction: column; gap: 8px; min-inline-size: 0; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.paidAdminPanel:has(> .paidAdminForm) { container: paidAssetForm / inline-size; }
+.paidAdminPanelHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.paidAdminPanelHead h3, .paidAdminFormHead h3 { margin: 0; color: var(--ink); font-size: .93rem; }
+.paidAdminCount { color: var(--note); font-size: .76rem; font-variant-numeric: tabular-nums; }
+.paidAdminSearch { display: flex; flex-direction: column; gap: 3px; min-inline-size: 0; }
+.paidAdminSearch label, .paidAdminField > label { display: grid; gap: 3px; color: var(--note); font-size: .78rem; }
+.paidAdminPanel :is(input:not([type=radio]):not([type=checkbox]), select, textarea) { width: 100%; max-width: 100%; min-width: 0; min-height: 32px; padding: 5px 8px; }
+.paidAdminPanel textarea { min-height: 56px; height: 60px; resize: vertical; line-height: 1.45; }
+.paidAdminPanel :is(input, select, textarea)[aria-invalid=true] { border-color: #ff8e7f; }
+.paidAdminForm { display: flex; flex-direction: column; gap: 7px; min-inline-size: 0; }
+.paidAdminFormHead { display: flex; flex-direction: column; gap: 2px; }
+.paidAdminField { display: flex; flex-direction: column; gap: 3px; min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.paidKindField { padding: 4px 8px 6px; border: 1px solid var(--line); border-radius: 8px; }
+.paidKindField > legend { margin: 0; padding: 0 4px; color: var(--note); font-size: .78rem; }
+.paidKindChoice { display: flex; gap: 4px; flex-wrap: wrap; }
+.paidKindChoice label {
+  display: flex; align-items: center; gap: 6px; flex: 1 1 110px; min-inline-size: 0;
+  padding: 4px 8px; border: 1px solid var(--line); border-radius: 7px;
+  color: var(--ink); font-size: .84rem; cursor: pointer;
+}
+.paidKindChoice label:has(input:checked) { color: var(--mint); border-color: var(--mint); background: #74e8c515; }
+.paidKindChoice input { flex: none; width: 15px; height: 15px; min-height: 0; margin: 0; padding: 0; accent-color: var(--mint); }
+.paidAdminFile { max-width: 100%; padding: 4px; border: 1px dashed var(--line); border-radius: 7px; background: #ffffff05; color: var(--note); font-size: .8rem; }
+.paidAdminFile::file-selector-button {
+  margin-inline-end: 8px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--raised); color: var(--ink); font: inherit; cursor: pointer;
+}
+.paidAdminFile::file-selector-button:hover { border-color: var(--mint); color: var(--mint); }
+.paidAdminPreviewWrap { display: flex; flex-direction: column; gap: 3px; min-inline-size: 0; }
+.paidAdminPreview { min-inline-size: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #10171e; }
+.paidAdminPreview .modelPreview { border-radius: 0; }
+.paidAdminPreview canvas { display: block; width: 100%; height: auto; max-height: 190px; object-fit: contain; }
+.paidAdminNoPreview { margin: 0; padding: 12px 10px; border: 1px dashed var(--line); border-radius: 8px; color: var(--note); font-size: .8rem; text-align: center; }
+.paidAdminHint { margin: 0; color: var(--note); font-size: .76rem; line-height: 1.4; overflow-wrap: anywhere; }
+.paidFieldError { margin: 0; color: #ffaea3; font-size: .76rem; line-height: 1.4; overflow-wrap: anywhere; }
+.paidAdminStatus { margin: 0; padding: 6px 8px; border: 1px solid #74e8c555; border-radius: 8px; background: #74e8c512; color: var(--ink); font-size: .8rem; line-height: 1.4; overflow-wrap: anywhere; }
+.paidAdminAlert { margin: 0; padding: 6px 8px; border: 1px solid #ff8e7f66; border-radius: 8px; background: #ff7a6a12; color: #ffd3cc; font-size: .8rem; line-height: 1.4; overflow-wrap: anywhere; }
+.paidAdminSubmitRow { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.paidAdminSubmitRow button { min-height: 34px; padding: 6px 14px; }
+.paidAdminSubmit { flex: 1 1 auto; min-width: 0; }
+.paidAdminActions { display: flex; gap: 6px; flex-wrap: wrap; }
+.paidAdminActions button { min-height: 32px; padding: 5px 11px; }
+.paidAdminList { list-style: none; display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; min-inline-size: 0; max-block-size: min(52vh, 440px); max-block-size: min(52dvh, 440px); overflow: auto; overscroll-behavior: contain; }
+.paidAdminItem { display: flex; flex-direction: column; gap: 5px; min-inline-size: 0; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: #ffffff05; }
+.paidAdminItem.paidAdminItemOff { border-color: #6b5636; background: #ffb86b06; }
+.paidAdminItemTop { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; min-inline-size: 0; }
+.paidAdminItemInfo { flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; }
+.paidAdminItemInfo strong { color: var(--ink); font-size: .87rem; overflow-wrap: anywhere; }
+.paidAdminItemMeta { margin: 0; color: var(--note); font-size: .75rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.paidAdminItemDesc {
+  margin: 0; color: var(--ink); font-size: .78rem; line-height: 1.4; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+}
+.paidAdminItemActions { display: flex; gap: 6px; flex-wrap: wrap; }
+.paidAdminItemActions button { min-height: 30px; padding: 4px 10px; font-size: .78rem; border-color: var(--line); background: #ffffff0a; }
+.paidAdminItemActions button:enabled:hover { background: #ffffff14; }
+.paidAdminEmpty { padding: 16px 10px; border: 1px dashed var(--line); border-radius: 8px; text-align: center; }
+.paidAdminEmpty p { margin: 0; font-size: .82rem; line-height: 1.55; }
+.paidAdminEmpty p:first-child { color: var(--ink); }
+.paidAdminEmpty p + p { margin-top: 2px; color: var(--note); }
+.paidAdminConfirm { display: flex; flex-direction: column; gap: 7px; padding: 8px; border: 1px solid var(--mint); border-radius: 8px; background: #74e8c510; }
+.paidAdminConfirm p { margin: 0; color: var(--ink); font-size: .8rem; line-height: 1.5; overflow-wrap: anywhere; }
+
+@container paidAssetForm (inline-size >= 30rem) {
+  .paidAdminForm:has(.paidAdminPreviewWrap) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 7px 10px;
+  }
+  .paidAdminForm:has(.paidAdminPreviewWrap) > .paidAdminFormHead { grid-column: 1 / -1; grid-row: 1; }
+  .paidAdminForm:has(.paidAdminPreviewWrap) > .paidAdminField:has(.paidAdminFile) { grid-column: 1; grid-row: 2; }
+  .paidAdminForm:has(.paidAdminPreviewWrap) > .paidAdminField:has(select) { grid-column: 1; grid-row: 3; }
+  .paidAdminForm:has(.paidAdminPreviewWrap) > .paidAdminPreviewWrap { grid-column: 1; grid-row: 4 / span 3; }
+  .paidAdminForm:has(.paidAdminPreviewWrap) > .paidAdminField:has(input[name="name"]) { grid-column: 2; grid-row: 2; }
+  .paidAdminForm:has(.paidAdminPreviewWrap) > .paidKindField { grid-column: 2; grid-row: 3; }
+  .paidAdminForm:has(.paidAdminPreviewWrap) > .paidAdminField:has(input[name="priceYuan"]) { grid-column: 2; grid-row: 4; }
+  .paidAdminForm:has(.paidAdminPreviewWrap) > .paidAdminField:has(textarea) { grid-column: 2; grid-row: 5; }
+  .paidAdminForm:has(.paidAdminPreviewWrap) > .paidAdminSubmitRow { grid-column: 2; grid-row: 6; }
+  .paidAdminForm:has(.paidAdminPreviewWrap) > :is(.paidAdminStatus, .paidAdminAlert) { grid-column: 1 / -1; }
+}
+
+@media (width <= 820px) {
+  .paidAdminLayout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .paidAdminList { max-block-size: min(30vh, 240px); max-block-size: min(30dvh, 240px); }
+}
+@media (width <= 520px) {
+  .paidAdminHeadActions { width: 100%; }
+  .paidAdminHeadActions button { flex: 1 1 140px; }
+  .paidAdminItemTop { flex-wrap: wrap; }
+  .paidAdminPreview canvas { max-height: 180px; }
+  .paidAssets .paidAdminPage :is(input, select, textarea, button) { min-width: 0; max-width: 100%; }
+}

@@ -1,0 +1,171 @@
+{
+  "id": "5a11de00-0002-4000-8000-000000000002",
+  "name": "星河旅店 S01E02 · 守夜之约",
+  "revision": 0,
+  "series": {
+    "name": "星河旅店",
+    "season": 1,
+    "episode": 2
+  },
+  "shots": [
+    {
+      "id": "ca90e0aa-c226-44a5-b50f-586346d10ff6",
+      "frames": 177,
+      "art": "type",
+      "form": "video",
+      "direction": "电影级暗调悬疑广角镜头，深夜暴雨中的复古霓虹街角，红砖老旅店亮着青色霓虹招牌和暖黄玻璃门，湿润石板路反射璀璨灯光，细雨飘落，镜头缓慢平稳向前推进，实拍电影质感，无字幕无水印。",
+      "speaker": "林深",
+      "draft": {
+        "title": "第一镜 · 霓虹雨街",
+        "caption": "推开旅店玻璃门那一刻，外面的暴雨声像被瞬间隔绝在另一个时空。"
+      },
+      "choices": [
+        {
+          "title": "第一镜 · 霓虹雨街",
+          "caption": "推开旅店玻璃门那一刻，外面的暴雨声像被瞬间隔绝在另一个时空。",
+          "style": "night",
+          "accent": "",
+          "animation": {
+            "id": "b8fc964cad55a2902582589caf6c8f7920dd346ad6080c9dccb792f8eaf62191",
+            "frames": 177,
+            "model": "MiniMax-Hailuo-2.3",
+            "prompt": "电影级暗调悬疑广角镜头，深夜暴雨中的复古霓虹街角，红砖老旅店亮着青色霓虹招牌和暖黄玻璃门，湿润石板路反射璀璨灯光，细雨飘落，镜头缓慢平稳向前推进，实拍电影质感，无字幕无水印。"
+          }
+        }
+      ],
+      "selected": 0,
+      "placed": {
+        "title": "第一镜 · 霓虹雨街",
+        "caption": "推开旅店玻璃门那一刻，外面的暴雨声像被瞬间隔绝在另一个时空。",
+        "style": "night",
+        "accent": "",
+        "animation": {
+          "id": "b8fc964cad55a2902582589caf6c8f7920dd346ad6080c9dccb792f8eaf62191",
+          "frames": 177,
+          "model": "MiniMax-Hailuo-2.3",
+          "prompt": "电影级暗调悬疑广角镜头，深夜暴雨中的复古霓虹街角，红砖老旅店亮着青色霓虹招牌和暖黄玻璃门，湿润石板路反射璀璨灯光，细雨飘落，镜头缓慢平稳向前推进，实拍电影质感，无字幕无水印。"
+        }
+      },
+      "voice": {
+        "id": "31445fb53e58c6eff2f317a3a09e1302a0335cef038e79f94fa5b6a6473beb01",
+        "text": "推开旅店玻璃门那一刻，外面的暴雨声像被瞬间隔绝在另一个时空。",
+        "voice": "male-qn-jingying",
+        "speed": 1,
+        "frames": 145,
+        "model": "speech-2.8-hd"
+      }
+    },
+    {
+      "id": "0deeb1c4-1c0a-4d72-9a3b-1681a24cd3e8",
+      "frames": 238,
+      "art": "type",
+      "form": "video",
+      "direction": "电影中景实拍镜头，穿着墨绿色复古长裙的年轻东方女子站在雨夜老旅店门口，手里提着一盏暖黄色煤油灯，神情温柔而神秘，背后是霓虹与暖光交错的玻璃门，浅景深，镜头缓慢推近，电影质感，无字幕。",
+      "speaker": "苏晚",
+      "draft": {
+        "title": "第二镜 · 提灯迎客",
+        "caption": "欢迎回来，林先生。三零七号房的钥匙，我替你留了整整三年。"
+      },
+      "choices": [
+        {
+          "title": "第二镜 · 提灯迎客",
+          "caption": "欢迎回来，林先生。三零七号房的钥匙，我替你留了整整三年。",
+          "style": "night",
+          "accent": "",
+          "animation": {
+            "id": "3d54d72124cdc0b4a75a5d43a46686b299a85d02c1ea77a31cb612dd89cfba5c",
+            "frames": 177,
+            "model": "MiniMax-Hailuo-2.3",
+            "prompt": "电影中景实拍镜头，穿着墨绿色复古长裙的年轻东方女子站在雨夜老旅店门口，手里提着一盏暖黄色煤油灯，神情温柔而神秘，背后是霓虹与暖光交错的玻璃门，浅景深，镜头缓慢推近，电影质感，无字幕。"
+          }
+        }
+      ],
+      "selected": 0,
+      "placed": {
+        "title": "第二镜 · 提灯迎客",
+        "caption": "欢迎回来，林先生。三零七号房的钥匙，我替你留了整整三年。",
+        "style": "night",
+        "accent": "",
+        "animation": {
+          "id": "3d54d72124cdc0b4a75a5d43a46686b299a85d02c1ea77a31cb612dd89cfba5c",
+          "frames": 177,
+          "model": "MiniMax-Hailuo-2.3",
+          "prompt": "电影中景实拍镜头，穿着墨绿色复古长裙的年轻东方女子站在雨夜老旅店门口，手里提着一盏暖黄色煤油灯，神情温柔而神秘，背后是霓虹与暖光交错的玻璃门，浅景深，镜头缓慢推近，电影质感，无字幕。"
+        }
+      },
+      "voice": {
+        "id": "55cc6bcf828c7166101fe96ea714c1c008c9025e76a08e662148050935754020",
+        "text": "欢迎回来，林先生。三零七号房的钥匙，我替你留了整整三年。",
+        "voice": "female-yujie",
+        "speed": 1,
+        "frames": 226,
+        "model": "speech-2.8-hd"
+      }
+    },
+    {
+      "id": "0816f5af-6dbf-46dc-b83e-83d04aa4f636",
+      "frames": 177,
+      "art": "type",
+      "form": "video",
+      "direction": "电影近景特写镜头，复古实木旅店前台，暖黄色台灯照亮精致黄铜铃铛和一本摊开的泛黄旧皮面登记簿，窗外暴雨打在玻璃上折射霓虹光影，镜头缓慢平滑横移，黑色电影悬疑质感，无水印。",
+      "speaker": "林深",
+      "draft": {
+        "title": "第三镜 · 神秘登记簿",
+        "caption": "可我从来没来过这里——这本旧登记簿上，为什么会有我的笔迹？"
+      },
+      "choices": [
+        {
+          "title": "第三镜 · 神秘登记簿",
+          "caption": "可我从来没来过这里——这本旧登记簿上，为什么会有我的笔迹？",
+          "style": "night",
+          "accent": "",
+          "animation": {
+            "id": "e2a292365bf3fbd6afc5048c9893f4ec1eb5ac78e686cd74d46f7f3a251229bc",
+            "frames": 177,
+            "model": "MiniMax-Hailuo-2.3",
+            "prompt": "电影近景特写镜头，复古实木旅店前台，暖黄色台灯照亮精致黄铜铃铛和一本摊开的泛黄旧皮面登记簿，窗外暴雨打在玻璃上折射霓虹光影，镜头缓慢平滑横移，黑色电影悬疑质感，无水印。"
+          }
+        }
+      ],
+      "selected": 0,
+      "placed": {
+        "title": "第三镜 · 神秘登记簿",
+        "caption": "可我从来没来过这里——这本旧登记簿上，为什么会有我的笔迹？",
+        "style": "night",
+        "accent": "",
+        "animation": {
+          "id": "e2a292365bf3fbd6afc5048c9893f4ec1eb5ac78e686cd74d46f7f3a251229bc",
+          "frames": 177,
+          "model": "MiniMax-Hailuo-2.3",
+          "prompt": "电影近景特写镜头，复古实木旅店前台，暖黄色台灯照亮精致黄铜铃铛和一本摊开的泛黄旧皮面登记簿，窗外暴雨打在玻璃上折射霓虹光影，镜头缓慢平滑横移，黑色电影悬疑质感，无水印。"
+        }
+      },
+      "voice": {
+        "id": "cfb20256f3738c584fa32cb079100c65cff1ad7bd8b17a25e7f33030ee59d2ad",
+        "text": "可我从来没来过这里——这本旧登记簿上，为什么会有我的笔迹？",
+        "voice": "male-qn-jingying",
+        "speed": 1,
+        "frames": 144,
+        "model": "speech-2.8-hd"
+      }
+    }
+  ],
+  "sounds": [
+    {
+      "src": "b5cc636377c6114f7a2e0f628f21ce2dc903d692b2818943e21a912abba7c21b",
+      "sourceFrames": 844,
+      "model": "local",
+      "id": "602f5832-7f06-45d2-8d08-d30c09a91fd2",
+      "kind": "music",
+      "name": "星河旅店 · 雨夜爵士主题配乐",
+      "start": 0,
+      "offset": 0,
+      "frames": 592,
+      "gain": 0.22,
+      "fadeIn": 18,
+      "fadeOut": 24,
+      "loop": false,
+      "muted": false
+    }
+  ]
+}

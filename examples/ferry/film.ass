@@ -1,0 +1,51 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Voice,Noto Sans CJK SC,49,&H00FAFCFF,&H00FFFFFF,&H49100D08,&H60080300,-1,0,0,0,100,100,1.6,0,1,1.72,1.75,2,50,50,49,1
+Style: Film,Noto Serif CJK SC,96,&H00DCFAFF,&H00FFFFFF,&H891B150F,&H820F0B06,1,0,0,0,100,100,8,0,1,0.2,2,4,0,0,0,1
+Style: Mark,Noto Serif CJK SC,33,&H009BDDFF,&H00FFFFFF,&H9F1B150F,&H94100B06,1,0,0,0,100,100,5,0,1,0.2,1,4,0,0,0,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.28,0:00:02.98,Film,,0,0,0,,{\move(106,483,106,467,0,2700)\fad(430,440)\blur0.3}多等一分钟
+Dialogue: 0,0:00:00.35,0:00:02.91,Mark,,0,0,0,,{\pos(111,400)\fad(520,460)}江南渡口
+Dialogue: 0,0:00:03.00,0:00:05.13,Voice,,0,0,0,,{\fad(70,95)\blur0.45}我爸开了三十年渡船
+Dialogue: 0,0:00:05.13,0:00:07.13,Voice,,0,0,0,,{\fad(70,95)\blur0.45}每天都晚走一分钟
+Dialogue: 0,0:00:07.27,0:00:09.26,Voice,,0,0,0,,{\fad(70,95)\blur0.45}岸上的钟敲过七下
+Dialogue: 0,0:00:09.26,0:00:10.92,Voice,,0,0,0,,{\fad(70,95)\blur0.45}他才拧开茶杯
+Dialogue: 0,0:00:10.92,0:00:13.77,Voice,,0,0,0,,{\fad(70,95)\blur0.45}吹一吹浮在水面上的茶叶
+Dialogue: 0,0:00:13.87,0:00:16.04,Voice,,0,0,0,,{\fad(70,95)\blur0.45}小时候，我一直以为
+Dialogue: 0,0:00:16.04,0:00:17.93,Voice,,0,0,0,,{\fad(70,95)\blur0.45}那一分钟是留给我的
+Dialogue: 0,0:00:18.09,0:00:19.50,Voice,,0,0,0,,{\fad(70,95)\blur0.45}我背着红书包
+Dialogue: 0,0:00:19.50,0:00:21.73,Voice,,0,0,0,,{\fad(70,95)\blur0.45}从巷子口一路跑下来
+Dialogue: 0,0:00:21.73,0:00:24.10,Voice,,0,0,0,,{\fad(70,95)\blur0.45}边跑边喊，爸！
+Dialogue: 0,0:00:24.30,0:00:27.02,Voice,,0,0,0,,{\fad(70,95)\blur0.45}他把竹篙一撑，笑着说
+Dialogue: 0,0:00:27.02,0:00:29.10,Voice,,0,0,0,,{\fad(70,95)\blur0.45}刚好，赶上了。
+Dialogue: 0,0:00:29.20,0:00:31.52,Voice,,0,0,0,,{\fad(70,95)\blur0.45}后来，我去城里念书
+Dialogue: 0,0:00:31.52,0:00:33.50,Voice,,0,0,0,,{\fad(70,95)\blur0.45}坐上了往北开的火车
+Dialogue: 0,0:00:33.60,0:00:36.19,Voice,,0,0,0,,{\fad(70,95)\blur0.45}可妈说，村里的头班船
+Dialogue: 0,0:00:36.19,0:00:38.20,Voice,,0,0,0,,{\fad(70,95)\blur0.45}还是七点零一分开
+Dialogue: 0,0:00:38.38,0:00:40.54,Voice,,0,0,0,,{\fad(70,95)\blur0.45}今天，我回来接班
+Dialogue: 0,0:00:40.54,0:00:42.70,Voice,,0,0,0,,{\fad(70,95)\blur0.45}这是我爸最后一趟早渡
+Dialogue: 0,0:00:42.80,0:00:44.12,Voice,,0,0,0,,{\fad(70,95)\blur0.45}七点整
+Dialogue: 0,0:00:44.12,0:00:45.99,Voice,,0,0,0,,{\fad(70,95)\blur0.45}我刚要解开缆绳
+Dialogue: 0,0:00:45.99,0:00:48.13,Voice,,0,0,0,,{\fad(70,95)\blur0.45}他一把按住了我的手
+Dialogue: 0,0:00:48.27,0:00:51.06,Voice,,0,0,0,,{\fad(70,95)\blur0.45}我说，爸，我都在船上了
+Dialogue: 0,0:00:51.06,0:00:52.50,Voice,,0,0,0,,{\fad(70,95)\blur0.45}你还等谁呀？
+Dialogue: 0,0:00:52.66,0:00:55.26,Voice,,0,0,0,,{\fad(70,95)\blur0.45}他朝巷口努了努嘴
+Dialogue: 0,0:00:55.26,0:00:57.63,Voice,,0,0,0,,{\fad(70,95)\blur0.45}雾里，响了两声车铃
+Dialogue: 0,0:00:58.86,0:01:00.61,Voice,,0,0,0,,{\fad(70,95)\blur0.45}一个卖早点的姑娘
+Dialogue: 0,0:01:00.61,0:01:02.74,Voice,,0,0,0,,{\fad(70,95)\blur0.45}推着掉了链子的自行车
+Dialogue: 0,0:01:02.74,0:01:04.30,Voice,,0,0,0,,{\fad(70,95)\blur0.45}跑得满头是汗
+Dialogue: 0,0:01:04.46,0:01:07.07,Voice,,0,0,0,,{\fad(70,95)\blur0.45}爸接过她的竹篮，笑着说
+Dialogue: 0,0:01:07.07,0:01:09.00,Voice,,0,0,0,,{\fad(70,95)\blur0.45}刚好，赶上了。
+Dialogue: 0,0:01:09.67,0:01:12.16,Voice,,0,0,0,,{\fad(70,95)\blur0.45}第二天，轮到我开船
+Dialogue: 0,0:01:12.16,0:01:15.90,Voice,,0,0,0,,{\fad(70,95)\blur0.45}七点整，石阶上空荡荡的
+Dialogue: 0,0:01:16.09,0:01:17.78,Voice,,0,0,0,,{\fad(70,95)\blur0.45}我在船头坐下来
+Dialogue: 0,0:01:17.78,0:01:21.15,Voice,,0,0,0,,{\fad(70,95)\blur0.45}慢慢地，拧开了我爸的茶杯。

@@ -1,0 +1,238 @@
+.prepWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-inline-size: 0;
+}
+
+.prepIntro {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--raised);
+  font-size: 0.82rem;
+  color: var(--note);
+  line-height: 1.5;
+}
+
+.prepIntro p { margin: 0; }
+.prepIntro b, .prepIntro strong { color: var(--ink); }
+
+.prepServiceTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.prepTag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+}
+
+.prepTag.ok { background: #74e8c51c; border: 1px solid #74e8c544; color: var(--mint); }
+.prepTag.warn { background: #ffb86b1c; border: 1px solid #ffb86b44; color: #ffd08a; }
+.prepTag.neutral { background: #ffffff0a; border: 1px solid var(--line); color: var(--note); }
+
+.prepLoading { margin: 8px 0; color: var(--note); font-size: 0.84rem; }
+
+.prepScroll {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  max-height: min(48dvh, 420px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+@media (width <= 820px) {
+  .prepScroll { grid-template-columns: minmax(0, 1fr); }
+}
+
+.prepGroup {
+  display: grid;
+  gap: 8px;
+}
+
+.prepGroupHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.prepGroupHead h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--mint);
+}
+
+.prepQuickBtns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.prepQuickBtns button {
+  min-height: 26px;
+  padding: 2px 8px;
+  font-size: 0.74rem;
+}
+
+.prepItem {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.prepItemTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.prepItemTop strong {
+  color: var(--ink);
+  font-size: 0.88rem;
+  margin-inline-end: 8px;
+}
+
+.prepItemTop small {
+  color: var(--note);
+  font-size: 0.75rem;
+}
+
+.prepBadge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+}
+
+.prepBadge.ok { background: #74e8c51c; color: var(--mint); }
+.prepBadge.new { background: #94a9ed1f; color: #b7c6ff; }
+
+.prepItem textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.prepControls {
+  display: flex;
+  align-items: center;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  font-size: 0.79rem;
+}
+
+.prepCheck {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.prepCheck input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--mint);
+}
+
+.prepUpload {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  color: var(--note);
+  cursor: pointer;
+  font-size: 0.76rem;
+}
+
+.prepUpload:hover { border-color: var(--mint); color: var(--mint); }
+.prepUpload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+.prepControls select {
+  min-height: 28px;
+  padding: 3px 7px;
+  font-size: 0.76rem;
+}
+
+.prepVoiceInput {
+  width: 165px;
+  min-height: 28px;
+  padding: 3px 7px;
+  font-size: 0.76rem;
+}
+
+.prepProgress {
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #74e8c544;
+  background: #74e8c512;
+  color: var(--mint);
+  font-size: 0.8rem;
+}
+
+.prepProgress > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.prepProgress progress {
+  width: 100%;
+  height: 7px;
+}
+
+.prepError {
+  margin: 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid #ff8e7f55;
+  background: #ff7a6a14;
+  color: #ffb5a6;
+  font-size: 0.8rem;
+}
+
+.prepSummary {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #14181e;
+  color: var(--note);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.prepSummary b { color: var(--mint); }
+
+.prepFooter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.prepFooter > button:first-child {
+  margin-inline-end: auto;
+}
