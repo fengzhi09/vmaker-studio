@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VMaker · 本地视频与 3D 工作台</title>
+  <meta name="description" content="在自己的电脑上做分镜、编辑 3D 道具、剪辑并导出视频。看 VMaker 实机界面，播放样片，跟着指南试剪第一镜。">
+  <meta name="theme-color" content="#101a19">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="shell top">
+  <a class="brand" href="./"><img alt="" width="37" height="33" src="mark.svg">vmaker</a>
+  <nav aria-label="主导航"><a href="#film">样片</a><a href="#start">开始使用</a><a class="dev" href="#dev">开发者</a><a class="git" href="https://github.com/fengzhi09/vmaker-studio">GitHub ↗</a></nav>
+</div></header>
+<main id="main">
+  <section class="hero shell">
+    <div class="intro">
+      <div class="eyebrow"><i></i> VMAKER 05　/　本地创作</div>
+      <h1>从第一镜，<br>剪到最后一帧<span>。</span></h1>
+      <p>在自己的电脑上写分镜、调 3D 道具、剪视频。下集开拍时，角色和场景还在项目里。</p>
+      <div class="cta"><a class="button" href="#start">开始试剪 <span>↓</span></a><a class="play" href="#film"><span aria-hidden="true">▶</span> 看样片</a></div>
+      <p class="small">三套内置示例 · 体验无需 API 密钥</p>
+    </div>
+    <figure class="editor">
+      <a href="media/editor.png" aria-label="查看编辑台原尺寸截图"><img width="1440" height="850" src="media/editor.png" alt="VMaker 正在剪辑《星河旅店》，左边列出分镜，中间是提灯迎客的预览，下方显示多轨时间线"></a>
+      <figcaption><span>《星河旅店》　第二镜 · 提灯迎客</span><span>00:09.86　/　00:19.73</span></figcaption>
+    </figure>
+  </section>
+  <section class="film" id="film"><div class="shell reel">
+    <figure>
+      <video controls playsinline preload="none" width="1280" height="720" aria-label="极锋 S9 剃须刀产品广告，有内嵌中文字幕" poster="media/poster-product-shaver.jpg" src="media/vmaker-product-shaver-ad.mp4"></video>
+      <figcaption><span>极锋 S9　/　产品短片</span><a href="media/vmaker-product-shaver-ad.mp4" download>下载 MP4 ↓</a></figcaption>
+    </figure>
+    <div class="copy"><div class="eyebrow">01　/　产品摄影</div>
+      <h2>让刀头转起来。</h2>
+      <p>三个刀头各自旋转，机位逐渐推近。想改变金属反光，先在 3D 资产编辑台框选部件，调粗糙度和清漆，再用相同灯光复拍。</p>
+      <a class="arrow" href="https://github.com/fengzhi09/vmaker-studio/blob/main/doc/industrial-3d.md">读工业设计建模指南 ↗</a>
+    </div>
+  </div></section>
+  <section id="start" class="shell steps">
+    <div><div class="eyebrow">02　/　首次使用</div><h2>试剪一场雨夜。</h2>
+      <p>先安装 Docker 和 Git，在终端运行以下命令。首次构建会下载依赖，完成后在浏览器打开 <code>http://127.0.0.1:5388</code>。</p>
+      <pre tabindex="0" aria-label="启动本机工作台"><code>git clone https://github.com/fengzhi09/vmaker-studio.git
+cd vmaker-studio
+docker compose up -d --build studio</code></pre>
+      <a class="arrow" href="https://github.com/fengzhi09/vmaker-studio/blob/main/doc/deployment.md">本机运行与故障排查 ↗</a>
+    </div>
+    <ol>
+      <li><b>打开示例项目</b><p>在「项目空间」找到《守夜之约》，点「进入体验」。播放第二镜，听听提灯人说了什么。</p></li>
+      <li><b>存到我的项目</b><p>保留一份可编辑副本。切到第二镜，点「改字」，换一句台词字幕。原来的旁白会保留。</p></li>
+      <li><b>预览并导出</b><p>从第一镜开始回看转场，再导出 MP4。使用外部生成服务前，请先核对发送的素材和费用。</p></li>
+    </ol>
+  </section>
+  <section class="links" id="dev"><div class="shell">
+    <div class="eyebrow">03　/　文档</div><h2>选一条路继续。</h2>
+    <div class="reads">
+      <a href="https://github.com/fengzhi09/vmaker-studio/blob/main/doc/user-guide.md"><b>创作者手册 ↗</b><span>新建项目、准备人物参考图、剪辑和导出</span></a>
+      <a href="https://github.com/fengzhi09/vmaker-studio/blob/main/doc/developer-guide.md"><b>开发者指南 ↗</b><span>本地构建、协议、渲染引擎与隔离验证</span></a>
+      <a href="https://github.com/fengzhi09/vmaker-studio/blob/main/CONTRIBUTING.md"><b>参与开发 ↗</b><span>复现问题、提交改动与 UI 走查</span></a>
+    </div>
+  </div></section>
+</main>
+<footer class="shell"><span>© 2026 VMaker contributors</span><a href="https://github.com/fengzhi09/vmaker-studio/blob/main/LICENSE">源码可见 · MITNC-1.0 ↗</a></footer>
+</body>
+</html>
