@@ -592,20 +592,24 @@ test('AutoDialog 统一 3D 自动导出：autoExport 为 true 才本机导出有
     });
 
     await t.test('自动导出排队后开始渲染：render.started 清除等待提示并显示真实进度', async () => {
+      let complete: (() => void) | undefined;
       const { page, errors, state } = await open({ startNow: true }, {
         autoExport: true,
         onRender: (call, reply) => {
-          try {
-            call.socket.send(JSON.stringify({ event: 'render.queued', id: call.id, position: 2 }));
-            call.socket.send(JSON.stringify({ event: 'render.started', id: call.id }));
-            call.socket.send(JSON.stringify({ event: 'render.progress', id: call.id, done: 12, total: 20 }));
-          } catch { /* 已关闭 */ }
-          setTimeout(() => reply({ url: '/exports/queued-started.mp4', frames: 600 }), 100);
+          complete = () => reply({ url: '/exports/queued-started.mp4', frames: 600 });
+          call.socket.send(JSON.stringify({ event: 'render.queued', id: call.id, position: 2 }));
         },
       });
       try {
+        await page.getByText(/已排队等待本机渲染（第 2 位）/).waitFor();
+        const { socket, id } = state.renderCalls[0]!;
+        socket.send(JSON.stringify({ event: 'render.started', id }));
         await page.getByText(/正在本机导出有声 MP4/).waitFor();
         assert.equal(await page.getByText(/已排队等待本机渲染/).count(), 0);
+        socket.send(JSON.stringify({ event: 'render.progress', id, done: 12, total: 20 }));
+        await page.getByText(/正在本机导出有声 MP4 60%（12 \/ 20 帧）/).waitFor();
+        assert.ok(complete);
+        complete();
         await page.locator('dialog.autoDialog a.autoDownload').waitFor();
         assert.equal(state.renderCalls.length, 1);
         assert.deepEqual(errors, []);
