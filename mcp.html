@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>VMaker MCP · 把 VMaker 接到你的 AI 助手</title>
+  <title>MCP 接入 · 把 VMaker 接到你的 AI 助手</title>
   <meta name="description" content="把 VMaker 工作台接到受信任的本机 MCP 客户端：下载桥接器、生成令牌、更新配置并先只读验证连接。">
   <meta name="theme-color" content="#101a19">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
@@ -15,13 +15,13 @@
 <a class="skip" href="#main">跳到正文</a>
 <header><div class="shell top">
   <a class="brand" href="./"><img alt="" width="37" height="33" src="mark.svg">vmaker</a>
-  <nav aria-label="主导航"><a href="./">← 返回官网</a><a href="./mcp.html" aria-current="page">人类版</a><a class="mcp-nav" href="./llms.txt" download>AI 版 ↓</a><a href="./mcp-tools.json" download>工具参数 ↓</a></nav>
+  <nav aria-label="主导航"><a href="./">← 返回官网</a><a href="./manual.html">人类版 · 使用手册</a><a class="mcp-nav" href="./llms.txt" download>AI 版 ↓</a><a href="./mcp-tools.json" download>工具参数 ↓</a></nav>
 </div></header>
 <main id="main">
   <section class="guide-hero shell">
     <div class="guide-intro">
-      <div class="eyebrow"><i></i> VMaker MCP　/　人类版</div>
-      <h1>把 VMaker 接到你的 <span>AI 助手</span></h1>
+      <div class="eyebrow"><i></i> VMaker　/　MCP 接入</div>
+      <h1>MCP 接入，<br>把 VMaker 接到你的 <span>AI 助手</span></h1>
       <p class="lead">让受信任的本机 MCP 客户端连接 VMaker 工作台。令牌只留在你的私密环境变量里，不需要另装 npm 包。</p>
       <div class="cta guide-cta">
         <a class="button" href="./vmaker-mcp.zip" download>下载 MCP 桥接器 <span>↓</span></a>
@@ -45,7 +45,7 @@
         <span class="step-num" aria-hidden="true">01</span>
         <div class="step-body">
           <h3>启动并生成令牌</h3>
-          <p>确认工作台已更新并在运行（首次安装按官网「开始使用」用 Docker 启动：<a href="./#start">Docker 安装 ↗</a>）。打开工作台 <strong>设置 → MCP → 生成令牌</strong>，令牌仅显示一次，复制后填入客户端的私密环境变量。</p>
+          <p>确认工作台已更新并在运行（首次安装按「使用手册」用 Docker 启动：<a href="./manual.html#start">安装与启动 ↗</a>）。打开工作台 <strong>设置 → MCP → 生成令牌</strong>，令牌仅显示一次，复制后填入客户端的私密环境变量。</p>
           <p class="warn">不要发到聊天、截图或代码仓库；丢失或疑似泄露时回同一页面撤销旧令牌并重新生成。</p>
         </div>
       </li>

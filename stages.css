@@ -1,0 +1,368 @@
+/* Stage-picker cover (first chapter "五个片场") + clip-player polish.
+   Loaded after manual.css; only overrides/additions live here. */
+
+/* ---------- Wide layout when the stage picker is the active chapter ---------- */
+.manual-layout:has(#roles:not([hidden])){
+  width:min(96%,1500px);
+  grid-template-columns:clamp(200px,19vw,236px) minmax(0,1fr);
+  gap:clamp(22px,3vw,44px);
+}
+.manual-layout:has(#roles:not([hidden])) .manual-sidebar{padding-top:24px}
+.manual-article:has(> #roles:not([hidden])){max-width:none}
+.manual-layout:has(#roles:not([hidden])) .manual-main{padding-top:12px;padding-bottom:18px}
+.manual-article:has(> #roles:not([hidden])) > .manual-pager-top{display:none!important}
+
+/* Compress intro: keep eyebrow + h1 only */
+.manual-article:has(> #roles:not([hidden])) > .manual-intro{
+  margin-bottom:10px;
+  padding-bottom:12px;
+}
+.manual-article:has(> #roles:not([hidden])) > .manual-intro .manual-eyebrow{margin-bottom:6px}
+.manual-article:has(> #roles:not([hidden])) > .manual-intro h1{
+  margin:0;
+  font-size:clamp(28px,3vw,40px);
+  line-height:1.1;
+}
+
+/* ---------- First chapter: five film sets ---------- */
+#manual-article #roles{margin-top:0}
+#manual-article #roles > h2{
+  margin:0 0 6px;
+  font-size:clamp(1.45rem,2.3vw,2rem);
+  line-height:1.2;
+}
+#manual-article #roles > p{
+  margin:0 0 12px;
+  max-width:64ch;
+  font-size:.95rem;
+  line-height:1.65;
+}
+#manual-article #roles > p:last-child{
+  margin:11px 0 0;
+  padding-left:11px;
+  border-left:2px solid var(--manual-green);
+  color:var(--manual-dim);
+  font-size:.82rem;
+  line-height:1.6;
+}
+
+/* Wide: 2 cards on row 1 (3 cols each), 3 cards on row 2 (2 cols each) */
+#manual-article .stage-list{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  grid-template-rows:clamp(196px,31vh,300px) clamp(150px,23.5vh,230px);
+  gap:clamp(10px,1.1vw,16px);
+  margin:0;
+}
+#manual-article .stage-card{
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:flex-start;
+  min-width:0;
+  overflow:hidden;
+  padding:clamp(12px,1.4vw,20px);
+  border:0;
+  border-radius:16px;
+  background:#0b3d33;
+  color:#fffdf6;
+  font-weight:400;
+  text-decoration:none;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,253,246,.14),
+    0 16px 30px -20px rgba(11,61,51,.6);
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+#manual-article .stage-card:nth-child(1),
+#manual-article .stage-card:nth-child(2){grid-column:span 3}
+#manual-article .stage-card:nth-child(n+3){grid-column:span 2}
+#manual-article .stage-card:hover{
+  transform:translateY(-3px);
+  text-decoration:none;
+  box-shadow:
+    inset 0 0 0 1px rgba(114,243,203,.4),
+    0 24px 38px -20px rgba(11,61,51,.7);
+}
+#manual-article .stage-card:focus-visible{outline:3px solid var(--manual-focus);outline-offset:3px}
+
+#manual-article .stage-card img{
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  display:block;
+  width:100%;
+  max-width:none;
+  height:100%;
+  border:0;
+  border-radius:0;
+  background:#0b3d33;
+  object-fit:cover;
+  transition:transform .5s cubic-bezier(.2,.7,.2,1);
+}
+#manual-article .stage-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:
+    linear-gradient(180deg,rgba(7,32,27,.16) 0%,rgba(7,32,27,0) 30%,rgba(7,32,27,.58) 66%,rgba(7,32,27,.94) 100%),
+    linear-gradient(115deg,rgba(11,61,51,.28) 0%,rgba(11,61,51,0) 55%);
+  pointer-events:none;
+}
+#manual-article .stage-card:hover img,
+#manual-article .stage-card:focus-visible img{transform:scale(1.045)}
+
+#manual-article .stage-card .stage-role{
+  display:inline-flex;
+  align-items:center;
+  align-self:flex-start;
+  margin:0 0 5px;
+  padding:2px 10px 3px;
+  border-radius:999px;
+  background:rgba(245,245,236,.94);
+  color:#0b3d33;
+  font-size:.72rem;
+  line-height:1.45;
+  font-weight:750;
+  letter-spacing:.08em;
+}
+#manual-article .stage-card:nth-child(1) .stage-role{background:var(--manual-mint);color:#073027}
+#manual-article .stage-card:nth-child(4) .stage-role{background:rgba(245,245,236,.94)}
+
+#manual-article .stage-card strong{
+  display:block;
+  max-width:100%;
+  color:#fffdf6;
+  font-size:clamp(1.2rem,1.8vw,1.85rem);
+  line-height:1.16;
+  font-weight:800;
+  letter-spacing:-.02em;
+  text-shadow:0 1px 14px rgba(0,0,0,.4);
+}
+#manual-article .stage-card:nth-child(n+3) strong{
+  font-size:clamp(1.05rem,1.45vw,1.45rem);
+}
+#manual-article .stage-card .stage-caption{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-top:4px;
+  color:#d5f4e8;
+  font-size:.82rem;
+  line-height:1.5;
+  font-weight:600;
+  transition:color .2s ease,transform .2s ease;
+}
+#manual-article .stage-card:hover .stage-caption,
+#manual-article .stage-card:focus-visible .stage-caption{
+  color:var(--manual-mint);
+  transform:translateX(3px);
+}
+
+/* ---------- Anchor offset + mobile floating TOC toggle ---------- */
+.manual-article section[id],
+.manual-article h2[id],
+.manual-article h3[id]{scroll-margin-top:calc(var(--manual-head-h) + 24px)}
+
+/* ---------- Compact single-column rows on tablet / phone ---------- */
+@media (max-width:900px){
+  .manual-layout:has(#roles:not([hidden])){width:min(94%,720px)}
+  .manual-layout:has(#roles:not([hidden])) .manual-sidebar{padding-top:0}
+  .manual-article:has(> #roles:not([hidden])) > .manual-intro{
+    margin-bottom:8px;
+    padding-bottom:9px;
+  }
+  .manual-article:has(> #roles:not([hidden])) > .manual-intro .manual-eyebrow{margin-bottom:4px;font-size:.72rem}
+  .manual-article:has(> #roles:not([hidden])) > .manual-intro h1{
+    font-size:clamp(26px,7.4vw,34px);
+  }
+  #manual-article #roles > h2{font-size:clamp(1.3rem,5.6vw,1.65rem);margin-bottom:4px}
+  #manual-article #roles > p{font-size:.88rem;line-height:1.6;margin-bottom:9px}
+  #manual-article #roles > p:last-child{margin-top:9px;font-size:.76rem;line-height:1.55}
+
+  #manual-article .stage-list{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  #manual-article .stage-card{
+    display:grid;
+    grid-template-columns:clamp(98px,30vw,124px) minmax(0,1fr);
+    grid-template-rows:auto auto auto;
+    align-content:center;
+    column-gap:11px;
+    row-gap:1px;
+    height:86px;
+    padding:8px 12px 8px 8px;
+    border-radius:12px;
+    background:linear-gradient(135deg,#0b3d33 0%,#14604e 100%);
+    box-shadow:0 8px 18px -14px rgba(11,61,51,.75);
+  }
+  #manual-article .stage-card:hover{transform:translateY(-2px)}
+  #manual-article .stage-card::before{display:none}
+  #manual-article .stage-card img{
+    position:relative;
+    inset:auto;
+    z-index:0;
+    grid-column:1;
+    grid-row:1 / span 3;
+    align-self:center;
+    width:100%;
+    height:70px;
+    aspect-ratio:16 / 9;
+    border-radius:8px;
+    object-fit:cover;
+  }
+  #manual-article .stage-card:hover img,
+  #manual-article .stage-card:focus-visible img{transform:none}
+  #manual-article .stage-card .stage-role,
+  #manual-article .stage-card:nth-child(1) .stage-role,
+  #manual-article .stage-card:nth-child(4) .stage-role{
+    grid-column:2;
+    margin:0;
+    padding:0;
+    border-radius:0;
+    background:none;
+    color:#8ceccb;
+    font-size:.66rem;
+    line-height:1.4;
+    letter-spacing:.1em;
+  }
+  #manual-article .stage-card strong,
+  #manual-article .stage-card:nth-child(n+3) strong{
+    grid-column:2;
+    overflow:hidden;
+    font-size:1.02rem;
+    line-height:1.3;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+    text-shadow:none;
+  }
+  #manual-article .stage-card .stage-caption{
+    grid-column:2;
+    margin-top:0;
+    overflow:hidden;
+    color:rgba(245,245,236,.8);
+    font-size:.73rem;
+    line-height:1.45;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+  }
+  #manual-article .stage-card:hover .stage-caption,
+  #manual-article .stage-card:focus-visible .stage-caption{color:var(--manual-mint);transform:none}
+
+  .manual-article section[id],
+  .manual-article h2[id],
+  .manual-article h3[id]{scroll-margin-top:132px}
+  .manual-js .manual-sidebar:not(.is-open) .manual-mobile-toggle{
+    position:fixed;
+    right:14px;
+    bottom:max(12px,env(safe-area-inset-bottom));
+    z-index:45;
+    width:auto;
+    min-width:0;
+    padding:10px 14px;
+    box-shadow:0 10px 24px -10px rgba(16,26,25,.45);
+  }
+  .manual-js .manual-layout{padding-bottom:64px}
+  .manual-js .manual-footer-inner{padding-bottom:72px}
+}
+@media (max-width:380px){
+  #manual-article .stage-card{padding-right:9px;column-gap:9px;height:84px}
+  #manual-article .stage-card img{height:68px}
+  #manual-article .stage-card strong,
+  #manual-article .stage-card:nth-child(n+3) strong{font-size:.97rem}
+  #manual-article .stage-card .stage-caption{font-size:.7rem}
+}
+
+/* ---------- Practice chapters: 16:9 clip players, less dead space on top ---------- */
+.manual-layout:not(:has(#roles:not([hidden]))) .manual-main{
+  padding-top:clamp(12px,2vw,24px);
+  padding-bottom:52px;
+}
+.manual-article:has(> section:not(#roles):not([hidden])) > .manual-intro{
+  margin-bottom:10px;
+  padding-bottom:12px;
+}
+.manual-article:has(> section:not(#roles):not([hidden])) > .manual-intro h1{
+  margin-bottom:0;
+  font-size:clamp(28px,3vw,42px);
+}
+.manual-article:has(> section:not(#roles):not([hidden])) > .manual-intro .manual-eyebrow{margin-bottom:6px}
+.manual-article:has(> section:not(#roles):not([hidden])) > .manual-pager-top{
+  margin-bottom:clamp(12px,1.6vw,18px);
+}
+.manual-article:has(> section:not(#roles):not([hidden])) section > h2:first-child{
+  margin-top:0;
+}
+#manual-article figure.manual-film{
+  width:100%;
+  max-width:none;
+  margin:0 0 1.4em;
+}
+#manual-article figure.manual-film > video{
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  aspect-ratio:16 / 9;
+  border-radius:14px;
+  background:#08110f;
+  object-fit:contain;
+  box-shadow:0 22px 44px -30px rgba(16,26,25,.5);
+}
+#manual-article figure.manual-film > figcaption{
+  margin-top:8px;
+  font-size:.8rem;
+}
+
+@media (max-width:620px){
+  .manual-layout:not(:has(#roles:not([hidden]))) .manual-main{padding-top:4px;padding-bottom:40px}
+  .manual-article:has(> section:not(#roles):not([hidden])) > .manual-intro{
+    margin-bottom:8px;
+    padding-bottom:9px;
+  }
+  .manual-article:has(> section:not(#roles):not([hidden])) > .manual-intro h1{font-size:clamp(26px,7.4vw,34px)}
+  #manual-article figure.manual-film > video{
+    border-radius:10px;
+    box-shadow:0 14px 28px -22px rgba(16,26,25,.5);
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  #manual-article .stage-card,
+  #manual-article .stage-card img,
+  #manual-article .stage-card .stage-caption{transition:none}
+  #manual-article .stage-card:hover{transform:none}
+  #manual-article .stage-card:hover img,
+  #manual-article .stage-card:focus-visible img{transform:none}
+}
+
+/* ---------- Print: keep the stage picker as a compact poster sheet ---------- */
+@media print{
+  .manual-page .manual-article .stage-list{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:none;
+    gap:4mm;
+  }
+  .manual-page .manual-article .stage-card,
+  .manual-page .manual-article .stage-card:nth-child(n){
+    grid-column:auto;
+    height:42mm;
+    border-radius:10pt;
+    break-inside:avoid;
+    page-break-inside:avoid;
+    box-shadow:none;
+  }
+  .manual-page .manual-article .stage-card strong,
+  .manual-page .manual-article .stage-card:nth-child(n+3) strong{font-size:13pt}
+  .manual-page .manual-article .stage-card .stage-role{font-size:7.5pt}
+  .manual-page .manual-article .stage-card .stage-caption{font-size:8pt}
+  .manual-page .manual-article figure.manual-film > video{
+    border-radius:6pt;
+    box-shadow:none;
+  }
+}
