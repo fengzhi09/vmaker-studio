@@ -1,6 +1,6 @@
 # 用 AI 助手剪一条 VMaker 视频
 
-更新于 2026-12-30 20:55（UTC+8）。[官网操作页](https://fengzhi09.github.io/vmaker-studio/mcp.html) · [AI 版](https://fengzhi09.github.io/vmaker-studio/llms.txt) · [变更记录](https://github.com/fengzhi09/vmaker-studio/blob/main/doc/changelog.md)
+更新于 2026-12-30 23:08（UTC+8）。[官网操作页](https://fengzhi09.github.io/vmaker-studio/mcp.html) · [AI 版](https://fengzhi09.github.io/vmaker-studio/llms.txt) · [变更记录](https://github.com/fengzhi09/vmaker-studio/blob/main/doc/changelog.md)
 
 想先试试连接？在客户端发一句「请连接 VMaker，检查工作台状态，列出我的项目，不要修改任何内容」。收到在线状态和项目列表就可以试剪，新工作台可能返回空列表。
 
@@ -74,6 +74,7 @@
 | 没有写入或导出工具 | 检查客户端是否处于只读模式。 |
 | 版本冲突 | 重新读取视频，比较网页改动后再编辑。不要强行覆盖。 |
 | 找不到素材或渲染失败 | 在同一工作台确认素材可以预览，检查 FFmpeg、浏览器和所需 3D 引擎。 |
-| 希望用付费模型 | **付费模型 · Coming soon**。本版 MCP 提供本机制作功能，未开放云端付费生成、账户密钥配置或对外发布。 |
+| 能通过 MCP 购买模型或邀请成员吗？ | **3D 资产市场、团队能力 · Coming soon**。目前可以导入、管理和使用本机 3D 资产。 |
+| 能通过 MCP 调用云端付费生成吗？ | 本版 MCP 未开放云端付费生成、账户密钥配置或对外发布。 |
 
 [完整工具参数](https://fengzhi09.github.io/vmaker-studio/mcp-tools.json) · [更多工作台操作](https://github.com/fengzhi09/vmaker-studio/blob/main/doc/user-guide.md) · [项目许可](https://github.com/fengzhi09/vmaker-studio/blob/main/LICENSE)
