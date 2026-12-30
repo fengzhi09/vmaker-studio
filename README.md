@@ -37,7 +37,7 @@ docker compose up -d --build studio
 
 ## 把 VMaker 接到 AI 助手
 
-更新并启动工作台，在「设置 → MCP」生成访问令牌。用 Node.js 24 在客户端启动本机桥接器，即可读写视频工程、剪分镜、管理素材、检查 3D 模型并导出 MP4。令牌只交给受信任的本机客户端。**MCP 付费模型 · Coming soon**。
+更新并启动工作台，在「设置 → MCP」生成访问令牌。用 Node.js 24 在客户端启动本机桥接器，即可读写视频工程、剪分镜、管理素材、检查 3D 模型并导出 MP4。令牌只交给受信任的本机客户端。**3D 资产市场、团队能力 · Coming soon**。
 
 [人类版说明书](https://fengzhi09.github.io/vmaker-studio/mcp.html) · [AI 版说明书](https://fengzhi09.github.io/vmaker-studio/llms.txt) · [下载 MCP](https://fengzhi09.github.io/vmaker-studio/vmaker-mcp.zip) · [工具与参数](https://fengzhi09.github.io/vmaker-studio/mcp-tools.json) · [故障排查](doc/mcp.md)
 

@@ -386,7 +386,7 @@ export function McpSettings() {
     <div className="mcpHead">
       <div className="mcpTitle">
         <h2 id={headingId}>MCP 访问令牌</h2>
-        <p className="mcpMeta">当前端口 <code>{port}</code><span className="providerBadge">付费模型 Coming soon</span></p>
+        <p className="mcpMeta">当前端口 <code>{port}</code><span className="providerBadge">3D 资产市场、团队能力 · Coming soon</span></p>
       </div>
       <a className="providerCardLink mcpDocsLink" href={DOCS_URL} target="_blank" rel="noreferrer noopener">MCP 使用指南</a>
     </div>

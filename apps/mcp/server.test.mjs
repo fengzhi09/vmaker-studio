@@ -289,8 +289,10 @@ test('initialize 兼容四个协议版本并回复能力与服务器信息', asy
     assert.equal(res.result.protocolVersion, version);
     assert.equal(res.result.serverInfo.name, 'vmaker');
     assert.match(res.result.serverInfo.version, /^\d+\.\d+\.\d+$/);
+    assert.equal(res.result.serverInfo.version, '5.0.1');
     assert.equal(typeof res.result.capabilities.tools, 'object');
-    assert.equal(typeof res.result.instructions, 'string');
+    assert.ok(res.result.instructions.includes('3D 资产市场、团队能力 · Coming soon'));
+    assert.equal(res.result.instructions.includes('付费模型'), false);
   }
   const fallback = await client.request('initialize', { protocolVersion: '1900-01-01' }, { id: id++ });
   assert.equal(fallback.result.protocolVersion, '2025-11-25');
@@ -322,6 +324,9 @@ test('未配置令牌仍可发现工具，tools/list 符合契约', async (t) =>
     assert.equal(typeof tool.annotations.openWorldHint, 'boolean');
   }
   assert.equal(names.has('vmaker_status'), true);
+  const statusTool = tools.find((tool) => tool.name === 'vmaker_status');
+  assert.ok(statusTool.description.includes('3D 资产市场'));
+  assert.ok(statusTool.description.includes('团队能力'));
   for (const required of ['vmaker_project_list_all', 'vmaker_render']) {
     assert.equal(names.has(required), true);
   }
@@ -458,10 +463,12 @@ test('mock 本机服务：status 调用 mcp.ping，返回到期字段且 content
   assert.deepEqual(structured, {
     online: true,
     base: 'http://127.0.0.1:' + mock.port,
-    version: '5.0.0',
-    paidModels: 'Coming soon',
+    version: '5.0.1',
+    assetMarketplace: 'Coming soon',
+    teamFeatures: 'Coming soon',
     toolCount: listed.result.tools.length,
   });
+  assert.equal('paidModels' in structured, false);
   assert.deepEqual(JSON.parse(status.result.content[0].text), structured);
   const pingFrame = mock.frames.find((frame) => frame.method === 'mcp.ping');
   assert.ok(pingFrame);

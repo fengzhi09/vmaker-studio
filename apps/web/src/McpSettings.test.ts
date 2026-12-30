@@ -208,7 +208,8 @@ test('MCP 页签按需读取状态、键盘切换与窄屏布局，保留模型�
     assert.match(text, /VMAKER_MCP_TOKEN/);
     assert.match(text, /VMAKER_V5_PORT/);
     assert.match(text, /Node\.js 24/);
-    assert.match(text, /Coming soon/);
+    assert.ok(text.includes('3D 资产市场、团队能力 · Coming soon'), '设置页说明新范围');
+    assert.equal(text.includes('付费模型'), false, '设置页不再出现旧范围');
     const port = String(await page.evaluate(() => location.port));
     assert.ok(text.includes('ws://127.0.0.1:' + port + '/mcp/ws'), '显示当前端口桥接地址');
     assert.equal(text.includes(TOKEN_1), false);

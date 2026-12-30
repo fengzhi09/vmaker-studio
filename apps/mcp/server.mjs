@@ -6,7 +6,7 @@ import { tools } from './tools.mjs';
 import { workflows } from './workflows.mjs';
 import { mediaTools } from './media.mjs';
 
-const VERSION = '5.0.0';
+const VERSION = '5.0.1';
 const SERVER_NAME = 'vmaker';
 const SUPPORTED_PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const LATEST_PROTOCOL = SUPPORTED_PROTOCOLS[0];
@@ -192,7 +192,7 @@ function buildRegistry() {
   }
   const statusTool = validateToolDefinition({
     name: 'vmaker_status',
-    description: '检查 VMaker 本机服务连接状态、版本和可用工具数量。仅调用本机鉴权 ping，不触发付费模型。',
+    description: '检查 VMaker 本机服务连接状态、版本和可用工具数量；3D 资产市场与团队能力均为 Coming soon。仅调用本机鉴权 ping，不触发付费模型。',
     inputSchema: { type: 'object', properties: {}, required: [], additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     run: async (args, ctx) => {
@@ -201,7 +201,8 @@ function buildRegistry() {
         online: true,
         base: ctx.base,
         version: VERSION,
-        paidModels: 'Coming soon',
+        assetMarketplace: 'Coming soon',
+        teamFeatures: 'Coming soon',
         toolCount: getVisibleTools().length,
       };
     },
@@ -453,7 +454,7 @@ function createServer() {
           protocolVersion,
           capabilities: { tools: { listChanged: false } },
           serverInfo: { name: SERVER_NAME, version: VERSION },
-          instructions: 'VMaker 本机工作台 MCP。所有工具调用都会在本机校验 VMAKER_MCP_TOKEN；付费模型生成 Coming soon。',
+          instructions: 'VMaker 本机工作台 MCP。所有工具调用都会在本机校验 VMAKER_MCP_TOKEN；3D 资产市场、团队能力 · Coming soon。',
         });
         return;
       }

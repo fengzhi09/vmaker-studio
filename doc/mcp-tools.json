@@ -5634,7 +5634,7 @@
     },
     {
       "name": "vmaker_status",
-      "description": "检查 VMaker 本机服务连接状态、版本和可用工具数量。仅调用本机鉴权 ping，不触发付费模型。",
+      "description": "检查 VMaker 本机服务连接状态、版本和可用工具数量；3D 资产市场与团队能力均为 Coming soon。仅调用本机鉴权 ping，不触发付费模型。",
       "inputSchema": {
         "type": "object",
         "properties": {},
