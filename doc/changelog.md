@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-30 23:44 · 创作者使用手册、相机练习与用量比价
+
+- [人类版手册](https://fengzhi09.github.io/vmaker-studio/manual.html)从五类创作者开始，支持按身份看演示、查操作、打印全书。MCP 配置保留在独立接入页。
+
+- 官网新增 [72 秒操作实录](media/vmaker-edit.mp4)、[相机练习包](media/xiaoman-kit.zip)与[成片](media/xiaoman-10s.mp4)。保留多场景宣传片。
+- [创作者手册](user-guide.md#camera)说明如何单独修改 3D 部件、拍摄动画、调整图片与字幕、按成片时长试算新增画面 API 费。
+
 ## 2026-12-30 23:08 · MCP 5.0.1
 
 - 官网、工作台设置和两版手册统一标注「3D 资产市场、团队能力 · Coming soon」。现有本机工具和权限保持不变。

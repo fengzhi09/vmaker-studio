@@ -8,12 +8,20 @@
   <a href="https://fengzhi09.github.io/vmaker-studio/">官网与宣传片</a> ·
   <a href="#第一次试剪">快速开始</a> ·
   <a href="https://fengzhi09.github.io/vmaker-studio/mcp.html">MCP 接入</a> ·
-  <a href="doc/user-guide.md">创作者手册</a> ·
+  <a href="https://fengzhi09.github.io/vmaker-studio/manual.html">人类版使用手册</a> ·
   <a href="doc/developer-guide.md">开发者指南</a> ·
   <a href="doc/README.md">全部文档</a>
 </p>
 
-[![观看 VMaker 宣传片《五个片场，一张剪辑台》，1 分 48 秒](doc/media/showreel-cover.jpg)](https://fengzhi09.github.io/vmaker-studio/#film)
+**从你的片场开始**　[音乐人](https://fengzhi09.github.io/vmaker-studio/manual.html#mv) · [活动策划](https://fengzhi09.github.io/vmaker-studio/manual.html#event) · [电商运营](https://fengzhi09.github.io/vmaker-studio/manual.html#shop) · [工业设计师](https://fengzhi09.github.io/vmaker-studio/manual.html#machine) · [短剧导演](https://fengzhi09.github.io/vmaker-studio/manual.html#story)
+
+[![给相机换色，保留镜头和按键。点击观看 72 秒操作实录。](doc/media/edit-cover.jpg)](https://fengzhi09.github.io/vmaker-studio/)
+
+[▶ 72 秒学做相机广告](https://fengzhi09.github.io/vmaker-studio/) · [下载练习包](https://fengzhi09.github.io/vmaker-studio/media/xiaoman-kit.zip) · [看 10 秒成片](https://fengzhi09.github.io/vmaker-studio/media/xiaoman-10s.mp4) · [分步操作与费用试算](doc/user-guide.md#camera)
+
+从 54 个零件里选中机身，调颜色和清漆，保留镜头和按键。用三维导演拍环绕镜头，再加一张湖景图，改字幕、加关键帧。文字、图片、3D 动画和本地模板都能在同一条时间线上修改。
+
+**这条 10 秒样片在本机制作，新增画面 API 费为 0 元。** 在「用量 → 当前项目费用」可按成片时长对比文生视频参考价，另查图片和声音费用。素材制作、设备和电费另计。缺少回执时显示未知，手填金额仅供试算。
 
 [▶ 观看《五个片场，一张剪辑台》](https://fengzhi09.github.io/vmaker-studio/#film) · [下载 MP4](https://fengzhi09.github.io/vmaker-studio/media/vmaker-showreel.mp4) · [中文字幕](doc/media/showreel-zh.vtt) · [查看编辑台](doc/media/editor.png)
 
@@ -33,13 +41,13 @@ docker compose up -d --build studio
 
 打开 [本机工作台](http://127.0.0.1:5388/)，在「项目空间」切到「示例项目」。找到《守夜之约》，点击「进入体验」，再选第二镜「提灯迎客」。想留下自己的剪辑版本，点「存到我的项目」。[查看一步步操作](doc/user-guide.md)
 
-首次构建需要联网下载依赖。启动失败可先运行 `docker compose logs --tail 60 studio`。[查看部署指南](doc/deployment.md)了解本机源码启动、数据备份和可选的团队服务。
+首次构建需要联网下载依赖。启动失败可先运行 `docker compose logs --tail 60 studio`。[查看部署指南](doc/deployment.md)了解本机源码启动、数据备份和服务设置。
 
 ## 把 VMaker 接到 AI 助手
 
 更新并启动工作台，在「设置 → MCP」生成访问令牌。用 Node.js 24 在客户端启动本机桥接器，即可读写视频工程、剪分镜、管理素材、检查 3D 模型并导出 MP4。令牌只交给受信任的本机客户端。**3D 资产市场、团队能力 · Coming soon**。
 
-[人类版说明书](https://fengzhi09.github.io/vmaker-studio/mcp.html) · [AI 版说明书](https://fengzhi09.github.io/vmaker-studio/llms.txt) · [下载 MCP](https://fengzhi09.github.io/vmaker-studio/vmaker-mcp.zip) · [工具与参数](https://fengzhi09.github.io/vmaker-studio/mcp-tools.json) · [故障排查](doc/mcp.md)
+[MCP 接入指南](https://fengzhi09.github.io/vmaker-studio/mcp.html) · [AI 版说明书](https://fengzhi09.github.io/vmaker-studio/llms.txt) · [下载 MCP](https://fengzhi09.github.io/vmaker-studio/vmaker-mcp.zip) · [工具与参数](https://fengzhi09.github.io/vmaker-studio/mcp-tools.json) · [故障排查](doc/mcp.md)
 
 ## 想拍什么
 
@@ -57,7 +65,7 @@ docker compose up -d --build studio
 
 - **工作台**支持空项目、分镜挑片、多轨剪辑、3D 对象拾取、音画混合与 MP4 导出。本机数据和容器数据各自保存。
 - **工业设计建模处于实验阶段。** 只上传一张 30 格设计稿即可尝试本机求解。机械分件需要清晰的轮系。隐藏连接和内部厚度含推定，适合拍摄与外观验证。面素比衡量几何密度，不能证明结构准确。
-- **团队和外部服务按需启用。** 单机体验只启动 studio。打开团队权限、云端模型和对外发布前，请先看[数据与密钥说明](SECURITY.md)。
+- **外部服务按需启用。** 单机体验只启动 studio。打开云端模型和对外发布前，请先看[数据与密钥说明](SECURITY.md)。
 
 ## 参与开发
 
@@ -77,4 +85,4 @@ pnpm start
 
 VMaker 自有代码和文档采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)。源码公开可读。许可第 2 条排除 Anthropic 等主体，并对再分发设有限制。请按完整许可判断用途。第三方代码和素材保留[各自的许可与署名](doc/README.md#第三方声明)。
 
-更新于 2026-12-29 23:24（UTC+8）。
+更新于 2026-12-30 23:44（UTC+8）。

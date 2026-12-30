@@ -4,77 +4,117 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>VMaker · 本地视频与 3D 工作台</title>
-  <meta name="description" content="在自己的电脑上做分镜、编辑 3D 道具、剪辑并导出视频。看《五个片场，一张剪辑台》宣传片，跟着指南试剪第一镜，也可通过 MCP 连接本机 AI 助手。">
+  <meta name="description" content="在自己的电脑上改 3D 零件、换材质，做文字图片动画，混剪 3D 动画与 AI 视频。看 72 秒操作实录，跟着指南试剪第一镜，也可通过 MCP 连接本机 AI 助手。">
   <meta name="theme-color" content="#101a19">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="media/showreel-cover.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="media/edit-cover.jpg" type="image/jpeg" fetchpriority="high">
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header><div class="shell top">
   <a class="brand" href="./"><img alt="" width="37" height="33" src="mark.svg">vmaker</a>
-  <nav aria-label="主导航"><a href="#film">宣传片</a><a href="#start">开始使用</a><a class="mcp-nav" href="./mcp.html">MCP 接入</a><a class="dev" href="#dev">开发者</a><a class="git" href="https://github.com/fengzhi09/vmaker-studio">GitHub ↗</a></nav>
+  <nav aria-label="主导航"><a href="#film">宣传片</a><a class="manual-nav" href="./manual.html">使用手册</a><a href="./mcp.html">MCP 接入</a><a class="dev" href="#dev">开发者</a><a class="git" href="https://github.com/fengzhi09/vmaker-studio">GitHub ↗</a></nav>
 </div></header>
 <main id="main">
   <section class="hero shell">
     <div class="intro">
       <div class="eyebrow"><i></i> VMAKER 05　/　本地创作</div>
-      <h1>从第一镜，<br>剪到最后一帧<span>。</span></h1>
-      <p>在自己的电脑上写分镜、调 3D 道具、剪视频。下集开拍时，角色和场景还在项目里。</p>
-      <div class="cta"><a class="button" href="#start">开始试剪 <span>↓</span></a><a class="play" href="#film"><span aria-hidden="true">▶</span> 播放宣传片</a></div>
-      <p class="small">三套内置示例 · 体验无需 API 密钥</p>
+      <h1>3D 零件，<br>也能单独改<span>。</span></h1>
+      <p class="lede">给相机换个颜色，镜头和按键照旧。文字、图片、动画都能新建、替换和微调。本地模板、图片运镜、3D 动画和 AI 视频可以混剪。</p>
+      <div class="cta"><a class="button" id="play-edit-reel" href="#film">播放 72 秒操作实录 <span aria-hidden="true">▶</span></a><a class="play" href="#start">直接试剪 <span aria-hidden="true">↓</span></a></div>
+      <p class="small"><b>10 秒相机广告</b> · 本机制作新增画面 API 费 <strong>¥0</strong></p>
     </div>
-    <figure class="reel-figure" id="film">
-      <video id="showreel" controls playsinline preload="none" width="1920" height="1080" poster="media/showreel-cover.jpg" aria-label="《五个片场，一张剪辑台》VMaker 宣传片，108 秒，带中文字幕">
-        <source src="media/vmaker-showreel.mp4" type="video/mp4">
-        <track src="media/showreel-zh.vtt" kind="captions" srclang="zh-Hans" label="简体中文" default>
-      </video>
-      <p class="play-status" id="play-status" role="status" aria-live="polite"></p>
-      <figcaption><span>《五个片场，一张剪辑台》 · 01:48</span><span class="dl"><a href="media/vmaker-showreel.mp4" download>下载 MP4 ↓</a><a href="media/showreel-zh.vtt" download>字幕 VTT ↓</a></span></figcaption>
-    </figure>
-  </section>
-  <section class="chapters-band" aria-label="宣传片章节">
-    <div class="shell">
-      <div class="eyebrow">宣传片章节　/　点击从该处播放</div>
-      <div class="chapters" role="group" aria-label="章节跳转">
-        <button type="button" data-start="8"><span class="t">00:08</span> 摇滚 MV</button>
-        <button type="button" data-start="31.3"><span class="t">00:31</span> 海边活动</button>
-        <button type="button" data-start="48"><span class="t">00:48</span> 产品广告</button>
-        <button type="button" data-start="60.5"><span class="t">01:00</span> 机械拆解</button>
-        <button type="button" data-start="77.5"><span class="t">01:17</span> 古装短剧</button>
-        <button type="button" data-start="92.9"><span class="t">01:32</span> 剪辑导出</button>
+    <div class="reel-figure" id="film">
+      <div class="reel-tabs" role="group" aria-label="首屏视频切换">
+        <button type="button" class="reel-tab" data-reel-tab="edit" aria-pressed="true" aria-controls="edit-panel">操作实录 01:12</button>
+        <button type="button" class="reel-tab" data-reel-tab="showreel" aria-pressed="false" aria-controls="showreel-panel">宣传片 01:48</button>
       </div>
-      <p class="note">片中包含外部制作的三维素材。叠衣机的爆炸图和折衣动作来自开发版，公开版暂未包含。</p>
-      <div class="extra">
-        <a href="media/vmaker-product-shaver-ad.mp4">极锋 S9 样片 ↗</a>
-        <a href="media/editor.png">编辑台原图 ↗</a>
-        <a href="https://github.com/fengzhi09/vmaker-studio/blob/main/doc/industrial-3d.md">工业设计建模指南 ↗</a>
+      <div class="reel-viewport">
+        <figure class="reel-panel" id="edit-panel" data-reel-panel="edit" aria-labelledby="edit-caption">
+          <video id="edit-video" width="1920" height="1080" controls playsinline preload="none" poster="media/edit-cover.jpg" aria-label="VMaker 72 秒操作实录：改 3D 零件、加文字图片动画并导出，带中文字幕">
+            <source src="media/vmaker-edit.mp4" type="video/mp4">
+            <track src="media/edit-zh.vtt" kind="captions" srclang="zh-Hans" label="简体中文">
+          </video>
+          <p class="play-status" role="status" aria-live="polite"></p>
+          <figcaption id="edit-caption"><span><b>72 秒操作实录</b> · 改 3D 零件、加字幕与导出</span><span class="dl"><a href="media/vmaker-edit.mp4" download>MP4 下载 ↓</a><a href="media/edit-zh.vtt" download>字幕下载 ↓</a><a href="media/edit-transcript.txt">文字稿 ↗</a></span></figcaption>
+        </figure>
+        <figure class="reel-panel" id="showreel-panel" data-reel-panel="showreel" aria-labelledby="showreel-caption" hidden>
+          <video id="showreel" width="1920" height="1080" controls playsinline preload="none" loading="lazy" poster="media/showreel-cover.jpg" aria-label="《五个片场，一张剪辑台》VMaker 宣传片，108 秒，带中文字幕">
+            <source src="media/vmaker-showreel.mp4" type="video/mp4">
+            <track src="media/showreel-zh.vtt" kind="captions" srclang="zh-Hans" label="简体中文" default>
+          </video>
+          <p class="play-status" role="status" aria-live="polite"></p>
+          <figcaption id="showreel-caption"><span>《五个片场，一张剪辑台》 · 01:48</span><span class="dl"><a href="media/vmaker-showreel.mp4" download>下载 MP4 ↓</a><a href="media/showreel-zh.vtt" download>字幕 VTT ↓</a></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="chapters-band" aria-label="视频章节与用量比价">
+    <div class="shell">
+      <div class="chapter-group" data-reel-group="edit">
+        <div class="eyebrow">点击跳转章节　/　实机剪辑，已压缩等待时间</div>
+        <div class="chapters" role="group" aria-label="操作实录章节跳转">
+          <button type="button" data-start="0"><span class="t">00:00</span> 成片对照</button>
+          <button type="button" data-start="6"><span class="t">00:06</span> 选中部件</button>
+          <button type="button" data-start="23"><span class="t">00:23</span> 动画运镜</button>
+          <button type="button" data-start="36"><span class="t">00:36</span> 图片文字</button>
+          <button type="button" data-start="50"><span class="t">00:50</span> 用量比价</button>
+          <button type="button" data-start="63"><span class="t">01:03</span> 导出成片</button>
+        </div>
+        <div id="pricing" class="price-box" role="group" aria-label="按 10 秒示例的用量比价，点价格看用量演示 00:50">
+          <div class="price-head"><span><b>按 10 秒示例</b> · 新增画面 API 费对照</span><span class="price-go">点价格看 00:50 演示</span></div>
+          <div class="price-grid">
+            <button type="button" class="price-cell local" data-start="50" aria-describedby="price-note"><b>本机重剪</b><strong>¥0</strong><span>导入素材 · 本机渲染</span></button>
+            <button type="button" class="price-cell" data-start="50" aria-describedby="price-note"><b>MiniMax-H3 768P</b><strong>¥5.00</strong><span>同长生成参考</span></button>
+            <button type="button" class="price-cell" data-start="50" aria-describedby="price-note"><b>Seedance 2.0 720P</b><strong>≈ ¥9.94</strong><span>同长生成参考</span></button>
+          </div>
+          <p class="price-note" id="price-note">按工作台 2026-12-18 内置单价试算，仅比新增画面 API 费。素材制作、硬件、电费和声音另计。同长不代表同画质，实际以平台账单为准。</p>
+        </div>
+      </div>
+      <div class="chapter-group" data-reel-group="showreel" hidden>
+        <div class="eyebrow">宣传片章节　/　点击从该处播放</div>
+        <div class="chapters" role="group" aria-label="宣传片章节跳转">
+          <button type="button" data-start="8"><span class="t">00:08</span> 摇滚 MV</button>
+          <button type="button" data-start="31.3"><span class="t">00:31</span> 海边活动</button>
+          <button type="button" data-start="48"><span class="t">00:48</span> 产品广告</button>
+          <button type="button" data-start="60.5"><span class="t">01:00</span> 机械拆解</button>
+          <button type="button" data-start="77.5"><span class="t">01:17</span> 古装短剧</button>
+          <button type="button" data-start="92.9"><span class="t">01:32</span> 剪辑导出</button>
+        </div>
+        <p class="note">片中包含外部制作的三维素材。叠衣机的爆炸图和折衣动作来自开发版，公开版暂未包含。</p>
+        <div class="extra">
+          <a href="media/vmaker-product-shaver-ad.mp4">极锋 S9 样片 ↗</a>
+          <a href="media/editor.png">编辑台原图 ↗</a>
+          <a href="https://github.com/fengzhi09/vmaker-studio/blob/main/doc/industrial-3d.md">工业设计建模指南 ↗</a>
+        </div>
       </div>
     </div>
   </section>
   <section id="start" class="shell steps">
-    <div><div class="eyebrow">01　/　首次使用</div><h2>试剪一场雨夜。</h2>
-      <p>先安装 Docker 和 Git，在终端运行以下命令。首次构建会下载依赖，完成后在浏览器打开 <code>http://127.0.0.1:5388</code>。</p>
+    <div><div class="eyebrow">01　/　首次使用</div><h2>试剪这台相机。</h2>
+      <p>练习无需云端密钥。安装 Docker 和 Git 后执行以下命令，首次构建需联网。完成后打开 <code>http://127.0.0.1:5388</code>。</p>
       <pre tabindex="0" aria-label="启动本机工作台"><code>git clone https://github.com/fengzhi09/vmaker-studio.git
 cd vmaker-studio
 docker compose up -d --build studio</code></pre>
       <a class="arrow" href="https://github.com/fengzhi09/vmaker-studio/blob/main/doc/deployment.md">本机运行与故障排查 ↗</a>
+      <p class="practice"><b>练习素材</b><a href="media/xiaoman-camera.glb" download>小满相机 GLB ↓</a><a href="media/xiaoman-kit.zip" download>完整练习包 ZIP ↓</a><a href="media/xiaoman-10s.mp4">看 10 秒成片 ↗</a><a href="./manual.html#camera">操作步骤 ↗</a></p>
+      <p class="practice practice-alt"><b>不想下载</b>项目空间 → 示例项目 → 守夜之约 → 进入体验。</p>
     </div>
     <ol>
-      <li><b>打开示例项目</b><p>在「项目空间」找到《守夜之约》，点「进入体验」。播放第二镜，听听提灯人说了什么。</p></li>
-      <li><b>存到我的项目</b><p>保留一份可编辑副本。切到第二镜，点「改字」，换一句台词字幕。原来的旁白会保留。</p></li>
-      <li><b>预览并导出</b><p>从第一镜开始回看转场，再导出 MP4。使用外部生成服务前，请先核对发送的素材和费用。</p></li>
+      <li><b>导入练习素材</b><p>解压练习包，在「项目空间」导入 JSON，再到「3D 模型」导入 GLB。</p></li>
+      <li><b>给相机换色</b><p>选机身改色，另存后用三维导演出片，加入候选。也可先用包里的视频试剪。</p></li>
+      <li><b>加图改字导出</b><p>分镜稿第二镜添加图片，点「全部送到剪辑」，改字、导出。</p></li>
     </ol>
   </section>
   <section class="links" id="dev"><div class="shell">
     <div class="eyebrow">02　/　文档</div><h2>选一条路继续。</h2>
     <div class="reads">
-      <a href="https://github.com/fengzhi09/vmaker-studio/blob/main/doc/user-guide.md"><b>创作者手册 ↗</b><span>新建项目、准备人物参考图、剪辑和导出</span></a>
+      <a href="./manual.html"><b>使用说明书 · 人类版</b><span>从五个片场选身份，跟着实片做第一镜</span></a>
       <a href="https://github.com/fengzhi09/vmaker-studio/blob/main/doc/developer-guide.md"><b>开发者指南 ↗</b><span>本地构建、协议、渲染引擎与隔离验证</span></a>
       <a href="https://github.com/fengzhi09/vmaker-studio/blob/main/CONTRIBUTING.md"><b>参与开发 ↗</b><span>复现问题、提交改动与 UI 走查</span></a>
     </div>
-    <p class="mcp-inline"><span>MCP 接入：</span><a href="./mcp.html">人类版 · 按步骤接入 →</a><a href="./llms.txt" download>AI 版 · llms.txt ↓</a><span class="mcp-inline-note">3D 资产市场、团队能力 · Coming soon</span></p>
+    <p class="mcp-inline"><a href="./manual.html">使用手册 · 人类版 →</a><a href="./mcp.html">MCP 接入 →</a><a href="./llms.txt" download>AI 版 · llms.txt ↓</a><span class="mcp-inline-note">3D 资产市场、团队能力 · Coming soon</span></p>
   </div></section>
 </main>
 <footer class="shell"><span>© 2026 VMaker contributors</span><a href="https://github.com/fengzhi09/vmaker-studio/blob/main/LICENSE">源码可见 · MITNC-1.0 ↗</a></footer>

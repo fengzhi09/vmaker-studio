@@ -1,6 +1,6 @@
 # 维护说明与官网
 
-更新于 2026-12-30 20:50（UTC+8）。[变更记录](changelog.md) · [回到文档中心](README.md)
+更新于 2026-12-30 23:44（UTC+8）。[变更记录](changelog.md) · [回到文档中心](README.md)
 
 ## 每篇文档解决一件事
 
@@ -17,12 +17,15 @@
 
 | 来源 | 目标 |
 | --- | --- |
+| `doc/manual.html`、`doc/manual.css`、`doc/stages.css`、`doc/manual.js` | 同名文件放在根目录，五个片场海报与操作截图放在 `media/` |
 | `doc/index.html`、`doc/site.css`、`doc/mark.svg` | `index.html`、`site.css`、`mark.svg` |
 | `doc/media/editor.png`、`doc/media/poster-product-shaver.jpg`、`doc/media/vmaker-product-shaver-ad.mp4` | `media/` 下同名文件 |
-| `doc/reel.js`、`doc/media/` 下的宣传片、字幕与海报 | 保持相对路径 |
+| `doc/reel.js`、`doc/media/` 下的两条视频、字幕、海报、操作稿和练习文件（含 `xiaoman-kit.zip`） | 保持相对路径 |
 | `doc/mcp.html`、`doc/mcp.css`、`doc/mcp.js`、`doc/mcp.md` 和 `doc/llms.txt` | 根目录下同名文件 |
 | 从 MCP 的 `tools/list` 导出的 `mcp-tools.json`，以及 `vmaker-mcp.zip` | 站点根目录，归档仅收录桥接器运行模块、手册与许可 |
 | 根目录 `LICENSE` 和空白 `.nojekyll` | 站点根目录 |
+
+人类版使用说明书的正文在 `doc/manual.html`，每章用唯一的锚点。更新章节时同步左侧目录与正文顺序。前五个片场取自官方宣传片，替换影片后要复核各片段的起止时间、字幕和公开版功能范围。计价示例需同时复核试算来源、日期和口径。
 
 发布前检查所有站内链接和媒体来源，确认演示使用可公开的内置示例，图片中没有账号、个人工程和本机路径。在 Chrome 中验证桌面与窄屏、键盘导航、视频播放和下载。发布后复查线上页面与发布提交，核实 CSS 和视频的相对路径在项目子路径下正常。
 

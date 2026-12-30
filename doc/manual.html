@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VMaker 使用手册</title>
+  <meta name="description" content="音乐人、活动策划、电商运营、工业设计师和短剧导演的 VMaker 实操手册。五个片场的画面、从第一镜到导出的操作步骤与费用说明。">
+  <meta name="theme-color" content="#f5f5ec">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="manual.css">
+  <link rel="stylesheet" href="stages.css">
+  <script src="manual.js" defer></script>
+</head>
+<body class="manual-page">
+<a class="manual-skip" href="#manual-article">跳到正文</a>
+<header class="manual-header">
+  <div class="manual-topbar">
+    <a class="manual-brand" href="./" aria-label="VMaker 官网"><img alt="" width="37" height="33" src="mark.svg"><span>vmaker</span></a>
+    <nav class="manual-topnav" aria-label="主导航">
+      <a href="./">官网</a>
+      <a class="is-current" href="./manual.html" aria-current="page">使用手册</a>
+      <a href="./mcp.html">MCP 接入</a>
+      <a class="manual-topnav-download" href="./llms.txt" download>AI 版下载 ↓</a>
+    </nav>
+  </div>
+</header>
+<div class="manual-layout">
+  <aside class="manual-sidebar" id="manual-sidebar" aria-label="手册导航与搜索">
+    <button class="manual-mobile-toggle" id="manual-mobile-toggle" type="button" aria-expanded="false" aria-controls="manual-sidebar-panel">
+      <span>目录与搜索</span><span class="manual-mobile-toggle-state" aria-hidden="true">展开</span>
+    </button>
+    <div class="manual-sidebar-panel" id="manual-sidebar-panel">
+      <div class="manual-search" role="search">
+        <label class="manual-search-label" for="manual-search-input">搜索全书</label>
+        <div class="manual-search-field">
+          <input class="manual-search-input" id="manual-search-input" type="search" placeholder="输入关键词，如 导出、相机…" autocomplete="off" spellcheck="false">
+          <button class="manual-search-clear" id="manual-search-clear" type="button" hidden>清空</button>
+        </div>
+        <p class="manual-search-status" id="manual-search-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="manual-toc-title" id="manual-toc-title">目录</p>
+      <nav class="manual-toc" id="manual-toc" aria-labelledby="manual-toc-title">
+        <a href="#roles">五个片场</a>
+<a href="#mv">音乐人 · 摇滚 MV</a>
+<a href="#event">活动策划 · 海边活动</a>
+<a href="#shop">电商运营 · 产品广告</a>
+<a href="#machine">工业设计师 · 机械拆解</a>
+<a href="#story">短剧导演 · 古装短剧</a>
+<a href="#start">安装与启动</a>
+<a href="#first">第一次试剪</a>
+<a href="#camera">72 秒相机练习</a>
+<a href="#workspace">新建与保存</a>
+<a href="#assets">人物、场景与素材库</a>
+<a href="#model">3D 建模与精修</a>
+<a href="#board">分镜与四种模式</a>
+<a href="#cut">文字、图片与动画</a>
+<a href="#sound">旁白、音乐与混音</a>
+<a href="#models">模型与服务设置</a>
+<a href="#cost">用量、计费与比价</a>
+<a href="#export">导出、分享与迁移</a>
+<a href="#faq">常见问题</a>
+<a href="#connect">AI 助手与 MCP</a>
+      </nav>
+      <div class="manual-search-results" id="manual-search-results" role="region" aria-label="搜索结果" hidden></div>
+    </div>
+  </aside>
+  <main class="manual-main" id="manual-main">
+    <article class="manual-article" id="manual-article">
+      <header class="manual-intro">
+        <p class="manual-eyebrow">人类版　/　创作者指南</p>
+        <h1 id="manual-title">VMaker 使用手册</h1>
+      </header>
+      <section id="roles">
+<h2>今天，你在哪个片场？</h2>
+<p>选一个身份，看对应片段，跟着做第一镜。</p>
+<div class="stage-list">
+<a class="stage-card" href="#mv"><img width="864" height="486" src="media/stage-mv.jpg" alt=""><span class="stage-role">音乐人</span><strong>摇滚 MV</strong><span class="stage-caption">让副歌踩在鼓点上 ↗</span></a>
+<a class="stage-card" href="#event"><img width="864" height="486" src="media/stage-event.jpg" alt=""><span class="stage-role">活动策划</span><strong>海边活动</strong><span class="stage-caption">把日落剪成邀请函 ↗</span></a>
+<a class="stage-card" href="#shop"><img width="864" height="486" src="media/stage-shop.jpg" alt=""><span class="stage-role">电商运营</span><strong>产品广告</strong><span class="stage-caption">拍清材质与卖点 ↗</span></a>
+<a class="stage-card" href="#machine"><img width="864" height="486" src="media/stage-machine.jpg" alt=""><span class="stage-role">工业设计师</span><strong>机械拆解</strong><span class="stage-caption">讲清结构和装配 ↗</span></a>
+<a class="stage-card" href="#story"><img width="864" height="486" src="media/stage-story.jpg" alt=""><span class="stage-role">短剧导演</span><strong>古装短剧</strong><span class="stage-caption">让同一角色连得上戏 ↗</span></a>
+</div>
+<p><strong>第一次来？</strong> <a href="#start">启动工作台</a>后，可以直接<a href="#first">改一镜内置样片</a>。也可以<a href="media/xiaoman-kit.zip">下载练习包</a>，照着 <a href="#camera">72 秒教程</a>做一条相机广告。两条练习都不用配置云端密钥。</p>
+</section>
+<section id="mv">
+<h2>音乐人　把副歌拍出力量</h2>
+<figure class="manual-film"><video controls playsinline preload="none" width="1920" height="1080" src="media/vmaker-showreel.mp4#t=8,31.3" poster="media/stage-mv.jpg" aria-label="《五个片场，一张剪辑台》 · 摇滚 MV　00:08–00:31"><track src="media/showreel-zh.vtt" kind="captions" srclang="zh-Hans" label="简体中文"><a href="media/vmaker-showreel.mp4#t=8,31.3">打开视频</a></video><figcaption>《五个片场，一张剪辑台》 · 摇滚 MV　00:08–00:31</figcaption></figure>
+<p><strong>带上</strong> 一首已获授权的歌、分段歌词和一张主唱参考图。先做一个主歌切副歌的片段。</p>
+<h3>从第一拍开始</h3>
+<ol>
+<li>在「项目空间」新建项目，再点「新增视频 → 音乐 MV」。选已有音频，导入歌曲。歌词按主歌、副歌分段。没有歌时也能先排镜头。</li>
+<li>选「本地按段分镜」，看预览。把主歌最后一句和副歌第一句分开，核对时长后点「创建分镜」。</li>
+<li>在「项目资产池」准备主唱和舞台。先确认人物定妆图，3D 表演还需要可用的角色模型。在「分镜稿 → 角色与摄影」为两镜选同一个人和同一座舞台。</li>
+<li>第一镜给琴弦特写，第二镜用全景，亮灯时切入副歌。依次挑选候选，送到剪辑。没有模型时，先用两张现场照和<a href="#cut">图片推近</a>试节奏。</li>
+</ol>
+<p><strong>听一遍再交片。</strong> 音轨总时长对齐，不保证每个字踩拍。用方向键找到第一下鼓点，调整切镜位置。检查乐声在镜头交界处有没有突然中断。</p>
+<p><strong>费用。</strong> 本地分镜、导入与复剪不调用云端。AI 分镜、生歌、生成角色或镜头要分别核对调用清单。</p>
+<div class="actions"><a href="#sound">调歌曲与音量</a><a href="#board">挑选画面</a><a href="#export">导出 MV</a></div>
+</section>
+<section id="event">
+<h2>活动策划　做一支海边邀请片</h2>
+<figure class="manual-film"><video controls playsinline preload="none" width="1920" height="1080" src="media/vmaker-showreel.mp4#t=31.3,48" poster="media/stage-event.jpg" aria-label="《五个片场，一张剪辑台》 · 海边活动　00:31–00:48"><track src="media/showreel-zh.vtt" kind="captions" srclang="zh-Hans" label="简体中文"><a href="media/vmaker-showreel.mp4#t=31.3,48">打开视频</a></video><figcaption>《五个片场，一张剪辑台》 · 海边活动　00:31–00:48</figcaption></figure>
+<p><strong>带上</strong> 一张场地图、两段活动素材，以及确认过的日期、地点和报名方式。让观众在静音状态也知道何时去、怎么去。</p>
+<h3>三镜讲清一场活动</h3>
+<ol>
+<li>「新增视频 → 剧集 / 短片」，用三段文字排出 <strong>沙滩全景、篝火互动、集合信息</strong>。在分镜稿为每镜点「添加素材」。先让首镜的地标清楚可见。</li>
+<li>选海边照片，在「画面」给起止帧设置不同缩放。第二镜导入活动视频。想移除片中荧光棒一类的独立道具，需要带对象信息的本机 3D 镜头。暂停，框选后在「对象」里核实命中项，再重渲。</li>
+<li>在尾镜点「添加文字」，分别放日期时间、集合地点。把报名图放到「画面层」，调整位置。留够读完的时间。</li>
+<li>在导出窗选择竖屏规格后复看。横版里靠边的字在竖屏里可能被裁掉。若活动延期，只改日期文字，再导出一份。</li>
+</ol>
+<p><strong>交片前。</strong> 用手机静音看一次，再核对场次和地址。本地 MP4 作为静音画面导入，想保留现场声需单独准备授权音轨。</p>
+<p><strong>费用。</strong> 导入照片、调整文字和关键帧可在本机完成。生成新场景或配音前再确认服务和金额。</p>
+<div class="actions"><a href="#cut">调字幕与图片</a><a href="#model">选中 3D 对象</a><a href="#export">导出竖屏</a></div>
+</section>
+<section id="shop">
+<h2>电商运营　把卖点拍给顾客看</h2>
+<figure class="manual-film"><video controls playsinline preload="none" width="1920" height="1080" src="media/vmaker-showreel.mp4#t=48,60.5" poster="media/stage-shop.jpg" aria-label="《五个片场，一张剪辑台》 · 产品广告　00:48–01:00"><track src="media/showreel-zh.vtt" kind="captions" srclang="zh-Hans" label="简体中文"><a href="media/vmaker-showreel.mp4#t=48,60.5">打开视频</a></video><figcaption>《五个片场，一张剪辑台》 · 产品广告　00:48–01:00</figcaption></figure>
+<p><strong>带上</strong> 一张产品主图、一个真实卖点和一份可公开使用的模型或实拍视频。片中用刀网和水珠表现质感，练习可以从相机换色开始。</p>
+<h3>先做一条 10 秒广告</h3>
+<ol>
+<li>点「新增视频 → 产品广告」。第一镜写“看清主体和表面”，第二镜写“使用场景和一句卖点”。想直接照做，先<a href="#camera">导入小满相机练习包</a>。</li>
+<li><strong>第一镜 4 秒。</strong> 用 GLB 拍一条棚拍环绕。检查品牌、正面和细节，别让镜头转到没有信息的背面。导入的是视频时，用「添加素材」直接放进候选。</li>
+<li><strong>第二镜 6 秒。</strong> 选「图片镜头」，添加场景图，缓缓推近。点「改字」换标题和一句利益点，避免挡住产品。</li>
+<li>需要第二个配色时，单选外壳，改材质后另存。用同一机位、运镜和灯光重新拍摄。对比两版，确认按键和镜头没有变色。</li>
+</ol>
+<p><strong>交片前。</strong> 看实物核对颜色、规格与广告用语。检查「用量 → 当前项目费用」，区分复用素材和另行生成的费用。</p>
+<p><strong>费用。</strong> 小满示例新增画面 API 费为 0 元。原始建模、拍摄、硬件和其他服务另算。</p>
+<div class="actions"><a href="#camera">跟做相机广告</a><a href="#cost">对比 10 秒费用</a><a href="#export">导出成片</a></div>
+</section>
+<section id="machine">
+<h2>工业设计师　讲清零件怎么配合</h2>
+<figure class="manual-film"><video controls playsinline preload="none" width="1920" height="1080" src="media/vmaker-showreel.mp4#t=60.5,77.5" poster="media/stage-machine.jpg" aria-label="《五个片场，一张剪辑台》 · 机械拆解　01:00–01:17"><track src="media/showreel-zh.vtt" kind="captions" srclang="zh-Hans" label="简体中文"><a href="media/vmaker-showreel.mp4#t=60.5,77.5">打开视频</a></video><figcaption>《五个片场，一张剪辑台》 · 机械拆解　01:00–01:17</figcaption></figure>
+<p><strong>先看版本。</strong> 片中叠衣机的爆炸图、折衣动作来自开发版。公开版可导入分件 GLB、单选部件、改材质、换机位拍摄。要呈现拆装过程，请准备拆解状态的模型或已有动画。</p>
+<h3>做一组整机、内部和局部镜头</h3>
+<ol>
+<li><strong>整机。</strong> 在「素材库 → 3D 模型」导入 GLB。旋转检查正背面，在「3D 资产编辑台」看有多少可选部件。只有一个网格时，先回建模源文件拆分。</li>
+<li><strong>内部。</strong> 有拆解状态的 GLB 时单独导入，保留装配版。用同一方位和俯仰角拍两版静帧，检查零件是否一一对应。已有拆解 MP4 时，直接导入第二镜。</li>
+<li><strong>局部。</strong> 选中目标零件，先看轮廓，再调粗糙度、金属度或清漆。框选时检查选中数量，别给相邻件一并上色。点「预览编辑结果」后另存新模型。</li>
+<li>每镜核对「三维导演」里的加入目标。把整机、拆解和局部依次加入候选，送到编辑台。用短文字标示部件名称与运动方向。</li>
+</ol>
+<p><strong>交片前。</strong> 检查转轴、装配间隙、遮挡、零件数量。由图片推定的内部结构要明确标注，不能当作工程尺寸。面素比只能说明几何采样密度。</p>
+<p><strong>费用。</strong> 导入、改材质和本机渲染可离线做。调用生图、云端重建或视觉审查前先确认费用。</p>
+<div class="actions"><a href="#model">建模与精修</a><a href="#assets">管理版本</a><a href="#camera">练习选外壳</a></div>
+</section>
+<section id="story">
+<h2>短剧导演　用反应镜头留住悬念</h2>
+<figure class="manual-film"><video controls playsinline preload="none" width="1920" height="1080" src="media/vmaker-showreel.mp4#t=77.5,92.9" poster="media/stage-story.jpg" aria-label="《五个片场，一张剪辑台》 · 古装短剧　01:17–01:32"><track src="media/showreel-zh.vtt" kind="captions" srclang="zh-Hans" label="简体中文"><a href="media/vmaker-showreel.mp4#t=77.5,92.9">打开视频</a></video><figcaption>《五个片场，一张剪辑台》 · 古装短剧　01:17–01:32</figcaption></figure>
+<p><strong>带上</strong> 两名角色的定妆参考、一张场景图和一段对话。先用三镜排一次正反打。</p>
+<h3>先定人，再试戏</h3>
+<ol>
+<li>在同一个项目的资产池给两名人物分别命名，上传或生成定妆参考图，核对后保存。再保存宫门场景。多个镜头复用同一套参考。</li>
+<li>点「新增视频 → 剧集 / 短片」，写出全景交代位置、甲说话、乙反应三段。例如，甲说“昨夜，谁进过书房？”乙望向门边，没有回答。创建分镜。</li>
+<li>在「角色与摄影」逐镜核对人物、左右位置和景别。先出双人全景，再给两人各一个近景。图片或视频生成前，复核当前镜绑定的人物与场景图。</li>
+<li>把候选送到剪辑。先对说话人与字幕，再在回答之前留一个停顿。新增下一集时在原项目「新增视频」，复用人物和场景。</li>
+</ol>
+<p><strong>交片前。</strong> 对照相邻两镜看服饰、发饰、光线与视线。字幕改字保留旧语音，台词变化后需单独更新配音。换集前先保存。</p>
+<p><strong>费用。</strong> 先用本地模板读一遍节奏。定妆图、视频直出、配音可能分次计费，先试一镜再考虑整片。</p>
+<div class="actions"><a href="#assets">固定人物与场景</a><a href="#board">逐镜选模式</a><a href="#sound">配对白</a></div>
+</section>
+<section id="start">
+<h2>在自己的电脑上打开 VMaker</h2>
+<p>先安装 Git、Docker 和 Docker Compose v2，启动 Docker。在终端依次运行下面三行。已经有工作台的用户可以直接<a href="#first">试剪</a>。</p>
+<pre tabindex="0"><code class="language-sh">git clone https://github.com/fengzhi09/vmaker-studio.git
+cd vmaker-studio
+docker compose up -d --build studio
+</code></pre>
+<p>第一次构建需要联网下载依赖。完成后在同一台电脑打开 <a href="http://127.0.0.1:5388/">http://127.0.0.1:5388/</a>，看到「项目空间」即可。默认数据保存在 Docker 命名卷中。以后在这个目录执行 <code>docker compose up -d studio</code> 就能再次启动。</p>
+<h3>哪些操作需要密钥？</h3>
+<p>试剪内置样例、导入自己的图片或模型、本地模板、文字调整和导出都可以先做。需要生成新内容时再到<a href="#models">模型设置</a>选择服务。使用工作台界面无需 MCP 令牌。</p>
+<h3>打不开时</h3>
+<p>在项目目录运行 <code>docker compose ps</code> 查看 studio 状态，再用 <code>docker compose logs --tail 60 studio</code> 查看末尾记录。若你用的是源码启动的本机版，默认地址为 <a href="http://127.0.0.1:5288/">127.0.0.1:5288</a>，和容器版的数据可能不同。</p>
+<div class="actions"><a href="#first">试剪内置样片</a><a href="#camera">做相机练习</a><a href="#faq">排查问题</a></div>
+</section>
+<section id="first">
+<h2>用《守夜之约》改一句字幕</h2>
+<p>无需准备素材。打开「项目空间 → 示例项目」，找《星河旅店 S01E02 · 守夜之约》。</p>
+<ol>
+<li>点「进入体验」，在左侧选第二镜「提灯迎客」。按空格播放，再按一次暂停。</li>
+<li>点「存到我的项目」。也可以回到示例列表点「复制到我的项目」。确认现在操作的是副本。</li>
+<li>点画面上的字幕，再点「改字」。输入一句新字幕，应用后回放。原配音仍在。</li>
+<li>点右上角「保存」，回到「我的项目」重开副本。改好的字幕应当还在，内置示例保留原样。</li>
+</ol>
+<figure><a href="media/editor.png"><img src="media/editor.png" loading="lazy" alt="第二镜在左侧选中，预览位于中央，时间线在下方"></a><figcaption>第二镜在左侧选中，预览位于中央，时间线在下方。点击查看大图。</figcaption></figure>
+<p>如果只想要一张海报，在「导出」里保存当前帧。想带走整个可编辑工程，请看<a href="#export">导出与迁移</a>。</p>
+</section>
+<section id="camera">
+<h2>跟做一条 10 秒相机广告</h2>
+<figure class="manual-film"><video controls playsinline preload="none" width="1920" height="1080" src="media/vmaker-edit.mp4" poster="media/edit-cover.jpg" aria-label="小满相机 · 72 秒实机操作剪辑，已压缩等待时间"><track src="media/edit-zh.vtt" kind="captions" srclang="zh-Hans" label="简体中文"><a href="media/vmaker-edit.mp4">打开视频</a></video><figcaption>小满相机 · 72 秒实机操作剪辑，已压缩等待时间</figcaption></figure>
+<div class="actions"><a href="media/xiaoman-kit.zip" download>下载完整练习包</a><a href="media/xiaoman-10s.mp4">看成片</a><a href="media/edit-transcript.txt">文字步骤</a></div>
+<p>解压练习包。在「项目空间 → 我的项目」点「导入 JSON」，选 <code>01-start.json</code>。它只提供两镜起点。按下面步骤逐个添加媒体。</p>
+<ol>
+<li><strong>00:06　选中机身。</strong> 选第一镜。在「素材库 → 3D 模型 → 导入 GLB」选 <code>02-camera.glb</code> 并保存。打开「3D 资产编辑台」，点正面图左侧，确认只选中「机身外壳」。</li>
+<li><strong>换色。</strong> 切到「真实 PBR 外观」，点「仅改材质质感」，勾选「覆盖颜色」。颜色用 <code>#009d91</code>，粗糙度 23%，清漆 80%。预览，再「另存为新模型」。</li>
+<li><strong>00:23　动画。</strong> 在新模型上开「三维导演」，选环绕、棚拍、方位角 0°、俯仰角 12°、时长 4 秒。预览静帧，点「出片」，加入第一镜视频候选。想跳过前面三步，直接在第一镜添加 <code>03-orbit.mp4</code>。</li>
+<li><strong>00:36　图和字。</strong> 在「分镜稿 → 文稿」选第二镜，选「图片镜头」，添加 <code>04-lake.jpg</code>。检查两镜候选，点「全部送到剪辑」。标题改为「小满 · 日落时分」，字幕改为「把晚霞装进口袋」，选「电影字幕」。<a href="#cut">把湖景缓缓推近</a>。</li>
+<li><strong>00:50　看费用。</strong> 保存后到「用量 → 当前项目费用」<a href="#cost">核对本机试算</a>。</li>
+<li><strong>01:03　导出。</strong> 回编辑台，选「导出 → 16:9 横屏标准 → 导出静音 MP4」。与 <code>05-result.mp4</code> 对照，成片应有 300 帧。</li>
+</ol>
+</section>
+<section id="workspace">
+<h2>项目、视频和分镜怎样组织？</h2>
+<p>项目用来归拢一组片子和能复用的资产。一条视频有自己的分镜、时间线和导出文件。每一镜可以先留几个版本，再决定用哪个。</p>
+<h3>从空项目开始</h3>
+<ol>
+<li>在「项目空间」点「新建项目」。填项目名称，简介可留空。只有名字也能创建，不要求马上制作视频。</li>
+<li>先做素材就点项目卡的「打开项目资产池」。已经有脚本就选「新增视频」，再选产品广告、音乐 MV 或剧集 / 短片。</li>
+<li>在同一项目里可以做一组广告、多首 MV 或多集短剧。核对归属和标题，点「创建分镜」。需要自动制作时，在「一键自动成片」里确认调用清单和暂停选项。</li>
+</ol>
+<h3>接着上次剪</h3>
+<p>点「保存」，等未保存提示消失。下次从「我的项目」找项目和视频，选「打开编辑」或「分镜稿」。保留两个版本时，先通过标题旁的管理入口另存副本，再改文稿。</p>
+<p><strong>看到版本冲突？</strong> 若另一个窗口先保存了视频，请先把手上的草稿另存为副本，再打开最新版本核对。不要直接丢弃草稿。</p>
+<div class="actions"><a href="#assets">资产放在哪里</a><a href="#board">怎么拆镜</a><a href="#export">备份与迁移</a></div>
+</section>
+<section id="assets">
+<h2>一次准备，多镜复用</h2>
+<p><strong>项目资产池</strong> 适合给同一组片子固定演员、场景和产品。想在其他项目继续用，打开「素材库」核对所属项目，选择克隆或导入素材包。</p>
+<figure><a href="media/guide-assets.jpg"><img src="media/guide-assets.jpg" loading="lazy" alt="海盐绿和原色相机同时保存在模型库，原件仍可打开"></a><figcaption>海盐绿和原色相机同时保存在模型库，原件仍可打开。点击查看大图。</figcaption></figure>
+<h3>给人物做定妆</h3>
+<p>在资产池新建人物，填写名称并上传清晰、获授权的参考图。保存后检查面部、发型和服饰。普通照片可以作画面参考，需要 3D 表演还要生成或关联可用的角色模型。图生视频前先检查参考图是否对应本镜人物。</p>
+<h3>建一个反复出现的场景</h3>
+<p>新建场景，先保存名称与描述，再补参考图或绑定 3D 场景。在「分镜稿 → 角色与摄影」给多镜选同一场景。换场时只调整目标镜头。</p>
+<h3>导入或新建物体</h3>
+<p>在「3D 模型」选「导入 GLB」，或者用「新建物体」搭建。AI 建模要核对模型设置和调用授权。保存时用名称区分原件和新配色。单纯导入 MP4 后无法单独选中画面里的零件。</p>
+<div class="actions"><a href="#model">精修零件</a><a href="#board">多镜复用</a><a href="#export">导出资产包</a></div>
+</section>
+<section id="model">
+<h2>只改选中的部件</h2>
+<h3>从模型开始</h3>
+<p>打开「素材库 → 3D 模型」，在模型卡点「3D 资产编辑台」。切到部件 ID 视图，点选或框选，核对右侧列表中的名称与件数。选错时撤销或清空，换个方向再选。</p>
+<figure><a href="media/guide-parts.jpg"><img src="media/guide-parts.jpg" loading="lazy" alt="颜色块用于区分部件。相机的 54 件里只选中了机身外壳"></a><figcaption>颜色块用于区分部件。相机的 54 件里只选中了机身外壳。点击查看大图。</figcaption></figure>
+<ul>
+<li><strong>只换材质。</strong> 切到「真实 PBR 外观」，选「仅改材质质感」，调整粗糙度、金属度或清漆。需换色时勾选「覆盖颜色」。预览后另存。</li>
+<li><strong>要改几何。</strong> 选择风格、材质、体形，查看建议档位，按需要设目标面素比或面数。缺件时可以先添加几何部件。用同一机位看轮廓、倒角、间隙是否真的改善。</li>
+<li><strong>理解 F/P。</strong> F 为有效三角面数，P 为参考图对应的前景像素。没有可靠分母时不要比较。若整个外壳是一块网格，提高面数不会把按钮自动拆出来。</li>
+</ul>
+<h3>从一张设计稿开始</h3>
+<p>在「项目资产池 → 新建道具」填名称、实际高度与用途。上传 6 列 × 5 行的结构图，确认「用作结构设计稿」。或先核实服务与费用，再生成结构稿。正交六面、六个斜视、装配、机械和换肤各占一行。</p>
+<p>打开「结构稿建模」。轮系证据充分时可用「机械装配求解 → 从设计稿新建」。复核原图有无同向重复、缺失视角和比例冲突，再看底部、接地和遮挡。看不到的内部结构需要实物或工程资料核对。<a href="https://github.com/fengzhi09/vmaker-studio/blob/main/doc/industrial-3d.md">工业建模详解</a></p>
+<h3>怎样把新版拍进片子？</h3>
+<p>在新版模型卡选「三维导演」，看清目标镜号，先预览静帧，确认后出片，加入候选并送到剪辑。另存模型后，已导出的视频不会自己变化。</p>
+<figure><a href="media/guide-shot.jpg"><img src="media/guide-shot.jpg" loading="lazy" alt="棚拍环绕，先看静帧，再将视频加入当前镜候选"></a><figcaption>棚拍环绕，先看静帧，再将视频加入当前镜候选。点击查看大图。</figcaption></figure>
+<div class="actions"><a href="#camera">跟做机身换色</a><a href="#machine">机械拆解</a><a href="#cut">在画面里选对象</a></div>
+</section>
+<section id="board">
+<h2>每一镜可以用不同的做法</h2>
+<p>在「分镜稿 → 文稿」点「粘贴文稿」。默认追加到末尾，替换全稿前确认镜数。点「编辑这一镜」选画面方式。只想混剪现有素材，可直接「添加素材」。</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>适合做什么</th>
+<th>开始前先确认</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3D 动画</td>
+<td>给同一产品换角度，角色换动作</td>
+<td>已有模型可本机拍摄。让 AI 编写镜头可能计费</td>
+</tr>
+<tr>
+<td>H3 视频直出</td>
+<td>角色表演、连续动作或环境变化</td>
+<td>核对人物定妆图、场景、首帧和时长，生图和视频可能分别计费</td>
+</tr>
+<tr>
+<td>图片镜头</td>
+<td>海报、风景、静物</td>
+<td>可用自己的图，再用关键帧做运镜。新生图另计</td>
+</tr>
+<tr>
+<td>本地模板</td>
+<td>先验证节奏、文案和字幕</td>
+<td>可直接选用，不用云端模型</td>
+</tr>
+</tbody>
+</table>
+<h3>选了新图，为什么成片没变？</h3>
+<p>「已选」是你在候选里看中的版本，「已上片」是还在时间线上播放的版本。选好后点「采用并送到剪辑」更新这一镜，或逐镜复查后点「全部送到剪辑」。本地导入时也可能直接更新当前镜，以页面上的标签为准。</p>
+<figure><a href="media/guide-choices.jpg"><img src="media/guide-choices.jpg" loading="lazy" alt="候选画布保留多版，右上角可把全片送到剪辑"></a><figcaption>候选画布保留多版，右上角可把全片送到剪辑。点击查看大图。</figcaption></figure>
+<p>添加本地 JPG、PNG、WebP 或 MP4 时先核对镜号。视频按静音画面导入。本地素材面板会提示时长和大小限制。整片批处理前再核对范围，避免重做已满意的镜头。</p>
+<div class="actions"><a href="#cut">调整时间线</a><a href="#cost">核对费用</a><a href="#models">配置模型</a></div>
+</section>
+<section id="cut">
+<h2>在剪辑台微调每一层</h2>
+<p>选中镜头后，在预览里点要改的内容。左侧选镜，中央看效果，下方时间线定位，右侧面板改参数。</p>
+<figure><a href="media/guide-edit.jpg"><img src="media/guide-edit.jpg" loading="lazy" alt="第一镜是相机环绕，第二镜是带文字的湖面图片"></a><figcaption>第一镜是相机环绕，第二镜是带文字的湖面图片。点击查看大图。</figcaption></figure>
+<h3>添加文字与改字</h3>
+<p>点「添加文字」新建一层。点已有标题或字幕，选「改字」并应用。想单独改字号、颜色、花字和入场动画，到「文字」面板。调整字幕不会重新生成配音。</p>
+<h3>用一张照片做推近动画</h3>
+<ol>
+<li>在「画面」选择主画面。叠加图片可用「导入图片 / 视频」或「复用素材」。先确认选中哪一层。</li>
+<li>对一条 6 秒、30 帧/秒的镜头，当前帧输入 0，中心 X、Y 都为 50%，缩放 100%，点「添加关键帧」。</li>
+<li>当前帧改成 179，把缩放调到 135%，确认两枚关键帧都在。回到起点，设置「到下一关键帧的缓动」，播放检查。其他时长请用对应的最后一帧。</li>
+</ol>
+<figure><a href="media/guide-motion.jpg"><img src="media/guide-motion.jpg" loading="lazy" alt="先设起点，再换到尾帧。只改同一帧不会产生连续运动"></a><figcaption>先设起点，再换到尾帧。只改同一帧不会产生连续运动。点击查看大图。</figcaption></figure>
+<h3>在成片里选 3D 对象</h3>
+<p>暂停带对象信息的本机 3D 镜头，点「对象」或在画面框选，核对高亮范围。找不到已添加人物时，从「本镜已添加」恢复显示。对原场景删除建模会触发重渲，先确认目标。普通 MP4 没有模型部件信息。</p>
+<p><strong>常用键。</strong> 空格播放或暂停，左右方向键逐帧移动。Ctrl 或 ⌘ 加 S 保存，加 Z 撤销，加 Shift 和 Z 重做。焦点在文字输入框内时，撤销只影响输入。</p>
+<div class="actions"><a href="#sound">调整声音</a><a href="#export">导出</a><a href="#faq">排查问题</a></div>
+</section>
+<section id="sound">
+<h2>让台词听得清，让音乐接得上</h2>
+<h3>添加声音</h3>
+<ul>
+<li><strong>旁白。</strong> 在分镜稿写本镜台词，核对角色和音色。要生成配音，先确认服务与授权。只改字幕后仍沿用旧音频，听一遍再决定是否重配。</li>
+<li><strong>音乐。</strong> 在「音乐库」选已有曲目，或导入有权使用的 MP3、WAV、FLAC。把播放头移到希望开始的位置，再点「加入时间线」。</li>
+<li><strong>音效。</strong> 在「音乐与音效」里对齐动作与声音。给相机环绕配点击声时，先定位到按钮动作那一帧，再放声音。</li>
+</ul>
+<h3>三遍检查</h3>
+<ol>
+<li>只听台词，检查字音和镜头切换有没有截掉句尾。</li>
+<li>加回音乐，在对白位置压低背景音，调整音轨起止与淡入淡出。</li>
+<li>看导出窗是否包含声音。若只有「导出静音 MP4」，先检查时间线上是否确有可听音轨、轨道有没有静音。</li>
+</ol>
+<p>作为画面添加的 MP4 会去掉原声。音乐库里的素材也要放到时间线上才会参与成片。生成音乐和语音可能另计，见<a href="#cost">声音费用</a>。</p>
+</section>
+<section id="models">
+<h2>什么时候要配置模型？</h2>
+<p><strong>能直接做的事。</strong> 已有图片、视频、GLB 和音频可以先剪。手动调文字、改模型材质、用本地模板和导出都不要求提供云端密钥。</p>
+<h3>只配置当前需要的任务</h3>
+<p>在「设置 → 模型设置」里选择任务与来源。编导用于分镜，代码与建模用于生成模型或镜头，视觉审查用于检查画面。生图、视频、配音、音乐各有自己的配置。</p>
+<ol>
+<li>先选择当前要用的服务。使用本地端点时，确认工作台进程能够访问它。容器中的本机地址通常指容器自身。</li>
+<li>云端授权在当前工作台的授权管理中配置。由环境变量提供时，联系启动者管理。不要把密钥写进项目、提示词或公开截图。</li>
+<li>保存后回到目标镜，先试一镜。配置保存成功只代表设置已写入。生成前看清将发送的素材、调用次数、服务端费用和停止选项。</li>
+</ol>
+<h3>自动成片前</h3>
+<p>选「一键自动成片」时检查缺失的模型、人物与预计调用。需要逐项看素材的，选不自动继续的检查点。取消后，已发出的请求仍可能计费。</p>
+<p><strong>换用另一台工作台后配置消失？</strong> 核对访问的是本机版还是容器版。它们分别保存授权，MCP 令牌也不能充当模型密钥。</p>
+<div class="actions"><a href="#board">四种画面模式</a><a href="#cost">用量与比价</a><a href="#connect">连接 AI 助手</a></div>
+</section>
+<section id="cost">
+<h2>这条 10 秒片花了多少钱？</h2>
+<p>「用量」可按日期、模型和项目查看本机记录。点「当前项目费用」，核对片长、请求、画面、生图和声音。失败和重试也要看记录。</p>
+<h3>用小满相机做一次试算</h3>
+<ol>
+<li>打开 10 秒练习工程。300 帧除以 30 帧/秒，对照时长为 10 秒。</li>
+<li>没有动画编程计费回执时，VMaker 会显示「未知」。先查项目记录和服务商账单。本次练习使用已有素材，在本机渲染，没有额外云端画面生成请求。</li>
+<li>在「实际画面 API 总费」填 0，比较两档文生视频参考价。手填金额只用于这次试算，清空后恢复。其他项目请填自己的金额。</li>
+</ol>
+<figure><a href="media/guide-price.jpg"><img src="media/guide-price.jpg" loading="lazy" alt="本机手填 0 元的用量试算。画面、生图、声音分开核对"></a><figcaption>本机手填 0 元的用量试算。画面、生图、声音分开核对。点击查看大图。</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>同为 10 秒</th>
+<th>计算方法</th>
+<th>新增画面 API 费</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本次本机剪辑</td>
+<td>复用模型和图片</td>
+<td>¥0</td>
+</tr>
+<tr>
+<td><a href="https://platform.minimax.cn/docs/pricing/overview?tab=api-enterprise">MiniMax-H3</a></td>
+<td>768P 标准版，每秒 ¥0.50</td>
+<td>¥5.00</td>
+</tr>
+<tr>
+<td><a href="https://docs.volcengine.com/docs/ark/seedance-2-0-model-resource-pack-rules?lang=zh">Seedance 2.0</a></td>
+<td>标准版 720P，无视频输入，216,000 词元</td>
+<td>约 ¥9.94</td>
+</tr>
+</tbody>
+</table>
+<p>按工作台 2026-12-18 内置单价计算。Seedance 参考为 1280 × 720 × 24 ÷ 1024 × 10 × 46 ÷ 1,000,000，即 9.936 元。24 帧是该报价的计算口径，练习工程仍是 30 帧/秒。</p>
+<p><strong>算整条片的成本时</strong>，还要另查编导、生图、配音、音乐、音效等开支，连同原始素材制作、硬件和电费一起考虑。这里只对比同长画面，制作方式与画质不同。工作台只看到本机留存记录，实际结算以服务商账单为准。</p>
+<div class="actions"><a href="#camera">核对样片</a><a href="#models">检查服务</a><a href="#export">导出</a></div>
+</section>
+<section id="export">
+<h2>交成片，还是留一份能接着改的工程？</h2>
+<h3>给观众看</h3>
+<p>点「保存 → 导出」，核对已上片的镜头、画幅、时长和声音。选横屏或竖屏输出，渲染完成点「下载视频」。只要一张图时，定位到目标画面，保存当前帧 PNG。导出成功不会自动上传。</p>
+<figure><a href="media/guide-export.jpg"><img src="media/guide-export.jpg" loading="lazy" alt="下载前再看一遍分辨率、声音与时长"></a><figcaption>下载前再看一遍分辨率、声音与时长。点击查看大图。</figcaption></figure>
+<h3>给自己留可编辑版本</h3>
+<ul>
+<li><strong>工程 JSON</strong> 保存剪辑结构与媒体引用。保存原始媒体和模型，别只带走 JSON。到目标工作台用「项目空间 → 导入 JSON」，按提示补齐缺失媒体。</li>
+<li><strong>资产包</strong> 在原项目资产池导出 <code>.vmaker-assets.json</code>，到目标项目资产池导入。先核对目标、冲突与条目数。导入后检查角色和模型关联。</li>
+<li><strong>整机迁移</strong> 保留数据目录或容器数据卷的备份，妥善保管其中的授权与个人资料。迁移后在副本里重开视频、抽查媒体与模型，能导出后再考虑清理旧数据。<a href="https://github.com/fengzhi09/vmaker-studio/blob/main/doc/deployment.md">备份说明</a></li>
+</ul>
+<h3>发布前</h3>
+<p>从导出窗切到「发布」，根据可用平台检查登录账号、封面和文案。逐一确认目标后再提交。发布视频前核对音乐、素材和人物的使用授权。</p>
+<p><strong>3D 资产市场和团队能力均为 Coming soon。</strong> 现在可以用文件在设备之间传递工程与素材。</p>
+</section>
+<section id="faq">
+<h2>卡在哪一步？</h2>
+<h3>刚刚用过的项目找不到</h3>
+<p>先检查访问端口。本机默认 5288，Docker 默认 5388。再回「项目空间 → 我的项目」，检查是否仍在示例预览，或尚未保存副本。</p>
+<h3>选了新图，导出还是旧版</h3>
+<p>到候选画布核对「已上片」，把目标版本送到剪辑。再核对播放头所在的镜号和覆盖它的画面层。</p>
+<h3>点机身时，整台相机一起变色</h3>
+<p>看「3D 资产编辑台」右侧选中了几件，检查是否启用了「覆盖颜色」。如果导入的是合并网格，请找保留部件的 GLB。普通图片和 MP4 不能按 3D 零件选择。</p>
+<h3>改了文字，听到的还是旧台词</h3>
+<p>字幕和音频独立。单独替换或重新配制语音。导入 MP4 时只取画面，需核对时间线上的音轨和静音开关。</p>
+<h3>费用显示未知，能当免费吗？</h3>
+<p>不能。先看本机请求和服务商记录，确认金额后再试算。查看<a href="#cost">用量与计费</a>。</p>
+<h3>本机渲染失败或导出缺字</h3>
+<p>检查素材是否齐全。源码运行还需要 Chrome 或 Chromium、FFmpeg 和中文字体。先试短镜头和较低分辨率，查看服务日志后再重试。不要在公开反馈里粘贴密钥或未脱敏日志。</p>
+</section>
+<section id="connect">
+<h2>想让 AI 助手帮你操作？</h2>
+<p>正常剪辑、管理素材和导出都可以直接用 VMaker。只有把工作台接到支持 MCP 的客户端时才需要下面的步骤。</p>
+<ol>
+<li>启动自己的工作台。在「设置 → MCP」生成令牌，保存在私密位置。</li>
+<li>从 <a href="./mcp.html">MCP 接入指南</a> 下载本机桥接器，照着配置启动命令、端口和环境变量。不要把令牌发给聊天助手。</li>
+<li>先问「只读列出本机项目和镜头，不做修改」。检查连到正确的工作台，再明确指定项目和操作。用完可在设置中撤销令牌。</li>
+</ol>
+<p><strong>给助手看的说明</strong> 包括工具清单、读写边界和检查步骤。分享前检查文件里没有你的私人配置。</p>
+<div class="actions"><a href="./mcp.html">MCP 接入指南</a><a href="./llms.txt">AI 版说明书</a><a href="./mcp-tools.json" download>工具参数</a></div>
+</section>
+      <nav class="manual-pager manual-pager-bottom" id="manual-pager-bottom" aria-label="上下章导航（底部）" hidden></nav>
+    </article>
+  </main>
+</div>
+<footer class="manual-footer">
+  <div class="manual-footer-inner">
+    <span>© 2026 VMaker contributors</span>
+    <span><a href="./">官网</a><a href="./mcp.html">MCP 接入</a><a href="./llms.txt" download>AI 版 · llms.txt ↓</a></span>
+  </div>
+</footer>
+</body>
+</html>
