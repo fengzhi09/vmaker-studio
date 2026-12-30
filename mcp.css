@@ -1,0 +1,106 @@
+/* MCP guide page styles layered on the shared brand tokens in site.css. */
+.mcp-page h1{margin:16px 0 18px;font-size:clamp(38px,4.9vw,64px);line-height:1.16;letter-spacing:-.045em}
+.mcp-page h1 span{color:var(--green)}
+.mcp-page nav a[aria-current="page"]{color:var(--green);font-weight:750;box-shadow:inset 0 -2px 0 var(--green)}
+.mcp-page nav a[aria-current="page"]:hover{text-decoration:none}
+.guide-hero{padding-block:clamp(22px,2.8vw,40px) clamp(18px,2.4vw,30px)}
+.guide-intro{min-width:0}
+.guide-intro .lead{font-size:clamp(17px,1.45vw,20px);line-height:1.65;color:var(--ink);max-width:40em;margin-bottom:16px}
+.guide-cta{margin:18px 0 12px;gap:12px 24px;flex-wrap:wrap}
+.guide-cta .button{gap:18px}
+.guide-cta .text-link{display:inline-block;color:var(--green);font-weight:650}
+.mcp-scope{font-size:14px;line-height:1.65;margin:0 0 12px;max-width:38em}
+.hero-resources{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;line-height:1.6;font-weight:600;margin:0;max-width:none}
+.mcp-page main a:not(.button):not(.mcp-nav):not(.mcp-entry){color:var(--green);font-weight:650}
+.setup,.aftercare{padding-block:clamp(22px,2.6vw,34px);border-top:1px solid var(--hair)}
+.section-head{max-width:46em;margin-bottom:clamp(12px,1.6vw,18px)}
+.section-head h2{margin:8px 0;font-size:clamp(28px,3vw,40px);line-height:1.2}
+.section-head p{font-size:16px;line-height:1.65;margin:0;max-width:44em}
+.mcp-page code{font:500 .9em/1.6 ui-monospace,Consolas,monospace;background:#e7ece4;color:var(--ink);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere;word-break:break-word}
+pre code{background:none;padding:0;border-radius:0;font:inherit;color:inherit;overflow-wrap:inherit;word-break:inherit}
+.step-list{list-style:none;margin:0;padding:0;counter-reset:none}
+.step-list > li{counter-increment:none;display:grid;grid-template-columns:52px minmax(0,1fr);gap:clamp(12px,2.4vw,26px);align-items:start;padding:16px 0;margin:0;border:0;border-top:1px solid var(--hair)}
+.step-list > li:last-child{border-bottom:1px solid var(--hair)}
+.step-list > li::before{content:none}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--green);border-radius:50%;color:var(--green);font:700 13px/1 ui-monospace,Consolas,monospace;background:#eef2e8}
+.step-body{min-width:0}
+.step-body h3{margin:6px 0 8px;font-size:clamp(19px,1.7vw,22px);line-height:1.35}
+.step-body p{font-size:16px;line-height:1.65;margin:0 0 10px;max-width:46em}
+.step-body p:last-child{margin-bottom:0}
+.step-body strong,.config-note strong,.detail-grid strong{color:var(--ink)}
+.inline-links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;font-weight:650}
+.warn{margin:10px 0 0;padding:10px 13px;background:#fbf0e9;border-left:3px solid #c65a2e;border-radius:3px;color:#6f2f16;font-size:14px;line-height:1.6;max-width:46em}
+.config-card,.prompt-card{margin-top:12px;border:1px solid var(--hair);border-radius:10px;background:#eaf0e6;overflow:hidden}
+.prompt-card{max-width:860px}
+.config-head{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:10px 14px;background:#e4ece0;border-bottom:1px solid var(--hair)}
+.config-label{font:600 12px/1.5 ui-monospace,Consolas,monospace;color:var(--dim);min-width:0}
+.copy-wrap{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px 10px;min-width:0}
+.copy-button{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-inline-size:44px;min-block-size:40px;padding:7px 13px;border:1px solid var(--green);border-radius:6px;background:var(--green);color:var(--paper);font:650 13px/1.3 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.copy-button:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.copy-button:focus-visible{outline:3px solid #e77935;outline-offset:3px}
+.copy-button[data-copied]{background:#e7efe4;border-color:var(--green);color:var(--green)}
+.copy-button[data-failed]{background:#fbf0e9;border-color:#c65a2e;color:#8a3218}
+.copy-icon{display:inline-flex;width:15px;height:15px;align-items:center;justify-content:center;flex:none}
+.copy-icon svg{display:none;width:15px;height:15px}
+.copy-button .icon-copy{display:block}
+.copy-button[data-copied] .icon-copy,.copy-button[data-failed] .icon-copy{display:none}
+.copy-button[data-copied] .icon-check{display:block}
+.copy-button[data-failed] .icon-fail{display:block}
+.copy-tip{min-height:1.4em;max-width:100%;font-size:12px;line-height:1.4;font-weight:600;color:var(--green);opacity:0;transition:opacity .15s;overflow-wrap:anywhere}
+.copy-button[data-copied] + .copy-tip{opacity:1}
+.copy-button[data-failed] + .copy-tip{opacity:1;color:#9a2c18}
+.config-card pre,.prompt-card pre{margin:0;border:0;border-left:3px solid var(--green);border-radius:0;background:transparent;padding:12px 16px;font:500 13px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;min-width:0;max-width:100%}
+.config-note{margin:0;padding:10px 14px 12px;border-top:1px solid var(--hair);font-size:12.5px;line-height:1.6;color:var(--dim);background:#f3f5ec}
+.config-note code{font-size:12px;padding:1px 4px}
+.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.detail-grid details{min-width:0;border:1px solid var(--hair);border-radius:8px;background:#eef2e8;padding:0 16px}
+.detail-grid summary{cursor:pointer;padding:13px 0;font-weight:700;font-size:15.5px;line-height:1.45;color:var(--ink)}
+.detail-grid summary::marker{color:var(--green)}
+.detail-grid summary:focus-visible{outline:3px solid #e77935;outline-offset:3px;border-radius:3px}
+.detail-grid details p{margin:0 0 12px;font-size:14px;line-height:1.65;color:var(--dim);max-width:none}
+.detail-grid details p:last-child{margin-bottom:0;padding-bottom:13px}
+.mcp-page footer{border-top:1px solid var(--hair)}
+.footer-links{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;min-width:0;max-width:100%}
+.footer-links a{color:var(--green);font-weight:600}
+@media(max-width:900px){
+  .detail-grid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .mcp-page h1{font-size:clamp(34px,10vw,46px);margin:10px 0 12px}
+  .guide-hero{padding-block:14px}
+  .guide-intro .lead{font-size:16px;line-height:1.6;margin-bottom:12px}
+  .guide-cta{margin:14px 0 10px;gap:10px 18px}
+  .guide-cta .button{gap:14px}
+  .mcp-scope{font-size:13px;margin-bottom:8px}
+  .hero-resources{font-size:12.5px;gap:4px 14px}
+  .setup,.aftercare{padding-block:14px}
+  .section-head{margin-bottom:10px}
+  .section-head h2{font-size:28px;margin:4px 0}
+  .section-head p{font-size:15px;line-height:1.55}
+  .step-list > li{grid-template-columns:34px minmax(0,1fr);gap:10px;padding:10px 0}
+  .step-num{width:30px;height:30px;font-size:11px}
+  .step-body h3{margin:2px 0 6px;font-size:18px}
+  .step-body p{font-size:15px;line-height:1.58;margin-bottom:8px}
+  .config-card,.prompt-card{margin-top:10px}
+  .config-head{padding:8px 10px;gap:6px 10px}
+  .config-label{font-size:11px}
+  .copy-wrap{justify-content:flex-start}
+  .copy-button{min-block-size:40px;padding:7px 11px;font-size:12.5px}
+  .config-card pre,.prompt-card pre{padding:10px 12px;font-size:11.5px;line-height:1.55}
+  .config-note{padding:8px 12px 10px;font-size:12px}
+  .detail-grid{gap:8px}
+  .detail-grid details{padding:0 12px}
+  .detail-grid summary{font-size:14.5px;padding:9px 0}
+  .detail-grid details p{font-size:13.5px}
+  .footer-links{gap:4px 12px}
+}
+@media(max-width:380px){
+  .mcp-page h1{font-size:34px}
+  .guide-cta .button{padding:10px 16px}
+  .config-card pre,.prompt-card pre{font-size:11px}
+  .copy-button{padding:7px 9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .copy-button,.copy-tip{transition:opacity .15s}
+  .copy-icon{transition:none}
+}

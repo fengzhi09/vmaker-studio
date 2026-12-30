@@ -14,6 +14,8 @@ nav{gap:clamp(16px,3.4vw,48px);font-size:.94rem;font-weight:570}
 nav a{padding-block:10px}
 .git{border:1px solid;line-height:1.3;padding:10px 17px;border-radius:6px}
 .git:hover,.button:hover{background:var(--green);color:white;text-decoration:none}
+.mcp-nav{background:var(--green);color:var(--paper);border:1px solid var(--green);border-radius:999px;padding:7px 14px;font-weight:650;line-height:1.3;white-space:nowrap}
+.mcp-nav:hover{background:var(--ink);border-color:var(--ink);color:var(--paper);text-decoration:none}
 .hero,.steps,.reads{display:grid;align-items:center;gap:5%;grid-template-columns:37% minmax(0,1fr)}
 .hero{padding:clamp(44px,5.2vw,76px) 0}
 .hero>*,.steps>*{min-width:0}
@@ -53,6 +55,12 @@ figcaption{margin-top:14px;color:var(--dim);gap:6px 14px;font-size:12px;flex-wra
 .chapters button[aria-current="time"] .t{color:var(--green)}
 .note{color:#bdcfca;font-size:13px;line-height:1.6;margin:0;max-width:60em}
 .extra{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;font-size:13px;font-weight:600}
+.soon{color:var(--green);font-weight:750;white-space:nowrap}
+.links .soon{color:var(--mint)}
+.mcp-inline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:24px 0 0;font-size:14px;line-height:1.6;font-weight:600;color:#bdcfca;max-width:none}
+.mcp-inline a{color:var(--mint)}
+.mcp-inline a:hover{text-decoration:underline;text-underline-offset:4px}
+.mcp-inline-note{font-weight:500;color:#bdcfca}
 .arrow{display:inline-block;color:var(--green);font-weight:650}
 .steps,.links{padding-block:clamp(60px,7vw,110px)}
 .steps{grid-template-columns:48% minmax(0,1fr);gap:9%}
@@ -76,13 +84,22 @@ footer{min-height:84px;gap:12px;flex-wrap:wrap;padding-block:24px;color:var(--di
   .chapters{grid-template-columns:repeat(3,minmax(0,1fr))}
   .reads{grid-template-columns:1fr;gap:22px}
 }
+@media(max-width:720px){
+  .top{min-height:0;padding-block:10px 8px;flex-wrap:wrap;gap:6px 12px}
+  nav{width:100%;justify-content:flex-start;flex-wrap:wrap;gap:6px 16px;font-size:13px}
+  nav a{padding-block:6px}
+  .mcp-nav{padding:5px 10px}
+  .git{padding:6px 10px}
+}
 @media(max-width:620px){
   .shell{width:90%}
-  .top{min-height:56px}
+  .top{min-height:0;padding-block:10px 8px;flex-wrap:wrap;gap:6px 12px}
   .brand{font-size:22px;gap:5px}
   .brand img{width:26px;height:auto}
-  nav{font-size:13px;gap:14px}
-  .git{padding:7px 9px}
+  nav{width:100%;justify-content:flex-start;flex-wrap:wrap;font-size:13px;gap:4px 12px}
+  nav a{padding-block:6px}
+  .mcp-nav{padding:5px 10px}
+  .git{padding:6px 10px}
   .dev{display:none}
   h1{margin:14px 0}
   h2{margin:12px 0}
@@ -96,6 +113,7 @@ footer{min-height:84px;gap:12px;flex-wrap:wrap;padding-block:24px;color:var(--di
   .chapters button{font-size:14px;padding:8px 10px}
   .note{line-height:1.5}
   .extra{margin-top:8px}
+  .mcp-inline{margin-top:10px;gap:2px 12px;font-size:13px}
   .steps,.links{padding-block:28px}
   .steps{gap:18px}
   .steps p{font-size:16px;line-height:1.55;margin-bottom:14px}
@@ -110,16 +128,25 @@ footer{min-height:84px;gap:12px;flex-wrap:wrap;padding-block:24px;color:var(--di
 }
 @media(max-width:380px){
   .shell{width:92%}
-  .top{min-height:52px;gap:10px}
+  .top{min-height:0;padding-block:8px 6px;gap:6px 10px}
   .brand{font-size:18px;gap:4px;white-space:nowrap}
   .brand img{width:20px;height:auto}
-  nav{font-size:12px;gap:9px;flex-wrap:nowrap}
+  nav{font-size:12px;gap:4px 9px;flex-wrap:wrap}
   nav a{white-space:nowrap}
-  .git{padding:6px 5px}
-  h1{font-size:34px}
-  .hero{padding-block:16px}
-  h2{margin:10px 0}
-  .cta{gap:16px;margin:16px 0 10px}
-  .chapters-band{padding-block:14px}
-  .steps,.links{padding-block:24px}
+  .mcp-nav{padding:4px 8px}
+  .git{padding:5px 7px}
+  h1{font-size:34px;margin:8px 0}
+  .hero{padding-block:12px;gap:12px}
+  h2{margin:8px 0}
+  .cta{gap:16px;margin:14px 0 8px}
+  .chapters-band{padding-block:12px}
+  .chapters{margin:8px 0 6px}
+  .extra{margin-top:6px}
+  .steps,.links{padding-block:12px}
+  .steps{gap:10px}
+  .reads{margin-top:14px;gap:10px}
+  .reads a{padding:8px 0 0}
+  li{padding:10px 0 10px 54px}
+  li:before{top:18px}
+  footer{min-height:48px;padding-block:8px}
 }
