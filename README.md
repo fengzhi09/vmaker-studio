@@ -5,14 +5,18 @@
 <p align="center"><strong>在自己的电脑上写分镜、调 3D 道具、剪视频。</strong></p>
 
 <p align="center">
-  <a href="https://fengzhi09.github.io/vmaker-studio/">官网与样片</a> ·
+  <a href="https://fengzhi09.github.io/vmaker-studio/">官网与宣传片</a> ·
   <a href="#第一次试剪">快速开始</a> ·
   <a href="doc/user-guide.md">创作者手册</a> ·
   <a href="doc/developer-guide.md">开发者指南</a> ·
   <a href="doc/README.md">全部文档</a>
 </p>
 
-[![《星河旅店》正在编辑第二镜。左边选分镜，中间预览，右边调属性，下方剪画面、字幕和音乐。](doc/media/editor.png)](https://fengzhi09.github.io/vmaker-studio/)
+[![观看 VMaker 宣传片《五个片场，一张剪辑台》，1 分 48 秒](doc/media/showreel-cover.jpg)](https://fengzhi09.github.io/vmaker-studio/#film)
+
+[▶ 观看《五个片场，一张剪辑台》](https://fengzhi09.github.io/vmaker-studio/#film) · [下载 MP4](https://fengzhi09.github.io/vmaker-studio/media/vmaker-showreel.mp4) · [中文字幕](doc/media/showreel-zh.vtt) · [查看编辑台](doc/media/editor.png)
+
+从摇滚舞台切到海边篝火，再看产品广告、机械拆解和古装短剧如何剪成一条片。片中含外部制作的三维素材。叠衣机的爆炸图与折衣动作是开发版演示，公开快照暂未包含。
 
 **先试剪，再决定用哪些生成服务。** 仓库带有三套可直接播放的示例。打开工作台、剪内置素材、查看 3D 模型都无需云端密钥。生成图片、视频或配音时，所选服务可能接收输入素材并计费。
 
