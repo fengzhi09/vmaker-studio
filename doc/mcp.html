@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VMaker MCP · 把 VMaker 接到你的 AI 助手</title>
+  <meta name="description" content="把 VMaker 工作台接到受信任的本机 MCP 客户端：下载桥接器、生成令牌、更新配置并先只读验证连接。">
+  <meta name="theme-color" content="#101a19">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="mcp.css">
+  <noscript><style>.copy-wrap{display:none}</style></noscript>
+</head>
+<body class="mcp-page">
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="shell top">
+  <a class="brand" href="./"><img alt="" width="37" height="33" src="mark.svg">vmaker</a>
+  <nav aria-label="主导航"><a href="./">← 返回官网</a><a href="./mcp.html" aria-current="page">人类版</a><a class="mcp-nav" href="./llms.txt" download>AI 版 ↓</a><a href="./mcp-tools.json" download>工具参数 ↓</a></nav>
+</div></header>
+<main id="main">
+  <section class="guide-hero shell">
+    <div class="guide-intro">
+      <div class="eyebrow"><i></i> VMaker MCP　/　人类版</div>
+      <h1>把 VMaker 接到你的 <span>AI 助手</span></h1>
+      <p class="lead">让受信任的本机 MCP 客户端连接 VMaker 工作台。令牌只留在你的私密环境变量里，不需要另装 npm 包。</p>
+      <div class="cta guide-cta">
+        <a class="button" href="./vmaker-mcp.zip" download>下载 MCP 桥接器 <span>↓</span></a>
+        <a class="text-link" href="#setup">按步骤接入 ↓</a>
+      </div>
+      <p class="mcp-scope">本机原有功能不变；云端<strong class="soon">付费模型 · Coming soon</strong>（仅限 MCP 接入）。</p>
+      <p class="hero-resources">
+        <a href="./llms.txt" download>AI 版 · llms.txt ↓</a>
+        <a href="./mcp-tools.json" download>工具与参数 · mcp-tools.json ↓</a>
+        <a href="https://github.com/fengzhi09/vmaker-studio/blob/main/doc/mcp.md">故障排查 · mcp.md ↗</a>
+      </p>
+    </div>
+  </section>
+  <section id="setup" class="setup shell" aria-labelledby="setup-title">
+    <div class="section-head">
+      <div class="eyebrow">接入步骤　/　三步完成</div>
+      <h2 id="setup-title">照着做，接上本机工作台。</h2>
+    </div>
+    <ol class="step-list">
+      <li>
+        <span class="step-num" aria-hidden="true">01</span>
+        <div class="step-body">
+          <h3>启动并生成令牌</h3>
+          <p>确认工作台已更新并在运行（首次安装按官网「开始使用」用 Docker 启动：<a href="./#start">Docker 安装 ↗</a>）。打开工作台 <strong>设置 → MCP → 生成令牌</strong>，令牌仅显示一次，复制后填入客户端的私密环境变量。</p>
+          <p class="warn">不要发到聊天、截图或代码仓库；丢失或疑似泄露时回同一页面撤销旧令牌并重新生成。</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-num" aria-hidden="true">02</span>
+        <div class="step-body">
+          <h3>下载并解压桥接器</h3>
+          <p>下载 <a class="inline-link" href="./vmaker-mcp.zip" download>vmaker-mcp.zip ↓</a> 并解压到一个固定目录。需要 Node.js 24，无需另装 npm 包；解压后使用 <code>vmaker-mcp/server.mjs</code> 的绝对路径，从源码运行时对应 <code>apps/mcp/server.mjs</code>。</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-num" aria-hidden="true">03</span>
+        <div class="step-body">
+          <h3>配置并验证</h3>
+          <p>在受信任的本机 MCP 客户端配置里加入下面模板：把 <code>args</code> 换成真实绝对路径，把占位符换成第 1 步的令牌，保存后完全重启客户端（这份配置只对当前客户端有效）。再把下面这句话发给你的 AI 助手，确认能连接再让它做其他操作。</p>
+          <div class="config-card">
+            <div class="config-head">
+              <span class="config-label">mcpServers 配置模板</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-button" command="--copy" commandfor="config-template">
+                  <span class="copy-icon" aria-hidden="true">
+                    <svg class="icon-copy" viewBox="0 0 16 16" width="15" height="15"><rect x="5.2" y="5.2" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.8 5.2V3.7A1.2 1.2 0 0 0 9.6 2.5h-6A1.2 1.2 0 0 0 2.4 3.7v6a1.2 1.2 0 0 0 1.2 1.2h1.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    <svg class="icon-check" viewBox="0 0 16 16" width="15" height="15"><path d="M2.8 8.4 6.4 12l6.8-7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <svg class="icon-fail" viewBox="0 0 16 16" width="15" height="15"><path d="M8 3.2v5.6M8 11.6v1.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  </span>
+                  <span>复制配置模板</span>
+                </button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+            </div>
+            <pre tabindex="0" aria-label="MCP 客户端配置模板"><code id="config-template">{
+  "mcpServers": {
+    "vmaker": {
+      "command": "node",
+      "args": ["/绝对路径/vmaker-mcp/server.mjs"],
+      "env": {
+        "VMAKER_V5_PORT": "5288",
+        "VMAKER_MCP_TOKEN": "&lt;本机私下填入，勿提交&gt;"
+      }
+    }
+  }
+}</code></pre>
+            <p class="config-note">本机运行保持 <code>5288</code>；Docker 宿主运行改为 <code>5388</code>。模板不含真实令牌，页面不会收集或上传令牌。</p>
+          </div>
+          <div class="prompt-card">
+            <div class="config-head">
+              <span class="config-label">示例提示</span>
+              <span class="copy-wrap">
+                <button type="button" class="copy-button" command="--copy" commandfor="verify-prompt">
+                  <span class="copy-icon" aria-hidden="true">
+                    <svg class="icon-copy" viewBox="0 0 16 16" width="15" height="15"><rect x="5.2" y="5.2" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.8 5.2V3.7A1.2 1.2 0 0 0 9.6 2.5h-6A1.2 1.2 0 0 0 2.4 3.7v6a1.2 1.2 0 0 0 1.2 1.2h1.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    <svg class="icon-check" viewBox="0 0 16 16" width="15" height="15"><path d="M2.8 8.4 6.4 12l6.8-7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <svg class="icon-fail" viewBox="0 0 16 16" width="15" height="15"><path d="M8 3.2v5.6M8 11.6v1.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  </span>
+                  <span>复制示例提示</span>
+                </button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+            </div>
+            <pre tabindex="0" aria-label="发给 AI 的示例提示"><code id="verify-prompt">先用 vmaker_status 检查连接，再列出我的项目，不要修改任何内容</code></pre>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </section>
+  <section class="aftercare shell" aria-label="之后可能用到">
+    <div class="detail-grid">
+      <details>
+        <summary>撤销令牌、只读模式与端口</summary>
+        <p>回工作台 <strong>设置 → MCP</strong> 撤销旧令牌并重新生成，再更新客户端配置后重启。只读模式在 <code>env</code> 中加入 <code>"VMAKER_MCP_READ_ONLY": "1"</code> 并重启；本机端口 <code>5288</code>，Docker 宿主端口 <code>5388</code>。</p>
+      </details>
+      <details>
+        <summary>连不上或看不到工具</summary>
+        <p>确认工作台已更新并正在运行；检查 Node.js 是否为 24、<code>args</code> 是否为 <code>server.mjs</code> 绝对路径、令牌是否在 <code>env</code> 中且无多余空格，改完重启客户端。<a class="arrow" href="https://github.com/fengzhi09/vmaker-studio/blob/main/doc/mcp.md">查看完整故障排查 ↗</a></p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="shell">
+  <span>© 2026 VMaker contributors</span>
+  <span class="footer-links"><a href="https://github.com/fengzhi09/vmaker-studio/blob/main/doc/mcp.md">故障排查</a><a href="./">返回官网</a><a href="https://github.com/fengzhi09/vmaker-studio/blob/main/LICENSE">源码可见 · MITNC-1.0 ↗</a></span>
+</footer>
+<script src="mcp.js" defer></script>
+</body>
+</html>

@@ -11,10 +11,12 @@
     "test": "env -u MINIMAX_CN_API_KEY -u MINIMAX_API_KEY node --import tsx --test \"packages/**/*.test.ts\" \"apps/**/*.test.ts\"",
     "test:three": "TSX_TSCONFIG_PATH=engines/threejs/tsconfig.test.json node --max-old-space-size=640 --import tsx --test --test-concurrency=1 engines/threejs/*.test.ts",
     "test:reconstruction": "python3 -m unittest discover -s engines/reconstruction -p 'test_*.py' -q",
+    "mcp": "node apps/mcp/server.mjs",
+    "test:mcp": "node --test apps/mcp/*.test.mjs",
     "relay:start": "node apps/relay/src/index.mjs",
     "relay:test": "node --test \"apps/relay/src/*.test.mjs\"",
-    "verify:changed": "pnpm test && pnpm build",
-    "verify:release": "pnpm test && pnpm relay:test && pnpm build"
+    "verify:changed": "pnpm test && pnpm test:mcp && pnpm build",
+    "verify:release": "pnpm test && pnpm relay:test && pnpm test:mcp && pnpm build"
   },
   "dependencies": {
     "react": "18.3.1",

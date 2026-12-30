@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { SoundClipSchema, type SoundClip } from './sound';
 export * from './sound';
 export * from './providers';
+export * from './mcp-token';
 import { CinemaSchema, type Cinema } from './cinema';
 export * from './cinema';
 export * from './library';

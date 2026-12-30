@@ -101,6 +101,7 @@ function makeState(overrides: Record<string, unknown> = {}) {
     providerCalls: 0,
     configCalls: 0,
     teamCalls: 0,
+    mcpCalls: 0,
     statusCalls: 0,
     loginCalls: [] as unknown[],
     saves: [] as unknown[],
@@ -126,6 +127,11 @@ function wire(page: any, state: ReturnType<typeof makeState>) {
     if (method === 'team.state') {
       state.teamCalls += 1;
       reply(structuredClone(state.teamState));
+      return;
+    }
+    if (method === 'mcp.token.status') {
+      state.mcpCalls += 1;
+      reply({ revision: 0, configured: false });
       return;
     }
     if (method === 'publish.settings.get') {
@@ -337,7 +343,7 @@ test('取消后已发出的轮询结果不再处理', { skip: !existsSync(chrome
   }
 });
 
-test('设置页签默认模型、仅平台页请求平台数据、键盘切换、团队初次选择才请求并可正常关闭', { skip: !existsSync(chrome) }, async () => {
+test('设置页签默认模型、仅平台页请求平台数据、键盘切换、团队与 MCP 初次选择才请求并可正常关闭', { skip: !existsSync(chrome) }, async () => {
   const state = makeState();
   const { page, reload, errors, close } = await mount(dialogFixture);
   try {
@@ -346,15 +352,17 @@ test('设置页签默认模型、仅平台页请求平台数据、键盘切换�
     const dialog = page.getByRole('dialog', { name: '设置' });
     await dialog.waitFor();
     const tabs = dialog.getByRole('tablist', { name: '设置分类' }).getByRole('tab');
-    assert.equal(await tabs.count(), 3);
-    assert.deepEqual(await tabs.allInnerTexts(), ['模型设置', '平台设置', '团队设置']);
+    assert.equal(await tabs.count(), 4);
+    assert.deepEqual(await tabs.allInnerTexts(), ['模型设置', '平台设置', '团队设置', 'MCP']);
     const modelTab = dialog.getByRole('tab', { name: '模型设置' });
     const platformTab = dialog.getByRole('tab', { name: '平台设置' });
     const teamTab = dialog.getByRole('tab', { name: '团队设置' });
+    const mcpTab = dialog.getByRole('tab', { name: 'MCP', exact: true });
     await until(() => state.providerCalls === 1, 'provider settings loaded');
     assert.equal(await modelTab.getAttribute('aria-selected'), 'true');
     assert.equal(state.configCalls, 0);
     assert.equal(state.teamCalls, 0, '未选择团队页不得请求团队数据');
+    assert.equal(state.mcpCalls, 0, '未选择 MCP 页不得请求令牌状态');
 
     const keyInput = dialog.locator('input[name="minimaxKey"]');
     await dialog.getByRole('radio', { name: 'MiniMax API' }).check();
@@ -367,6 +375,7 @@ test('设置页签默认模型、仅平台页请求平台数据、键盘切换�
     assert.equal(await dialog.getByRole('tabpanel', { name: '模型设置' }).isVisible(), false);
     assert.equal(await keyInput.inputValue(), 'draft-keep');
     assert.equal(state.teamCalls, 0, '平台页不得请求团队数据');
+    assert.equal(state.mcpCalls, 0, '平台页不得请求 MCP 数据');
 
     await page.keyboard.press('ArrowRight');
     await until(() => teamTab.getAttribute('aria-selected').then(v => v === 'true'), 'arrow right to team');
@@ -374,11 +383,24 @@ test('设置页签默认模型、仅平台页请求平台数据、键盘切换�
     await until(() => state.teamCalls === 1, 'team state loaded');
     assert.equal(await teamPanel.isVisible(), true);
     assert.equal(await dialog.locator('.platformSettings').count(), 0, '切到团队页后平台页卸载');
+    assert.equal(state.mcpCalls, 0, '团队页不得请求 MCP 数据');
+
+    await page.keyboard.press('ArrowRight');
+    await until(() => mcpTab.getAttribute('aria-selected').then(v => v === 'true'), 'arrow right to mcp');
+    const mcpPanel = dialog.getByRole('tabpanel', { name: 'MCP' });
+    await until(() => state.mcpCalls === 1, 'mcp token status loaded');
+    assert.equal(await mcpPanel.isVisible(), true);
+    assert.equal(await teamPanel.isVisible(), false);
+    assert.equal(await dialog.locator('.teamSettings').count(), 0, '切到 MCP 页后团队页卸载');
 
     await page.keyboard.press('Home');
     await until(() => modelTab.getAttribute('aria-selected').then(v => v === 'true'), 'home to model');
     await page.keyboard.press('End');
-    await until(() => teamTab.getAttribute('aria-selected').then(v => v === 'true'), 'end to team');
+    await until(() => mcpTab.getAttribute('aria-selected').then(v => v === 'true'), 'end to mcp');
+    await until(() => state.mcpCalls >= 2, 'mcp remounted and reloaded');
+    await page.keyboard.press('ArrowLeft');
+    await until(() => teamTab.getAttribute('aria-selected').then(v => v === 'true'), 'arrow left to team');
+    await until(() => state.teamCalls >= 2, 'team remounted and reloaded');
     await page.keyboard.press('ArrowLeft');
     await until(() => platformTab.getAttribute('aria-selected').then(v => v === 'true'), 'arrow left to platform');
     await until(() => state.configCalls >= 2, 'platform remounted and reloaded');
@@ -387,6 +409,7 @@ test('设置页签默认模型、仅平台页请求平台数据、键盘切换�
     assert.equal(await keyInput.isVisible(), true);
     assert.equal(await keyInput.inputValue(), 'draft-keep');
     assert.equal(await teamPanel.isVisible(), false);
+    assert.equal(await mcpPanel.isVisible(), false);
     assert.equal(state.saves.length, 0);
 
     await dialog.locator('header').getByRole('button', { name: '关闭' }).click();

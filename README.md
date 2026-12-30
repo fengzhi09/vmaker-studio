@@ -7,6 +7,7 @@
 <p align="center">
   <a href="https://fengzhi09.github.io/vmaker-studio/">官网与宣传片</a> ·
   <a href="#第一次试剪">快速开始</a> ·
+  <a href="https://fengzhi09.github.io/vmaker-studio/mcp.html">MCP 接入</a> ·
   <a href="doc/user-guide.md">创作者手册</a> ·
   <a href="doc/developer-guide.md">开发者指南</a> ·
   <a href="doc/README.md">全部文档</a>
@@ -33,6 +34,12 @@ docker compose up -d --build studio
 打开 [本机工作台](http://127.0.0.1:5388/)，在「项目空间」切到「示例项目」。找到《守夜之约》，点击「进入体验」，再选第二镜「提灯迎客」。想留下自己的剪辑版本，点「存到我的项目」。[查看一步步操作](doc/user-guide.md)
 
 首次构建需要联网下载依赖。启动失败可先运行 `docker compose logs --tail 60 studio`。[查看部署指南](doc/deployment.md)了解本机源码启动、数据备份和可选的团队服务。
+
+## 把 VMaker 接到 AI 助手
+
+更新并启动工作台，在「设置 → MCP」生成访问令牌。用 Node.js 24 在客户端启动本机桥接器，即可读写视频工程、剪分镜、管理素材、检查 3D 模型并导出 MP4。令牌只交给受信任的本机客户端。**MCP 付费模型 · Coming soon**。
+
+[人类版说明书](https://fengzhi09.github.io/vmaker-studio/mcp.html) · [AI 版说明书](https://fengzhi09.github.io/vmaker-studio/llms.txt) · [下载 MCP](https://fengzhi09.github.io/vmaker-studio/vmaker-mcp.zip) · [工具与参数](https://fengzhi09.github.io/vmaker-studio/mcp-tools.json) · [故障排查](doc/mcp.md)
 
 ## 想拍什么
 

@@ -10,6 +10,7 @@ import { VoicePresetSelect } from './VoicePresetSelect';
 import { rpc } from './rpc';
 import { PlatformSettings } from './PlatformSettings';
 import { TeamSettings } from './TeamSettings';
+import { McpSettings } from './McpSettings';
 import { Icon } from './ui';
 import { useNativeDialog } from './projectUtils';
 import './ProviderSettings.css';
@@ -1227,18 +1228,20 @@ export function ProviderSettingsPane({ state, onReload, onSaved, onClose }: {
   </div>;
 }
 
-export type SettingsTab = 'model' | 'platform' | 'team';
+export type SettingsTab = 'model' | 'platform' | 'team' | 'mcp';
 
 const SETTINGS_TABS: readonly { id: SettingsTab; label: string }[] = [
   { id: 'model', label: '模型设置' },
   { id: 'platform', label: '平台设置' },
   { id: 'team', label: '团队设置' },
+  { id: 'mcp', label: 'MCP' },
 ];
 
 const SETTINGS_TAB_SUBTITLE: Record<SettingsTab, string> = {
   model: '按能力选择来源与模型',
   platform: '集中绑定与管理发布平台',
   team: '账号、成员与项目分享',
+  mcp: '本地 MCP 桥接与访问令牌',
 };
 
 export function ProviderSettingsDialog({ close, initialTab = 'model', inviteCode = '' }: {
@@ -1254,6 +1257,10 @@ export function ProviderSettingsDialog({ close, initialTab = 'model', inviteCode
   const closeDialog = () => ref.current?.close();
   const tabId = (id: SettingsTab) => heading + '-tab-' + id;
   const panelId = (id: SettingsTab) => heading + '-panel-' + id;
+
+  useEffect(() => {
+    tabRefs.current[tab]?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+  }, [tab]);
 
   function onTabKeyDown(event: ReactKeyboardEvent<HTMLButtonElement>, index: number) {
     let nextIndex = -1;
@@ -1298,6 +1305,9 @@ export function ProviderSettingsDialog({ close, initialTab = 'model', inviteCode
     </div>
     <div className="providerTabPanel" role="tabpanel" id={panelId('team')} aria-labelledby={tabId('team')} hidden={tab !== 'team'}>
       {tab === 'team' && <TeamSettings inviteCode={inviteCode} />}
+    </div>
+    <div className="providerTabPanel" role="tabpanel" id={panelId('mcp')} aria-labelledby={tabId('mcp')} hidden={tab !== 'mcp'}>
+      {tab === 'mcp' && <McpSettings />}
     </div>
   </dialog>;
 }

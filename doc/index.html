@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>VMaker · 本地视频与 3D 工作台</title>
-  <meta name="description" content="在自己的电脑上做分镜、编辑 3D 道具、剪辑并导出视频。看《五个片场，一张剪辑台》宣传片，跟着指南试剪第一镜。">
+  <meta name="description" content="在自己的电脑上做分镜、编辑 3D 道具、剪辑并导出视频。看《五个片场，一张剪辑台》宣传片，跟着指南试剪第一镜，也可通过 MCP 连接本机 AI 助手。">
   <meta name="theme-color" content="#101a19">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="media/showreel-cover.jpg" fetchpriority="high">
@@ -14,7 +14,7 @@
 <a class="skip" href="#main">跳到正文</a>
 <header><div class="shell top">
   <a class="brand" href="./"><img alt="" width="37" height="33" src="mark.svg">vmaker</a>
-  <nav aria-label="主导航"><a href="#film">宣传片</a><a href="#start">开始使用</a><a class="dev" href="#dev">开发者</a><a class="git" href="https://github.com/fengzhi09/vmaker-studio">GitHub ↗</a></nav>
+  <nav aria-label="主导航"><a href="#film">宣传片</a><a href="#start">开始使用</a><a class="mcp-nav" href="./mcp.html">MCP 接入</a><a class="dev" href="#dev">开发者</a><a class="git" href="https://github.com/fengzhi09/vmaker-studio">GitHub ↗</a></nav>
 </div></header>
 <main id="main">
   <section class="hero shell">
@@ -74,6 +74,7 @@ docker compose up -d --build studio</code></pre>
       <a href="https://github.com/fengzhi09/vmaker-studio/blob/main/doc/developer-guide.md"><b>开发者指南 ↗</b><span>本地构建、协议、渲染引擎与隔离验证</span></a>
       <a href="https://github.com/fengzhi09/vmaker-studio/blob/main/CONTRIBUTING.md"><b>参与开发 ↗</b><span>复现问题、提交改动与 UI 走查</span></a>
     </div>
+    <p class="mcp-inline"><span>MCP 接入：</span><a href="./mcp.html">人类版 · 按步骤接入 →</a><a href="./llms.txt" download>AI 版 · llms.txt ↓</a><span class="mcp-inline-note">付费模型 · Coming soon</span></p>
   </div></section>
 </main>
 <footer class="shell"><span>© 2026 VMaker contributors</span><a href="https://github.com/fengzhi09/vmaker-studio/blob/main/LICENSE">源码可见 · MITNC-1.0 ↗</a></footer>

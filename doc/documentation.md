@@ -1,6 +1,6 @@
 # 维护说明与官网
 
-更新于 2026-12-29 23:27（UTC+8）。[变更记录](changelog.md) · [回到文档中心](README.md)
+更新于 2026-12-30 20:50（UTC+8）。[变更记录](changelog.md) · [回到文档中心](README.md)
 
 ## 每篇文档解决一件事
 
@@ -19,6 +19,9 @@
 | --- | --- |
 | `doc/index.html`、`doc/site.css`、`doc/mark.svg` | `index.html`、`site.css`、`mark.svg` |
 | `doc/media/editor.png`、`doc/media/poster-product-shaver.jpg`、`doc/media/vmaker-product-shaver-ad.mp4` | `media/` 下同名文件 |
+| `doc/reel.js`、`doc/media/` 下的宣传片、字幕与海报 | 保持相对路径 |
+| `doc/mcp.html`、`doc/mcp.css`、`doc/mcp.js`、`doc/mcp.md` 和 `doc/llms.txt` | 根目录下同名文件 |
+| 从 MCP 的 `tools/list` 导出的 `mcp-tools.json`，以及 `vmaker-mcp.zip` | 站点根目录，归档仅收录桥接器运行模块、手册与许可 |
 | 根目录 `LICENSE` 和空白 `.nojekyll` | 站点根目录 |
 
 发布前检查所有站内链接和媒体来源，确认演示使用可公开的内置示例，图片中没有账号、个人工程和本机路径。在 Chrome 中验证桌面与窄屏、键盘导航、视频播放和下载。发布后复查线上页面与发布提交，核实 CSS 和视频的相对路径在项目子路径下正常。

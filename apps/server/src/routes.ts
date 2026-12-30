@@ -42,6 +42,7 @@ import { createPublish, PublishError } from './publish.js';
 import { createTeamRelay, TeamRelayError } from './team-relay.js';
 import { cloneSeriesAssets, exportAssetPack, importAssetPack } from './asset-pack.js';
 import { checkProjectMedia } from './project-import.js';
+import { createMcpAccess, isMcpMethodAllowed } from './mcp-access.js';
 
 export interface RouteOptions {
   store: ProjectStore;
@@ -121,6 +122,7 @@ const USAGE_METHODS = new Set([
   'media.storyboard.plan',
 ]);
 const MAX_AI_CONCURRENCY = 4;
+const MCP_TOKEN_METHODS = new Set(['mcp.token.status', 'mcp.token.generate', 'mcp.token.revoke']);
 
 class ProtocolError extends Error {
   readonly code: string;
@@ -246,7 +248,11 @@ export function createRoutes(options: RouteOptions): Routes {
   const rigging = createModelRig(mediaRoot);
   const publish = createPublish({ exportsDir, mediaRoot });
   const teamRelay = createTeamRelay({ store, mediaRoot });
+  const mcpAccess = createMcpAccess(mediaRoot);
   const wss = new WebSocketServer({ noServer: true, maxPayload: 8 * 1024 * 1024 });
+  const mcpWss = new WebSocketServer({ noServer: true, maxPayload: 8 * 1024 * 1024 });
+  const adminConnections = new WeakSet<WebSocket>();
+  const mcpClients = new Set<WebSocket>();
   let active: RenderTask | null = null;
   const renderQueue: PendingRender[] = [];
   let aiActive = 0;
@@ -355,6 +361,10 @@ export function createRoutes(options: RouteOptions): Routes {
       }
     }
     abortOwnedBy(ws);
+  }
+
+  function invalidateMcpOperations(): void {
+    for (const client of mcpClients) abortOwnedBy(client);
   }
 
   function abortAllAI(): void {
@@ -711,6 +721,18 @@ export function createRoutes(options: RouteOptions): Routes {
         }
         return { cancelled };
       }
+      case 'mcp.token.status':
+        return await mcpAccess.status(params);
+      case 'mcp.token.generate': {
+        const generated = await mcpAccess.generate(params);
+        invalidateMcpOperations();
+        return generated;
+      }
+      case 'mcp.token.revoke': {
+        const revoked = await mcpAccess.revoke(params);
+        invalidateMcpOperations();
+        return revoked;
+      }
       default:
         throw new ProtocolError('METHOD_NOT_FOUND', `不支持的方法：${method}`);
     }
@@ -728,6 +750,11 @@ export function createRoutes(options: RouteOptions): Routes {
       sendError(ws, '', 'BAD_REQUEST', '消息必须是 JSON 对象');
       return;
     }
+    if (Object.prototype.hasOwnProperty.call(parsed, 'token')) {
+      const tokenFrameId = parsed.id;
+      sendError(ws, typeof tokenFrameId === 'string' ? tokenFrameId : '', 'FORBIDDEN', '工作台连接不接受令牌字段');
+      return;
+    }
     const rawId = parsed.id;
     if (typeof rawId !== 'string' || rawId.length === 0) {
       sendError(ws, '', 'BAD_REQUEST', '缺少有效的请求 id');
@@ -743,6 +770,16 @@ export function createRoutes(options: RouteOptions): Routes {
     if (!isRecord(rawParams)) {
       sendError(ws, id, 'BAD_REQUEST', 'params 必须是对象');
       return;
+    }
+    if (method.startsWith('mcp.')) {
+      if (!MCP_TOKEN_METHODS.has(method)) {
+        sendError(ws, id, 'FORBIDDEN', '不支持的工作台 MCP 方法');
+        return;
+      }
+      if (!adminConnections.has(ws)) {
+        sendError(ws, id, 'FORBIDDEN', '仅同源工作台可管理 MCP 令牌');
+        return;
+      }
     }
     try {
       const result = await dispatch(ws, id, method, rawParams);
@@ -762,7 +799,103 @@ export function createRoutes(options: RouteOptions): Routes {
     }
   }
 
-  wss.on('connection', (ws) => {
+  async function handleMcpMessage(ws: WebSocket, text: string): Promise<void> {
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(text);
+    } catch {
+      sendError(ws, '', 'BAD_REQUEST', '消息不是有效 JSON');
+      return;
+    }
+    if (!isRecord(parsed)) {
+      sendError(ws, '', 'BAD_REQUEST', '消息必须是 JSON 对象');
+      return;
+    }
+    const rawId = parsed.id;
+    if (typeof rawId !== 'string' || rawId.length === 0) {
+      sendError(ws, '', 'BAD_REQUEST', '缺少有效的请求 id');
+      return;
+    }
+    const id = rawId;
+    let authorized = false;
+    try {
+      authorized = await mcpAccess.verify(parsed.token);
+    } catch {
+      authorized = false;
+    }
+    if (!authorized) {
+      sendError(ws, id, 'UNAUTHORIZED', 'MCP 令牌无效或已失效');
+      return;
+    }
+    const method = parsed.method;
+    if (typeof method !== 'string' || method.length === 0) {
+      sendError(ws, id, 'BAD_REQUEST', '缺少有效的请求 method');
+      return;
+    }
+    if (!isMcpMethodAllowed(method)) {
+      sendError(ws, id, 'FORBIDDEN', '当前方法未授权给 MCP');
+      return;
+    }
+    const rawParams = parsed.params === undefined ? {} : parsed.params;
+    if (!isRecord(rawParams)) {
+      sendError(ws, id, 'BAD_REQUEST', 'params 必须是对象');
+      return;
+    }
+    if (method === 'mcp.ping') {
+      if (Object.keys(rawParams).length !== 0) {
+        sendError(ws, id, 'BAD_REQUEST', 'ping 不需要参数');
+        return;
+      }
+      sendJson(ws, { id, ok: true, result: { online: true } });
+      return;
+    }
+    if (method === 'media.render.mp4' && rawParams.agent !== undefined && rawParams.agent !== false) {
+      sendError(ws, id, 'FORBIDDEN', 'MCP 导出仅允许本机普通渲染');
+      return;
+    }
+    try {
+      const result = await dispatch(ws, id, method, rawParams);
+      if (result !== HANDLED) sendJson(ws, { id, ok: true, result });
+    } catch (err) {
+      if (err instanceof ProtocolError) {
+        sendError(ws, id, err.code, err.message);
+        return;
+      }
+      const coded = codedError(err);
+      if (coded !== null) {
+        sendError(ws, id, coded.code, coded.message);
+        return;
+      }
+      console.error('处理 MCP 请求失败', sanitizeMessage(errorMessage(err, '未知错误')));
+      sendError(ws, id, 'INTERNAL_ERROR', '服务内部错误');
+    }
+  }
+
+  mcpWss.on('connection', (ws) => {
+    mcpClients.add(ws);
+    ws.on('message', (data, isBinary) => {
+      if (isBinary) {
+        sendError(ws, '', 'BAD_REQUEST', '仅接受文本 JSON 消息');
+        return;
+      }
+      let text: string;
+      if (Array.isArray(data)) text = Buffer.concat(data).toString('utf8');
+      else if (Buffer.isBuffer(data)) text = data.toString('utf8');
+      else text = Buffer.from(data).toString('utf8');
+      void handleMcpMessage(ws, text);
+    });
+    ws.on('close', () => {
+      mcpClients.delete(ws);
+      abortOwnedBy(ws);
+    });
+    ws.on('error', (err) => console.error('MCP WebSocket 连接错误', err instanceof Error ? err.name : '未知错误'));
+  });
+
+  wss.on('connection', (ws, req) => {
+    const origin = req.headers.origin;
+    if (typeof origin === 'string' && origin.length > 0 && isAllowedOrigin(origin, port)) {
+      adminConnections.add(ws);
+    }
     ws.on('message', (data, isBinary) => {
       if (isBinary) {
         sendError(ws, '', 'BAD_REQUEST', '仅接受文本 JSON 消息');
@@ -779,18 +912,36 @@ export function createRoutes(options: RouteOptions): Routes {
   });
 
   function handleUpgrade(req: IncomingMessage, socket: Duplex, head: Buffer): void {
-    if (!isAllowedHost(req.headers.host, port) || !isAllowedOrigin(req.headers.origin, port)) {
+    if (!isAllowedHost(req.headers.host, port)) {
       rejectUpgrade(socket, 403, 'Forbidden');
       return;
     }
-    let pathname = '';
+    let url: URL;
     try {
-      pathname = new URL(req.url ?? '/', 'http://127.0.0.1').pathname;
+      url = new URL(req.url ?? '/', 'http://127.0.0.1');
     } catch {
       rejectUpgrade(socket, 400, 'Bad Request');
       return;
     }
-    if (pathname !== '/ws') {
+    if (url.pathname === '/mcp/ws') {
+      if (!isAllowedOrigin(req.headers.origin, port)) {
+        rejectUpgrade(socket, 403, 'Forbidden');
+        return;
+      }
+      if (url.search !== '' || url.hash !== '') {
+        rejectUpgrade(socket, 403, 'Forbidden');
+        return;
+      }
+      mcpWss.handleUpgrade(req, socket, head, (ws) => {
+        mcpWss.emit('connection', ws, req);
+      });
+      return;
+    }
+    if (!isAllowedOrigin(req.headers.origin, port)) {
+      rejectUpgrade(socket, 403, 'Forbidden');
+      return;
+    }
+    if (url.pathname !== '/ws') {
       rejectUpgrade(socket, 404, 'Not Found');
       return;
     }
@@ -817,7 +968,16 @@ export function createRoutes(options: RouteOptions): Routes {
         client.terminate();
       }
     }
+    for (const client of mcpClients) {
+      try {
+        client.close(1001, '服务关闭');
+      } catch {
+        client.terminate();
+      }
+    }
+    mcpClients.clear();
     wss.close();
+    mcpWss.close();
   }
 
   return { handleUpgrade, dispose };

@@ -102,3 +102,47 @@
 @media (pointer:coarse) {
   .providerSourceOption,.providerAuthTab,.providerFields input,.providerAbilityRow,.providerTab {min-height:44px}
 }
+/* MCP settings */
+.providerTabs {min-width:0;max-width:100%;scroll-snap-type:inline proximity}
+.providerTab {scroll-snap-align:start}
+.mcpSettings {display:grid;gap:9px;min-width:0;color:#c6cfd8;font-size:.74rem;line-height:1.45}
+.mcpHead {display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:6px 12px;min-width:0}
+.mcpTitle {display:grid;gap:2px;min-width:0}
+.mcpHead h2 {font-size:.86rem;font-weight:650;color:var(--ink)}
+.mcpDocsLink {display:inline-block;margin:0;justify-self:start;font-size:.7rem;white-space:nowrap}
+.mcpPanel {display:grid;gap:7px;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#181b20}
+.mcpStatusRow {display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;min-width:0}
+.mcpActions {display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.mcpActions .primary,.mcpActions .minor {min-height:30px;padding:3px 10px;font-size:.72rem}
+.mcpActions button.mcpDanger {color:#ffb5a6;border-color:#8a5a44}
+.mcpActions button.mcpDanger:enabled:hover {background:#3a251c;border-color:#9a654d}
+.mcpConfirm {display:grid;gap:5px;min-width:0;padding:7px 9px;border:1px solid #8a5a44;border-radius:8px;background:#2a1d17}
+.mcpTokenBlock {display:grid;gap:5px;min-width:0;padding:8px 9px;border:1px solid #39594f;border-radius:8px;background:#20383266}
+.mcpTokenBlock[hidden] {display:none}
+.mcpTokenBlock label {color:#c9d8d3;font-size:.7rem;font-weight:600}
+.mcpTokenRow {display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}
+.mcpTokenInput {flex:1 1 230px;min-width:0;min-height:34px;width:auto;padding:5px 8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.76rem;border-radius:6px;letter-spacing:.02em}
+.mcpTokenInput:focus-visible {outline:2px solid var(--mint);outline-offset:1px}
+.mcpCopyFeedback {color:var(--mint);font-size:.7rem}
+.mcpCopyFeedback.failed {color:#ffd0b8}
+.mcpNotice {color:#c9d8d3 !important;font-size:.7rem !important}
+.mcpInfo {display:grid;gap:7px;min-width:0}
+.mcpInfoCard {display:grid;gap:4px;min-width:0;padding:8px 10px;border:1px solid #2d333b;border-radius:9px;background:#16191e}
+.mcpInfoCard h3 {font-size:.76rem;font-weight:650;color:#e6ebf0}
+.mcpSettings code {padding:1px 4px;border-radius:4px;background:#0e1115;color:#a9f3dc;font-size:.68rem;overflow-wrap:anywhere}
+.mcpConfig {margin:0;padding:7px 8px;border:1px solid #2d333b;border-radius:7px;background:#0e1115;color:#c6cfd8;font-size:.66rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.mcpSafety {display:grid;gap:3px;margin:0;padding-left:1.1em;color:#aeb8c4;font-size:.68rem;line-height:1.45;overflow-wrap:anywhere}
+.mcpMeta {display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0;font-size:.7rem;color:#9aa5b1}
+.mcpSteps {display:grid;gap:2px;margin:0;padding-left:1.15em;color:#aeb8c4;font-size:.68rem;line-height:1.45;overflow-wrap:anywhere}
+.mcpDetails {display:block}
+.mcpDetails summary {cursor:pointer;font-size:.76rem;font-weight:650;color:#e6ebf0}
+.mcpDetails[open] summary {margin-bottom:4px}
+@media (max-width:700px) {
+  .mcpActions .primary,.mcpActions .minor {flex:1 1 auto;min-height:38px}
+  .mcpTokenRow .minor {flex:1 1 auto;min-height:38px}
+  .mcpTokenInput {flex:1 1 100%}
+}
+@media (max-width:380px) {
+  .providerTab {padding:4px 8px}
+  .mcpTokenRow .minor {flex:1 1 100%}
+}

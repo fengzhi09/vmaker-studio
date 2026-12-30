@@ -21,6 +21,8 @@ import { createModels } from './models.js';
 import { createAudioLibrary } from './audio-library.js';
 import { serveAssetPackHttp } from './asset-pack.js';
 import { isolateMinimaxEnvironment } from './provider-settings.js';
+import { createMcpAccess, type McpAccess } from './mcp-access.js';
+import { isMcpHttpPath, serveMcpHttp } from './mcp-http.js';
 
 const EXPORT_RE = /^\/exports\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.mp4$/;
 const DIRECTOR_RE = /^\/models\/director\/(still|clip|suggest)$/;
@@ -205,6 +207,7 @@ async function handleHttp(
   port: number,
   distDir: string,
   exportsDir: string,
+  mcpAccess: McpAccess,
 ): Promise<void> {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'no-referrer');
@@ -215,6 +218,15 @@ async function handleHttp(
     res.setHeader('Content-Length', body.length);
     res.setHeader('Cache-Control', 'no-store');
     res.end(req.method === 'HEAD' ? undefined : body);
+    return;
+  }
+  if (isMcpHttpPath(req.url)) {
+    await serveMcpHttp(req, res, {
+      port,
+      root: path.dirname(exportsDir),
+      access: mcpAccess,
+      director,
+    });
     return;
   }
   const allowed = isAllowedHost(req.headers.host, port) && isAllowedOrigin(req.headers.origin, port);
@@ -306,8 +318,9 @@ async function main(): Promise<void> {
   await mkdir(exportsDir, { recursive: true });
   const store = new ProjectStore(home);
   const routes = createRoutes({ store, port, exportsDir });
+  const mcpAccess = createMcpAccess(path.dirname(exportsDir));
   const server = createServer((req, res) => {
-    void handleHttp(req, res, port, distDir, exportsDir).catch((err) => {
+    void handleHttp(req, res, port, distDir, exportsDir, mcpAccess).catch((err) => {
       console.error('HTTP 请求处理失败', err);
       if (!res.headersSent) sendText(res, 500, 'Internal Server Error');
       else res.destroy();
