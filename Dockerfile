@@ -91,6 +91,7 @@ COPY --from=builder /app/apps/web/node_modules ./apps/web/node_modules
 COPY --from=builder /app/apps/web/dist ./apps/web/dist
 COPY --from=builder /app/apps/web/public ./apps/web/public
 COPY --from=builder /app/apps/web/models3d.js /app/apps/web/model-renderer.js /app/apps/web/package.json ./apps/web/
+COPY doc/llms.txt ./doc/llms.txt
 
 RUN mkdir -p "$VMAKER_V5_HOME" \
     && chown -R node:node "$VMAKER_V5_HOME" \

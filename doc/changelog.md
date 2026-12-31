@@ -4,6 +4,11 @@
 
 ---
 
+## 2026-12-31 10:53 · 安装时发现内置 MCP
+
+- 安装助手可从 [AGENTS.md](../AGENTS.md)、启动日志及工作台首页和 `/health` 的 `Link` 响应头发现 [AI 说明书](llms.txt)。
+- 源码工作台和 Docker 镜像均在 `/llms.txt` 提供同一份说明。发现说明无需令牌，连接工作台仍要由用户授权。[安装后检查](deployment.md#安装后让-ai-助手发现-mcp)
+
 ## 2026-12-30 23:44 · 创作者使用手册、相机练习与用量比价
 
 - [人类版手册](https://fengzhi09.github.io/vmaker-studio/manual.html)从五类创作者开始，支持按身份看演示、查操作、打印全书。MCP 配置保留在独立接入页。

@@ -1,6 +1,6 @@
 # vmaker 部署与运维指南
 
-更新于 2026-12-27 14:59（北京时间）。[变更记录](changelog.md)
+更新于 2026-12-31 10:43（北京时间）。[变更记录](changelog.md)
 
 本指南面向自托管用户与运维人员，覆盖 **Docker Compose 一键部署**、**本机运行与 systemd 托管**、**团队 Relay 与付费 3D 资产运维**，以及完整的环境变量和故障排查参考。
 
@@ -20,6 +20,19 @@
 - **中文字体**（如 `Noto Sans CJK` 或 `fonts-wqy-zenhei`，防止导出的中文标题/字幕缺字）
 
 ---
+
+## 安装后让 AI 助手发现 MCP
+
+启动后，用同一台工作台的地址检查是否可用。下面以 Docker 默认端口为例。源码运行时改为 `5288`，自定义端口按实际地址填写。
+
+```sh
+curl -fsSI http://127.0.0.1:5388/health
+curl -fsS http://127.0.0.1:5388/llms.txt
+```
+
+第一条命令查看健康状态和指向 AI 说明书的 `Link` 头。第二条读取本机说明，无需令牌。后台启动时也可在 `docker compose logs studio` 中查找 VMaker MCP。旧版本如果没有此入口，先读仓库里的 [AI 说明书](llms.txt)，再按下文更新工作台。
+
+MCP 客户端在宿主机以 stdio 启动桥接器。工作台 HTTP 端口用于访问界面和说明，不能填成远程 MCP URL。只安装时不需要配置客户端。要接入时按[令牌和客户端配置](mcp.md)操作，用 `vmaker_status` 核实连接。
 
 ## 2. Docker Compose 部署（工作台 + 团队 Relay）
 

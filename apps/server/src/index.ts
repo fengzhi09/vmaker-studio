@@ -26,6 +26,8 @@ import { isMcpHttpPath, serveMcpHttp } from './mcp-http.js';
 
 const EXPORT_RE = /^\/exports\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.mp4$/;
 const DIRECTOR_RE = /^\/models\/director\/(still|clip|suggest)$/;
+const MCP_DISCOVERY_LINK = '</llms.txt>; rel="describedby"; type="text/plain"; title="VMaker MCP (stdio)"';
+const DOC_DIR = path.resolve(fileURLToPath(new URL('../../../doc/', import.meta.url)));
 const director = createDirector();
 const MIME: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -162,7 +164,7 @@ async function serveStatic(req: IncomingMessage, res: ServerResponse, distDir: s
     }
     return;
   }
-  if (!realFile.startsWith(realRoot + path.sep)) {
+  if (!realFile.startsWith(realRoot + path.sep) || (distDir === DOC_DIR && realFile !== candidate)) {
     sendText(res, 403, 'Forbidden');
     return;
   }
@@ -217,6 +219,7 @@ async function handleHttp(
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('Content-Length', body.length);
     res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Link', MCP_DISCOVERY_LINK);
     res.end(req.method === 'HEAD' ? undefined : body);
     return;
   }
@@ -286,6 +289,11 @@ async function handleHttp(
     sendText(res, 400, 'Bad Request');
     return;
   }
+  if (decoded === '/' || decoded === '/index.html') res.setHeader('Link', MCP_DISCOVERY_LINK);
+  if (decoded === '/llms.txt') {
+    await serveStatic(req, res, DOC_DIR, '/llms.txt');
+    return;
+  }
   const exportMatch = EXPORT_RE.exec(decoded);
   if (exportMatch) {
     const exportId = exportMatch[1];
@@ -343,7 +351,10 @@ async function main(): Promise<void> {
     server.once('listening', onListening);
     server.listen(port, host);
   });
-  console.log(`vmaker v5 服务已启动：http://${host === '0.0.0.0' ? '127.0.0.1' : host}:${port}（监听 ${host}，数据目录 ${home}）`);
+  const displayHost = host === '0.0.0.0' ? '127.0.0.1' : host === '::1' ? '[::1]' : host;
+  const baseUrl = `http://${displayHost}:${port}`;
+  console.log(`vmaker v5 服务已启动：${baseUrl}（监听 ${host}，数据目录 ${home}）`);
+  console.log(`VMaker MCP (stdio) · ${baseUrl}/llms.txt · 设置 → MCP（可选，未自动授权）`);
   server.on('error', (err) => console.error('vmaker v5 服务错误', err));
   let closing = false;
   const shutdown = (signal: string) => {

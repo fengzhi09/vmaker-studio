@@ -31,6 +31,8 @@
 
 ## 第一次试剪
 
+**让 AI 帮你安装？** VMaker 自带 [MCP 桥接器](apps/mcp/server.mjs)。安装助手可先读 [AI 版说明书](doc/llms.txt)，启动后从工作台的 `/llms.txt` 获取同一份说明。只安装工作台无需令牌。接入时把工作台实际端口填入桥接器的 `VMAKER_V5_PORT`。
+
 安装 Git、Docker 与 Docker Compose v2，在终端执行以下命令。
 
 ```sh
@@ -38,6 +40,8 @@ git clone https://github.com/fengzhi09/vmaker-studio.git
 cd vmaker-studio
 docker compose up -d --build studio
 ```
+
+[查看容器工作台的 MCP 说明](http://127.0.0.1:5388/llms.txt) · [查看源码工作台的 MCP 说明](http://127.0.0.1:5288/llms.txt)。如果自定义了端口，请用实际地址。
 
 打开 [本机工作台](http://127.0.0.1:5388/)，在「项目空间」切到「示例项目」。找到《守夜之约》，点击「进入体验」，再选第二镜「提灯迎客」。想留下自己的剪辑版本，点「存到我的项目」。[查看一步步操作](doc/user-guide.md)
 
@@ -85,4 +89,4 @@ pnpm start
 
 VMaker 自有代码和文档采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)。源码公开可读。许可第 2 条排除 Anthropic 等主体，并对再分发设有限制。请按完整许可判断用途。第三方代码和素材保留[各自的许可与署名](doc/README.md#第三方声明)。
 
-更新于 2026-12-30 23:44（UTC+8）。
+更新于 2026-12-31 10:53（UTC+8）。
